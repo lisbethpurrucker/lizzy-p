@@ -296,7 +296,7 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
               wrote for you.
             </p>
             <button type="button" className={styles.bigButton} onClick={finishWelcome}>
-              Let me see already
+              Lemme see already
             </button>
           </div>
         </main>
