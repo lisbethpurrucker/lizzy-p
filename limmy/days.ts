@@ -7,7 +7,6 @@
  *   3. Paste the song link into `spotifyUrl` (https://open.spotify.com/track/<id>).
  *   4. Commit and push.
  *
- * TODO(LIZ): fill in every spotifyUrl. Day 1 is STRFKR, "Born".
  * TODO(LIZ): pages 2 to 24, one at a time.
  */
 
@@ -33,19 +32,19 @@ export const days: LimmyDay[] = [
   { day: 6, date: '2026-12-06', weekday: 'Sun', image: null, artist: 'Vegyn', song: "It's Nice to Be Alive", spotifyUrl: 'https://open.spotify.com/track/4QfDm4vCwNi1qGjb6KM5oc' },
   { day: 7, date: '2026-12-07', weekday: 'Mon', image: null, artist: 'Pink Floyd', song: 'Breathe (In the Air)', spotifyUrl: 'https://open.spotify.com/track/2ctvdKmETyOzPb2GiJJT53' },
   { day: 8, date: '2026-12-08', weekday: 'Tue', image: null, artist: 'Red Hot Chili Peppers', song: 'Dark Necessities', spotifyUrl: 'https://open.spotify.com/track/2oaK4JLVnmRGIO9ytBE1bt' },
-  { day: 9, date: '2026-12-09', weekday: 'Wed', image: null, artist: 'System of a Down', song: 'Aerials', spotifyUrl: null },
+  { day: 9, date: '2026-12-09', weekday: 'Wed', image: null, artist: 'System of a Down', song: 'Aerials', spotifyUrl: 'https://open.spotify.com/track/4e9eGQYsOiBcftrWXwsVco' },
   { day: 10, date: '2026-12-10', weekday: 'Thu', image: null, artist: 'Gorillaz', song: 'On Melancholy Hill', spotifyUrl: 'https://open.spotify.com/track/0q6LuUqGLUiCPP1cbdwFs3' },
-  { day: 11, date: '2026-12-11', weekday: 'Fri', image: null, artist: 'Pond', song: 'Waiting Around for Grace', spotifyUrl: null },
-  { day: 12, date: '2026-12-12', weekday: 'Sat', image: null, artist: 'Pond', song: 'Paint Me Silver', spotifyUrl: null },
-  { day: 13, date: '2026-12-13', weekday: 'Sun', image: null, artist: 'Gorillaz', song: 'Baby Queen', spotifyUrl: null },
-  { day: 14, date: '2026-12-14', weekday: 'Mon', image: null, artist: 'The Smashing Pumpkins', song: 'Today', spotifyUrl: null },
-  { day: 15, date: '2026-12-15', weekday: 'Tue', image: null, artist: 'Fontaines D.C.', song: "I Don't Belong", spotifyUrl: null },
-  { day: 16, date: '2026-12-16', weekday: 'Wed', image: null, artist: 'Tame Impala', song: 'Feels Like We Only Go Backwards', spotifyUrl: null },
-  { day: 17, date: '2026-12-17', weekday: 'Thu', image: null, artist: 'Mildlife', song: 'The Magnificent Moon', spotifyUrl: null },
+  { day: 11, date: '2026-12-11', weekday: 'Fri', image: null, artist: 'Pond', song: 'Waiting Around for Grace', spotifyUrl: 'https://open.spotify.com/track/14HgO5RZ1uhJILh8ZhThj3' },
+  { day: 12, date: '2026-12-12', weekday: 'Sat', image: null, artist: 'Pond', song: 'Paint Me Silver', spotifyUrl: 'https://open.spotify.com/track/7121Oi1jU4U472rzTMIUby' },
+  { day: 13, date: '2026-12-13', weekday: 'Sun', image: null, artist: 'Gorillaz', song: 'Baby Queen', spotifyUrl: 'https://open.spotify.com/track/3FwCEB2BNFzWQ9rn4goCXZ' },
+  { day: 14, date: '2026-12-14', weekday: 'Mon', image: null, artist: 'The Smashing Pumpkins', song: 'Today', spotifyUrl: 'https://open.spotify.com/track/3cahGAUUQ0n55EjLBs2Wjo' },
+  { day: 15, date: '2026-12-15', weekday: 'Tue', image: null, artist: 'Fontaines D.C.', song: "I Don't Belong", spotifyUrl: 'https://open.spotify.com/track/1849PWjZE6Pl88bADfYPpi' },
+  { day: 16, date: '2026-12-16', weekday: 'Wed', image: null, artist: 'Tame Impala', song: 'Feels Like We Only Go Backwards', spotifyUrl: 'https://open.spotify.com/track/0LtOwyZoSNZKJWHqjzADpW' },
+  { day: 17, date: '2026-12-17', weekday: 'Thu', image: null, artist: 'Mildlife', song: 'The Magnificent Moon', spotifyUrl: 'https://open.spotify.com/track/4EuMgorAtkA01ZBDGLb9si' },
   { day: 18, date: '2026-12-18', weekday: 'Fri', image: null, artist: 'Eliza Rose & Interplanetary Criminal', song: 'B.O.T.A. (Baddest of Them All)', spotifyUrl: 'https://open.spotify.com/track/39JofJHEtg8I4fSyo7Imft' },
-  { day: 19, date: '2026-12-19', weekday: 'Sat', image: null, artist: 'Steve Lacy', song: 'Bad Habit', spotifyUrl: null },
+  { day: 19, date: '2026-12-19', weekday: 'Sat', image: null, artist: 'Steve Lacy', song: 'Bad Habit', spotifyUrl: 'https://open.spotify.com/track/5CM4UuQ9Gnd6K2YyKGPMoK' },
   { day: 20, date: '2026-12-20', weekday: 'Sun', image: null, artist: 'Fontaines D.C.', song: 'Dublin City Sky', spotifyUrl: 'https://open.spotify.com/track/48gmvmi9RJFNgmy8DJ2CJQ' },
-  { day: 21, date: '2026-12-21', weekday: 'Mon', image: null, artist: 'Connie Constance', song: 'Mood Hoover', spotifyUrl: null },
+  { day: 21, date: '2026-12-21', weekday: 'Mon', image: null, artist: 'Connie Constance', song: 'Mood Hoover', spotifyUrl: 'https://open.spotify.com/track/1Kma7Z2DAv6tI7beez0Jqo' },
   { day: 22, date: '2026-12-22', weekday: 'Tue', image: null, artist: 'Vegyn', song: 'Debold', spotifyUrl: 'https://open.spotify.com/track/3SHHe08AIWoVkXNejY4jab' },
   { day: 23, date: '2026-12-23', weekday: 'Wed', image: null, artist: 'Gorillaz', song: 'Demon Days', spotifyUrl: 'https://open.spotify.com/track/2k6hpKTyubRVOmQR11ViY3' },
   { day: 24, date: '2026-12-24', weekday: 'Thu', image: null, artist: 'Four Tet', song: 'Teenage Birdsong', spotifyUrl: 'https://open.spotify.com/track/4onzxTzKgnSrKUmA2YydJB' },
