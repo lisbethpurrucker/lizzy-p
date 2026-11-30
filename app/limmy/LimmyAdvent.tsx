@@ -63,6 +63,34 @@ function makeSky(): Star[] {
   return sky
 }
 
+type Flake = { x: number; size: number; duration: number; delay: number; drift: number }
+
+function makeSnow(): Flake[] {
+  return Array.from({ length: 70 }, () => ({
+    x: Math.random() * 100,
+    size: 2 + Math.random() * 4,
+    duration: 9 + Math.random() * 14,
+    delay: -Math.random() * 23,
+    drift: -30 + Math.random() * 60,
+  }))
+}
+
+/* A string of lights for the top of the door wall. */
+const GARLAND_W = 1000
+const GARLAND_SPANS = 6
+const garlandY = (x: number) => {
+  const t = (x % (GARLAND_W / GARLAND_SPANS)) / (GARLAND_W / GARLAND_SPANS)
+  return 6 + 26 * 4 * t * (1 - t)
+}
+const GARLAND_PATH = Array.from({ length: 101 }, (_, i) => {
+  const x = (i / 100) * GARLAND_W
+  return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${garlandY(x === GARLAND_W ? GARLAND_W - 0.01 : x).toFixed(1)}`
+}).join(' ')
+const BULBS = Array.from({ length: 23 }, (_, i) => {
+  const x = ((i + 0.5) / 23) * GARLAND_W
+  return { x, y: garlandY(x), colour: (['orange', 'teal', 'mustard', 'cream'] as const)[i % 4], tilt: (i % 2 ? 1 : -1) * (6 + (i % 3) * 4) }
+})
+
 /* ── spotify ── */
 
 function spotifyTrackId(url: string): string | null {
@@ -96,6 +124,7 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
   const [shaking, setShaking] = useState<number | null>(null)
   const [zoomed, setZoomed] = useState(false)
   const [sky, setSky] = useState<Star[]>([])
+  const [snow, setSnow] = useState<Flake[]>([])
 
   // Everything time- and storage-dependent happens after mount, so the server
   // render never disagrees with the client.
@@ -110,6 +139,7 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
     setOpened(readOpened())
     setView(readStorage(WELCOMED_KEY) ? 'wall' : 'welcome')
     setSky(makeSky())
+    setSnow(makeSnow())
     setMounted(true)
 
     if (simDate) return
@@ -228,6 +258,25 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
         )}
       </svg>
 
+      <div className={styles.snow} aria-hidden="true">
+        {snow.map((f, i) => (
+          <span
+            key={i}
+            className={styles.flake}
+            style={
+              {
+                left: `${f.x}%`,
+                width: f.size,
+                height: f.size,
+                animationDuration: `${f.duration}s`,
+                animationDelay: `${f.delay}s`,
+                '--drift': `${f.drift}px`,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
+
       {mounted && preview && (
         <p className={styles.previewBadge}>
           PREVIEW{simulated ? ` · ${jhbDateLabel(now)} ${now.toLocaleTimeString('en-GB', { timeZone: 'Africa/Johannesburg', hour: '2-digit', minute: '2-digit' })}` : ' · all open'}
@@ -239,7 +288,7 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
           <div className={styles.welcomeCard}>
             <h1 className={styles.welcomeTitle}>morning, limmy.</h1>
             <p className={styles.welcomeLead}>
-              you already know how this works. 24 days until christmas, one door to open every day.
+              you already know how this works. 24 days until christmas, one door to open every day. this time -
               behind each door: one page and one song.
             </p>
             <p className={styles.welcomeLead}>
@@ -260,6 +309,8 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
             </h1>
             <p className={styles.wallDate}>{jhbDateLabel(now)}</p>
           </header>
+
+          <Garland />
 
           <div className={styles.frame}>
             <ol className={styles.grid}>
@@ -467,6 +518,27 @@ function SongPanel({ day }: { day: LimmyDay }) {
 }
 
 /* ── little drawings ── */
+
+function Garland() {
+  return (
+    <svg className={styles.garland} viewBox={`0 0 ${GARLAND_W} 60`} aria-hidden="true" focusable="false">
+      <path d={GARLAND_PATH} fill="none" stroke="#2a1712" strokeWidth="3" strokeLinecap="round" />
+      {BULBS.map((b, i) => (
+        <g key={i} transform={`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${b.tilt})`}>
+          <rect x="-4" y="0" width="8" height="7" rx="1.5" fill="#2a1712" />
+          <ellipse
+            cx="0"
+            cy="16"
+            rx="7"
+            ry="10"
+            className={`${styles.bulb} ${styles[`bulb_${b.colour}`]}`}
+            style={{ animationDelay: `${(i % 5) * 0.45}s` }}
+          />
+        </g>
+      ))}
+    </svg>
+  )
+}
 
 function Headphones({ className }: { className?: string }) {
   return (

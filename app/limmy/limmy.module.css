@@ -1,7 +1,7 @@
 /* Limmy's advent: matches the day 1 comic page (public/limmy/pages/01.jpg). */
 
 .root {
-  --night: #241512;
+  --night: #1e3a2b;
   --ink: #2a1712;
   --cream: #f8f0bf;
   --mustard: #ecc046;
@@ -44,6 +44,46 @@
   opacity: 0.55;
   pointer-events: none;
 }
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: var(--cream);
+  opacity: 0.8;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* String of lights over the top edge of the door wall. */
+.garland {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: -22px;
+  overflow: visible;
+}
+
+.bulb {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.bulb_orange { fill: var(--orange); }
+.bulb_teal { fill: var(--teal); }
+.bulb_mustard { fill: var(--mustard); }
+.bulb_cream { fill: var(--cream); }
 
 .grain {
   position: fixed;
@@ -641,6 +681,16 @@
 
 /* ── motion ── */
 
+@keyframes fall {
+  from { transform: translate(0, 0); }
+  to { transform: translate(var(--drift), 105vh); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -673,8 +723,14 @@
   }
 
   .door.today,
-  .shake {
+  .shake,
+  .bulb {
     animation: none;
+  }
+
+  /* No falling snow; the static dots in the sky stay. */
+  .snow {
+    display: none;
   }
 
   .doorLayer {
