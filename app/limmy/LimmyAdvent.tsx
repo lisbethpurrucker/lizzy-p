@@ -286,16 +286,17 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
       {mounted && view === 'welcome' && (
         <main className={styles.welcome}>
           <div className={styles.welcomeCard}>
-            <h1 className={styles.welcomeTitle}>morning, limmy.</h1>
+            <h1 className={styles.welcomeTitle}>Morning, Limmy.</h1>
             <p className={styles.welcomeLead}>
-              you already know how this works. 24 days until christmas, one door to open every day. this time -
-              behind each door: one page and one song.
+              You already know how this works: 24 days until Christmas, one door to open every day. This time,
+              behind each door you will find one page and one song.
             </p>
             <p className={styles.welcomeLead}>
-              make sure you have 5-10 minutes to have your headphones on and feel into the lil story i wrote for you.
+              Make sure you have 5&ndash;10 minutes with your headphones on, so you can sink into the little story I
+              wrote for you.
             </p>
             <button type="button" className={styles.bigButton} onClick={finishWelcome}>
-              open the calendar
+              Open the calendar
             </button>
           </div>
         </main>
