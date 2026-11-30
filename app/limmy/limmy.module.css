@@ -3,12 +3,10 @@
 .root {
   --night: #241512;
   --ink: #2a1712;
-  --cream: #f7efc9;
-  --mustard: #f2c14e;
-  --orange: #e8793f;
-  --teal: #8db9a6;
-  --deep-teal: #3fb594;
-  --red: #c8473a;
+  --cream: #f8f0bf;
+  --mustard: #ecc046;
+  --orange: #ea7c41;
+  --teal: #95bba1;
   --line: 4px;
   --head: var(--limmy-head), 'Gaegu', cursive;
   --body: var(--limmy-body), 'Patrick Hand', cursive;
@@ -60,9 +58,6 @@
 
 .orange { background: var(--orange); color: var(--ink); }
 .teal { background: var(--teal); color: var(--ink); }
-.deepTeal { background: var(--deep-teal); color: var(--ink); }
-.cream { background: var(--cream); color: var(--ink); }
-.red { background: var(--red); color: var(--cream); }
 .mustard { background: var(--mustard); color: var(--ink); }
 
 /* A hand-drawn outline: a separate layer so the wobble filter never touches images or text. */
@@ -91,8 +86,8 @@
   bottom: 14px;
   transform: translateX(-50%) rotate(-1.5deg);
   z-index: 60;
-  background: var(--red);
-  color: var(--cream);
+  background: var(--orange);
+  color: var(--ink);
   font-family: var(--head);
   letter-spacing: 0.15em;
   font-size: 16px;
@@ -207,7 +202,7 @@
 
 .frame {
   position: relative;
-  background: var(--mustard);
+  background: var(--cream);
   border-radius: 24px;
   padding: 14px;
 }
@@ -519,7 +514,7 @@
   min-height: 44px;
   padding: 6px 16px;
   border-radius: 12px;
-  background: var(--deep-teal);
+  background: var(--teal);
   color: var(--ink);
   font-family: var(--head);
   font-weight: 700;

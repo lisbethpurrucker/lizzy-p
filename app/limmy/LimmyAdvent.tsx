@@ -38,13 +38,13 @@ function readOpened(): number[] {
 
 /* ── look ── */
 
-const COLOURS = ['orange', 'teal', 'deepTeal', 'cream', 'red', 'mustard'] as const
+const COLOURS = ['orange', 'teal', 'mustard'] as const
 type Colour = (typeof COLOURS)[number]
 
-// Shift by two each row of six so columns don't repeat the same colour.
+// Shift by one each row of six so colours run diagonally instead of in columns.
 const colourFor = (day: number): Colour => {
   const i = day - 1
-  return COLOURS[(i + Math.floor(i / 6) * 2) % COLOURS.length]
+  return COLOURS[(i + Math.floor(i / 6)) % COLOURS.length]
 }
 
 // Fixed tilts, 0.5 to 1.5 degrees either way.
