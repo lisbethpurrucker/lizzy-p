@@ -25,7 +25,7 @@ export type LimmyDay = {
 }
 
 export const days: LimmyDay[] = [
-  { day: 1, date: '2026-12-01', weekday: 'Tue', image: '/limmy/pages/01.jpg', artist: 'STRFKR', song: 'Born', spotifyUrl: null },
+  { day: 1, date: '2026-12-01', weekday: 'Tue', image: '/limmy/pages/01.jpg', artist: 'STRFKR', song: 'Born', spotifyUrl: 'https://open.spotify.com/track/7rvqjmUiSruQg6qt1c32ng' },
   { day: 2, date: '2026-12-02', weekday: 'Wed', image: null, artist: 'Bickle', song: 'Naked', spotifyUrl: null },
   { day: 3, date: '2026-12-03', weekday: 'Thu', image: null, artist: 'Lou Reed', song: 'Walk on the Wild Side', spotifyUrl: null },
   { day: 4, date: '2026-12-04', weekday: 'Fri', image: null, artist: 'PinkPantheress', song: "Boy's a liar", spotifyUrl: null },
@@ -42,11 +42,11 @@ export const days: LimmyDay[] = [
   { day: 15, date: '2026-12-15', weekday: 'Tue', image: null, artist: 'Fontaines D.C.', song: "I Don't Belong", spotifyUrl: null },
   { day: 16, date: '2026-12-16', weekday: 'Wed', image: null, artist: 'Tame Impala', song: 'Feels Like We Only Go Backwards', spotifyUrl: null },
   { day: 17, date: '2026-12-17', weekday: 'Thu', image: null, artist: 'Mildlife', song: 'The Magnificent Moon', spotifyUrl: null },
-  { day: 18, date: '2026-12-18', weekday: 'Fri', image: null, artist: 'Eliza Rose & Interplanetary Criminal', song: 'B.O.T.A. (Baddest of Them All)', spotifyUrl: null },
+  { day: 18, date: '2026-12-18', weekday: 'Fri', image: null, artist: 'Eliza Rose & Interplanetary Criminal', song: 'B.O.T.A. (Baddest of Them All)', spotifyUrl: 'https://open.spotify.com/track/39JofJHEtg8I4fSyo7Imft' },
   { day: 19, date: '2026-12-19', weekday: 'Sat', image: null, artist: 'Steve Lacy', song: 'Bad Habit', spotifyUrl: null },
-  { day: 20, date: '2026-12-20', weekday: 'Sun', image: null, artist: 'Fontaines D.C.', song: 'Dublin City Sky', spotifyUrl: null },
+  { day: 20, date: '2026-12-20', weekday: 'Sun', image: null, artist: 'Fontaines D.C.', song: 'Dublin City Sky', spotifyUrl: 'https://open.spotify.com/track/48gmvmi9RJFNgmy8DJ2CJQ' },
   { day: 21, date: '2026-12-21', weekday: 'Mon', image: null, artist: 'Connie Constance', song: 'Mood Hoover', spotifyUrl: null },
-  { day: 22, date: '2026-12-22', weekday: 'Tue', image: null, artist: 'Vegyn', song: 'Debold', spotifyUrl: null },
-  { day: 23, date: '2026-12-23', weekday: 'Wed', image: null, artist: 'Gorillaz', song: 'Demon Days', spotifyUrl: null },
+  { day: 22, date: '2026-12-22', weekday: 'Tue', image: null, artist: 'Vegyn', song: 'Debold', spotifyUrl: 'https://open.spotify.com/track/3SHHe08AIWoVkXNejY4jab' },
+  { day: 23, date: '2026-12-23', weekday: 'Wed', image: null, artist: 'Gorillaz', song: 'Demon Days', spotifyUrl: 'https://open.spotify.com/track/2k6hpKTyubRVOmQR11ViY3' },
   { day: 24, date: '2026-12-24', weekday: 'Thu', image: null, artist: 'Four Tet', song: 'Teenage Birdsong', spotifyUrl: null },
 ]
