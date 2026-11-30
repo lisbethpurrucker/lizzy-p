@@ -1,0 +1,52 @@
+/**
+ * Limmy's advent calendar: the only file to edit when publishing a day.
+ *
+ * To publish a new day:
+ *   1. Drop the page into public/limmy/pages/NN.jpg (1600 × 2300, portrait).
+ *   2. Set that day's `image` to '/limmy/pages/NN.jpg'.
+ *   3. Paste the song link into `spotifyUrl` (https://open.spotify.com/track/<id>).
+ *   4. Commit and push.
+ *
+ * TODO(LIZ): fill in every spotifyUrl. Day 1 is STRFKR, "Born".
+ * TODO(LIZ): pages 2 to 24, one at a time.
+ */
+
+export type LimmyDay = {
+  day: number
+  /** ISO date, Johannesburg calendar day */
+  date: string
+  weekday: 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun'
+  /** Public path to the comic page, or null while it is still drying. */
+  image: string | null
+  artist: string
+  song: string
+  /** https://open.spotify.com/track/<id>, or null until pasted in. */
+  spotifyUrl: string | null
+}
+
+export const days: LimmyDay[] = [
+  { day: 1, date: '2026-12-01', weekday: 'Tue', image: '/limmy/pages/01.jpg', artist: 'STRFKR', song: 'Born', spotifyUrl: null },
+  { day: 2, date: '2026-12-02', weekday: 'Wed', image: null, artist: 'Bickle', song: 'Naked', spotifyUrl: null },
+  { day: 3, date: '2026-12-03', weekday: 'Thu', image: null, artist: 'Lou Reed', song: 'Walk on the Wild Side', spotifyUrl: null },
+  { day: 4, date: '2026-12-04', weekday: 'Fri', image: null, artist: 'PinkPantheress', song: "Boy's a liar", spotifyUrl: null },
+  { day: 5, date: '2026-12-05', weekday: 'Sat', image: null, artist: 'Fatima Yamaha', song: "What's a Girl to Do", spotifyUrl: null },
+  { day: 6, date: '2026-12-06', weekday: 'Sun', image: null, artist: 'Vegyn', song: "It's Nice to Be Alive", spotifyUrl: null },
+  { day: 7, date: '2026-12-07', weekday: 'Mon', image: null, artist: 'Pink Floyd', song: 'Breathe (In the Air)', spotifyUrl: null },
+  { day: 8, date: '2026-12-08', weekday: 'Tue', image: null, artist: 'Red Hot Chili Peppers', song: 'Dark Necessities', spotifyUrl: null },
+  { day: 9, date: '2026-12-09', weekday: 'Wed', image: null, artist: 'System of a Down', song: 'Aerials', spotifyUrl: null },
+  { day: 10, date: '2026-12-10', weekday: 'Thu', image: null, artist: 'Gorillaz', song: 'On Melancholy Hill', spotifyUrl: null },
+  { day: 11, date: '2026-12-11', weekday: 'Fri', image: null, artist: 'Pond', song: 'Waiting Around for Grace', spotifyUrl: null },
+  { day: 12, date: '2026-12-12', weekday: 'Sat', image: null, artist: 'Pond', song: 'Paint Me Silver', spotifyUrl: null },
+  { day: 13, date: '2026-12-13', weekday: 'Sun', image: null, artist: 'Gorillaz', song: 'Baby Queen', spotifyUrl: null },
+  { day: 14, date: '2026-12-14', weekday: 'Mon', image: null, artist: 'The Smashing Pumpkins', song: 'Today', spotifyUrl: null },
+  { day: 15, date: '2026-12-15', weekday: 'Tue', image: null, artist: 'Fontaines D.C.', song: "I Don't Belong", spotifyUrl: null },
+  { day: 16, date: '2026-12-16', weekday: 'Wed', image: null, artist: 'Tame Impala', song: 'Feels Like We Only Go Backwards', spotifyUrl: null },
+  { day: 17, date: '2026-12-17', weekday: 'Thu', image: null, artist: 'Mildlife', song: 'The Magnificent Moon', spotifyUrl: null },
+  { day: 18, date: '2026-12-18', weekday: 'Fri', image: null, artist: 'Eliza Rose & Interplanetary Criminal', song: 'B.O.T.A. (Baddest of Them All)', spotifyUrl: null },
+  { day: 19, date: '2026-12-19', weekday: 'Sat', image: null, artist: 'Steve Lacy', song: 'Bad Habit', spotifyUrl: null },
+  { day: 20, date: '2026-12-20', weekday: 'Sun', image: null, artist: 'Fontaines D.C.', song: 'Dublin City Sky', spotifyUrl: null },
+  { day: 21, date: '2026-12-21', weekday: 'Mon', image: null, artist: 'Connie Constance', song: 'Mood Hoover', spotifyUrl: null },
+  { day: 22, date: '2026-12-22', weekday: 'Tue', image: null, artist: 'Vegyn', song: 'Debold', spotifyUrl: null },
+  { day: 23, date: '2026-12-23', weekday: 'Wed', image: null, artist: 'Gorillaz', song: 'Demon Days', spotifyUrl: null },
+  { day: 24, date: '2026-12-24', weekday: 'Thu', image: null, artist: 'Four Tet', song: 'Teenage Birdsong', spotifyUrl: null },
+]

@@ -1,0 +1,702 @@
+/* Limmy's advent: matches the day 1 comic page (public/limmy/pages/01.jpg). */
+
+.root {
+  --night: #241512;
+  --ink: #2a1712;
+  --cream: #f7efc9;
+  --mustard: #f2c14e;
+  --orange: #e8793f;
+  --teal: #8db9a6;
+  --deep-teal: #3fb594;
+  --red: #c8473a;
+  --line: 4px;
+  --head: var(--limmy-head), 'Gaegu', cursive;
+  --body: var(--limmy-body), 'Patrick Hand', cursive;
+
+  /* Sits above the site's nav and footer so the route stands on its own. */
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--body);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.root :focus-visible {
+  outline: 3px dashed var(--cream);
+  outline-offset: 4px;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--cream);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.97 0 0 0 0 0.94 0 0 0 0 0.79 0 0 0 0.9 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 50;
+}
+
+/* ── shared colour classes (tiles, drying card, door panel) ── */
+
+.orange { background: var(--orange); color: var(--ink); }
+.teal { background: var(--teal); color: var(--ink); }
+.deepTeal { background: var(--deep-teal); color: var(--ink); }
+.cream { background: var(--cream); color: var(--ink); }
+.red { background: var(--red); color: var(--cream); }
+.mustard { background: var(--mustard); color: var(--ink); }
+
+/* A hand-drawn outline: a separate layer so the wobble filter never touches images or text. */
+.door::after,
+.frame::after,
+.drying::after,
+.doorPanel::after,
+.welcomeCard::after,
+.songCard::after,
+.bigButton::after,
+.spotifyButton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--line) solid var(--ink);
+  border-radius: inherit;
+  filter: url(#limmy-wobble);
+  pointer-events: none;
+}
+
+/* ── preview badge ── */
+
+.previewBadge {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  z-index: 60;
+  background: var(--red);
+  color: var(--cream);
+  font-family: var(--head);
+  letter-spacing: 0.15em;
+  font-size: 16px;
+  padding: 4px 14px;
+  border: 3px solid var(--ink);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── welcome ── */
+
+.welcome {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px;
+  animation: fadeIn 300ms ease-out;
+}
+
+.welcomeCard {
+  position: relative;
+  max-width: 560px;
+  width: 100%;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 22px;
+  padding: 40px 40px 36px;
+  transform: rotate(-0.8deg);
+}
+
+.welcomeTitle {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(40px, 7vw, 60px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+}
+
+.welcomeLead {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.welcomeSteps {
+  font-size: 22px;
+  padding-left: 1.4em;
+  margin-bottom: 28px;
+}
+
+.welcomeSteps li::marker {
+  font-family: var(--head);
+  font-weight: 700;
+  color: var(--red);
+}
+
+.bigButton {
+  position: relative;
+  display: inline-block;
+  min-height: 52px;
+  padding: 10px 26px;
+  border-radius: 14px;
+  background: var(--mustard);
+  color: var(--ink);
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  transform: rotate(1deg);
+  transition: transform 150ms ease;
+}
+
+.bigButton:hover {
+  transform: rotate(-1deg) scale(1.03);
+}
+
+/* ── door wall ── */
+
+.wall {
+  position: relative;
+  z-index: 1;
+  max-width: min(1040px, calc((100svh - 170px) * 1.2));
+  min-width: min(100%, 640px);
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+  animation: fadeIn 300ms ease-out;
+}
+
+.wallHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.wallTitle {
+  font-family: var(--head);
+  font-weight: 700;
+  color: var(--mustard);
+  font-size: clamp(28px, 4.4vw, 46px);
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+
+.apostrophe {
+  letter-spacing: 0;
+  margin: 0 -0.08em 0 -0.12em;
+}
+
+.wallDate {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(16px, 2vw, 22px);
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+}
+
+.frame {
+  position: relative;
+  background: var(--mustard);
+  border-radius: 24px;
+  padding: 14px;
+}
+
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.cell {
+  aspect-ratio: 4 / 5;
+}
+
+.door {
+  --tilt: 0deg;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  transform: rotate(var(--tilt));
+  transition: transform 160ms ease;
+}
+
+.door.locked {
+  background: var(--night);
+  color: var(--cream);
+  cursor: not-allowed;
+}
+
+.door.today,
+.door.opened {
+  cursor: pointer;
+}
+
+.door.opened:hover,
+.door.today:hover {
+  transform: rotate(calc(var(--tilt) * -1)) scale(1.04);
+}
+
+.door.today {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+  animation: wobble 2.4s ease-in-out infinite;
+}
+
+.number {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(26px, 4vw, 46px);
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.thumb {
+  object-fit: cover;
+  object-position: top;
+}
+
+.thumbNumber {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  padding: 0 6px;
+  transform: rotate(-2deg);
+}
+
+.headphones {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+}
+
+.shake {
+  animation: shake 420ms ease-in-out;
+}
+
+.wallFooter {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.textLink {
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 20px;
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.textLink:hover {
+  color: var(--mustard);
+}
+
+/* ── reader ── */
+
+.reader {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  padding: 0 24px 32px;
+}
+
+.readerBar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 64px;
+  background: var(--night);
+}
+
+.readerTitle {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.2em;
+  color: var(--mustard);
+  min-width: 11ch;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.readerDate {
+  color: var(--cream);
+  font-size: 18px;
+}
+
+.arrow,
+.close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  color: var(--cream);
+}
+
+.arrow:hover:not(:disabled),
+.close:hover {
+  color: var(--mustard);
+}
+
+.arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.close {
+  position: absolute;
+  right: 0;
+  padding: 0 10px;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+
+.readerBody {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  animation: fadeIn 260ms ease-out;
+}
+
+.pageWrap {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.pageButton {
+  display: block;
+  cursor: zoom-in;
+  border-radius: 6px;
+}
+
+.zoomed .pageButton {
+  width: 100%;
+  cursor: zoom-out;
+}
+
+/* Desktop: fit the page to the window height, song beside it. */
+.pageImage {
+  height: calc(100svh - 96px);
+  width: auto;
+  max-width: none;
+}
+
+.zoomed .readerBody {
+  flex-direction: column;
+}
+
+.zoomed .pageWrap {
+  width: min(100%, 1600px);
+}
+
+.zoomed .pageImage {
+  width: 100%;
+  height: auto;
+}
+
+.drying {
+  position: relative;
+  height: calc(100svh - 96px);
+  aspect-ratio: 16 / 23;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 32px;
+}
+
+.dryingTitle {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.dryingText {
+  font-size: 24px;
+}
+
+.songPanel {
+  flex: 0 0 330px;
+  width: 330px;
+}
+
+.zoomed .songPanel {
+  flex-basis: auto;
+  width: min(100%, 520px);
+}
+
+.songCaption {
+  display: inline-block;
+  background: var(--cream);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  font-size: 18px;
+  padding: 2px 10px;
+  transform: rotate(-2deg) translateY(10px);
+  position: relative;
+  z-index: 1;
+  margin-left: 12px;
+}
+
+.songCard {
+  position: relative;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 22px 18px 18px;
+  transform: rotate(0.8deg);
+}
+
+.songArtist {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.songTitle {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.embed {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 152px;
+  border: 0;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.spotifyButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 12px;
+  background: var(--deep-teal);
+  color: var(--ink);
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  transform: rotate(-1deg);
+}
+
+.spotifyButton:hover {
+  background: var(--mustard);
+}
+
+.songHint {
+  margin-top: 14px;
+  font-size: 18px;
+  color: var(--cream);
+}
+
+/* Door-opening animation: a door exactly over the page swings open. */
+.doorLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  perspective: 1400px;
+  pointer-events: none;
+}
+
+.doorPanel {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  transform-origin: left center;
+  animation: swing 600ms cubic-bezier(0.55, 0, 0.6, 1) forwards;
+}
+
+.doorPanelNumber {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(80px, 14vw, 180px);
+  letter-spacing: 0.06em;
+}
+
+/* ── phone ── */
+
+@media (max-width: 820px) {
+  .root {
+    font-size: 18px;
+  }
+
+  .wall {
+    max-width: none;
+    min-width: 0;
+    padding: 20px 14px 32px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .frame {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .reader {
+    padding: 0 0 28px;
+  }
+
+  .readerBar {
+    justify-content: flex-start;
+    padding-left: 6px;
+  }
+
+  .readerTitle {
+    font-size: 20px;
+    min-width: 0;
+  }
+
+  .readerDate {
+    display: none;
+  }
+
+  .close {
+    right: 4px;
+  }
+
+  .readerBody {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pageWrap {
+    width: 100%;
+  }
+
+  .pageButton {
+    cursor: default;
+  }
+
+  .pageImage {
+    width: 100%;
+    height: auto;
+  }
+
+  .drying {
+    height: auto;
+    width: calc(100% - 28px);
+    margin: 0 auto;
+  }
+
+  .songPanel {
+    flex-basis: auto;
+    width: calc(100% - 28px);
+  }
+
+  .welcomeCard {
+    padding: 30px 24px 28px;
+  }
+
+}
+
+/* ── motion ── */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(var(--tilt)); }
+  25% { transform: rotate(calc(var(--tilt) - 2.5deg)) scale(1.03); }
+  75% { transform: rotate(calc(var(--tilt) + 2.5deg)) scale(1.03); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(var(--tilt)) translateX(0); }
+  20% { transform: rotate(var(--tilt)) translateX(-6px); }
+  40% { transform: rotate(var(--tilt)) translateX(5px); }
+  60% { transform: rotate(var(--tilt)) translateX(-4px); }
+  80% { transform: rotate(var(--tilt)) translateX(2px); }
+}
+
+@keyframes swing {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: rotateY(-100deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door,
+  .bigButton {
+    transition: none;
+  }
+
+  .door.today,
+  .shake {
+    animation: none;
+  }
+
+  .doorLayer {
+    display: none;
+  }
+
+  .readerBody,
+  .wall,
+  .welcome {
+    animation: fadeIn 300ms ease-out;
+  }
+}
