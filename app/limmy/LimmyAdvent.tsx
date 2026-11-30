@@ -101,8 +101,7 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
   // render never disagrees with the client.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    const key = process.env.NEXT_PUBLIC_LIMMY_PREVIEW
-    const isPreview = Boolean(key) && params.get('preview') === key
+    const isPreview = params.has('preview')
     const simDate = isPreview && params.get('date') ? parseJhbDateTime(params.get('date')!) : null
 
     setPreview(isPreview)
