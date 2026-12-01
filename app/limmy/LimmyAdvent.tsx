@@ -300,6 +300,11 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
           <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
           <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
         </filter>
+        {/* A lighter hand-drawn wobble for the walk-in door, which is small and then zoomed. */}
+        <filter id="limmy-wobble-soft" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
         <symbol id="limmy-flake" viewBox="-12 -12 24 24">
           <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
             {[0, 60, 120, 180, 240, 300].map((a) => (
@@ -387,6 +392,9 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
               LIMMY<span className={styles.apostrophe}>&rsquo;</span>S ADVENT
             </h1>
             <p className={styles.wallDate}>{jhbDateLabel(now)}</p>
+            <button type="button" className={styles.helloLink} onClick={() => setView('welcome')}>
+              how this works
+            </button>
           </header>
 
           <div className={styles.treeStage}>
@@ -433,11 +441,6 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
             </div>
           </div>
 
-          <footer className={styles.wallFooter}>
-            <button type="button" className={styles.textLink} onClick={() => setView('welcome')}>
-              how this works
-            </button>
-          </footer>
 
           {/* Warm the cache for today's page so the door opens onto it straight away. */}
           {todayData?.image && (
@@ -527,9 +530,10 @@ const WALK_MS = 3400
 /*
  * First person: you stand in a little room with the day's door at the far wall.
  * The whole room comes towards you as you walk (the view bobs with each step),
- * you stop at the door, it creaks open onto light, and you walk through.
+ * you stop at the door, it creaks open onto the day's comic, and you walk into it.
+ * Days without a page yet open onto plain orange light instead.
  */
-function WalkIn({ day }: { day: number }) {
+function WalkIn({ day, image }: { day: number; image?: string }) {
   return (
     <div className={styles.walk} aria-hidden="true">
       <div className={styles.walkBob}>
@@ -540,11 +544,14 @@ function WalkIn({ day }: { day: number }) {
           </div>
           <div className={styles.walkSpill} />
           <div className={styles.walkFrame}>
-            <div className={styles.walkLight} />
-            <div className={`${styles.walkDoor} ${styles[colourFor(day)]}`}>
-              <span className={styles.walkWreath}>
-                <span className={styles.walkNumber}>{day}</span>
-              </span>
+            <div className={styles.walkLight}>
+              {image && <Image src={image} alt="" fill sizes={PAGE_SIZES} className={styles.walkComic} />}
+            </div>
+            <div className={`${styles.walkDoor} ${styles[`walkDoor_${colourFor(day)}`]}`}>
+              <span className={styles.walkPane} />
+              <WalkWreath />
+              <span className={styles.walkTag}>{pad(day)}</span>
+              <span className={styles.walkPanel} />
               <span className={styles.walkKnob} />
             </div>
           </div>
@@ -552,6 +559,41 @@ function WalkIn({ day }: { day: number }) {
       </div>
       <div className={styles.walkFlash} />
     </div>
+  )
+}
+
+/* A wreath drawn like the comics: flat leaves, thin brown outlines, red berries and a bow. */
+const WREATH_LEAVES = Array.from({ length: 14 }, (_, i) => (i * 360) / 14)
+
+function WalkWreath() {
+  return (
+    <svg className={styles.walkWreath} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#2a1712" strokeWidth="17" />
+      <circle cx="50" cy="50" r="33" fill="none" stroke="#3f7d55" strokeWidth="14" />
+      {WREATH_LEAVES.map((a, i) => (
+        <ellipse
+          key={a}
+          cx="50"
+          cy="17"
+          rx="5.5"
+          ry="10"
+          transform={`rotate(${a + (i % 2 ? 9 : -9)} 50 50) rotate(${i % 2 ? 35 : -35} 50 17)`}
+          fill={i % 2 ? '#2f6544' : '#4f9467'}
+          stroke="#2a1712"
+          strokeWidth="1.4"
+        />
+      ))}
+      {[30, 100, 150, 215, 300].map((a) => (
+        <circle key={a} cx="50" cy="19" r="3.4" transform={`rotate(${a} 50 50)`} fill="#c0442f" stroke="#2a1712" strokeWidth="1.2" />
+      ))}
+      <g stroke="#2a1712" strokeWidth="1.6" strokeLinejoin="round" fill="#c0442f">
+        <path d="M50 84 L34 74 L33 92 Z" />
+        <path d="M50 84 L66 74 L67 92 Z" />
+        <path d="M48 86 L42 99 L47 97 L50 88 Z" />
+        <path d="M52 86 L58 99 L53 97 L50 88 Z" />
+        <rect x="45.5" y="80" width="9" height="8" rx="2" />
+      </g>
+    </svg>
   )
 }
 
@@ -612,7 +654,7 @@ function ReaderBody(props: {
         )}
       </div>
 
-      {stage === 'opening' && <WalkIn day={day.day} />}
+      {stage === 'opening' && <WalkIn day={day.day} image={day.image} />}
 
       <SongPanel day={day} stage={stage} onReveal={reveal} />
     </div>

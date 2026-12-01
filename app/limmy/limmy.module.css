@@ -129,9 +129,10 @@
 
 .previewBadge {
   position: fixed;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%) rotate(-1.5deg);
+  left: 8px;
+  bottom: 8px;
+  transform: rotate(-1.5deg);
+  opacity: 0.85;
   z-index: 60;
   background: var(--red);
   color: var(--ink);
@@ -272,6 +273,22 @@
   font-size: clamp(18px, 1.8vw, 26px);
   letter-spacing: 0.22em;
   white-space: nowrap;
+}
+
+/* Back to the hello screen: sits under the date where it's easy to find. */
+.helloLink {
+  margin-top: 10px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 20px;
+  color: var(--cream);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.helloLink:hover {
+  color: var(--gold);
 }
 
 .treeStage {
@@ -458,28 +475,6 @@
   animation: shake 420ms ease-in-out;
 }
 
-.wallFooter {
-  display: flex;
-  justify-content: flex-end;
-  padding: 20px 56px;
-  background: var(--cream);
-  border-top: 3px solid var(--ink);
-}
-
-.textLink {
-  min-height: 44px;
-  padding: 0 4px;
-  font-size: 22px;
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.textLink:hover {
-  color: var(--red);
-}
-
 /* Not enough room beside the tree: the title goes above it. */
 @media (max-width: 1240px) {
   .wallHeader {
@@ -516,9 +511,9 @@
   padding: 0 24px 32px;
 }
 
+/* No band of its own: the bar sits straight on the night sky, and scrolls with the page. */
 .readerBar {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 5;
   margin: 0 -24px;
   display: flex;
@@ -526,11 +521,6 @@
   justify-content: center;
   gap: 18px;
   height: 84px;
-  background-color: #183427;
-  background-image: radial-gradient(circle, var(--red) 2.6px, transparent 3.2px);
-  background-size: 22px 8px;
-  background-repeat: repeat-x;
-  background-position: 0 100%;
 }
 
 .readerTitle {
@@ -869,7 +859,7 @@
   height: var(--horizon);
   background-color: #1b4532;
   background-image:
-    radial-gradient(ellipse at 50% 85%, rgba(255, 226, 140, 0.22), transparent 45%),
+    radial-gradient(ellipse at 50% 85%, rgba(243, 138, 46, 0.12), transparent 40%),
     repeating-linear-gradient(90deg, rgba(251, 243, 217, 0.05) 0 22px, transparent 22px 44px);
   border-bottom: 10px solid var(--ink);
 }
@@ -901,7 +891,7 @@
     repeating-linear-gradient(90deg, transparent 0 66px, rgba(42, 23, 18, 0.75) 66px 70px);
 }
 
-/* Warm light spilling out under the door onto the boards. */
+/* Orange sunlight spilling out under the door onto the boards. */
 .walkSpill {
   position: absolute;
   top: var(--horizon);
@@ -910,7 +900,7 @@
   height: 16svh;
   transform: translateX(-50%);
   transform-origin: 50% 0;
-  background: radial-gradient(ellipse at 50% 0%, rgba(255, 226, 140, 0.65), rgba(255, 226, 140, 0) 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(243, 138, 46, 0.4), rgba(243, 138, 46, 0) 65%);
   animation: walkSpill 3400ms forwards;
 }
 
@@ -921,10 +911,10 @@
   height: var(--door-h);
   aspect-ratio: 1 / 2;
   transform: translateX(-50%);
-  border: 1.1svh solid var(--cream);
+  border: 1.1svh solid #f3ead0;
   border-bottom: 0;
-  border-radius: 1svh 1svh 0 0;
-  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 2px var(--ink);
+  border-radius: 0.6svh 0.6svh 0 0;
+  box-shadow: 0 0 0 max(2px, 0.32svh) var(--ink), inset 0 0 0 max(2px, 0.32svh) var(--ink);
   background: var(--ink);
   perspective: 900px;
 }
@@ -932,59 +922,114 @@
 .walkLight {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 60%, #fffbe6 0%, var(--cream) 35%, var(--gold) 80%);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, #f9a540 0%, #f38a2e 60%, #e9732a 100%);
 }
 
+/* The day's page, seen through the doorway. */
+.walkComic {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/*
+ * The door, drawn like the doors in the comics: flat muted colour with a speckled
+ * grain, thin wobbly brown outlines, a glass pane up top and a panel below.
+ * Christmas colours, toned down to the comic's palette.
+ */
 .walkDoor {
+  --door-ink: #2a1712;
+  --door-line: max(2px, 0.32svh);
   position: absolute;
   inset: 0 0 3% 0;
   transform-origin: left center;
-  box-shadow: inset 0 0 0 3px var(--ink);
+  background-color: var(--door-colour, #c0442f);
+  background-image:
+    radial-gradient(rgba(42, 23, 18, 0.13) 0.6px, transparent 1px),
+    radial-gradient(rgba(42, 23, 18, 0.09) 0.6px, transparent 1px),
+    radial-gradient(rgba(251, 243, 217, 0.1) 0.6px, transparent 1px);
+  background-size: 13px 17px, 19px 11px, 23px 29px;
+  background-position: 0 0, 7px 5px, 4px 13px;
+  box-shadow: inset 0 0 0 var(--door-line) var(--door-ink);
+  filter: url(#limmy-wobble-soft);
   animation: walkDoor 3400ms forwards;
+}
+
+.walkDoor_red { --door-colour: #c0442f; }
+.walkDoor_green { --door-colour: #3f7d55; }
+.walkDoor_gold { --door-colour: #e2a93b; }
+
+/* Glass pane, the sage of the comic's walls. */
+.walkPane {
+  position: absolute;
+  top: 8%;
+  left: 15%;
+  right: 15%;
+  height: 34%;
+  border-radius: 0.6svh;
+  background-color: #9cbfae;
+  background-image:
+    radial-gradient(rgba(42, 23, 18, 0.12) 0.6px, transparent 1px),
+    radial-gradient(rgba(42, 23, 18, 0.08) 0.6px, transparent 1px);
+  background-size: 13px 11px, 17px 19px;
+  background-position: 0 0, 6px 8px;
+  box-shadow: 0 0 0 var(--door-line) var(--door-ink);
 }
 
 .walkWreath {
   position: absolute;
-  top: 14%;
+  top: 9%;
   left: 50%;
-  width: 62%;
-  aspect-ratio: 1;
+  width: 70%;
   transform: translateX(-50%);
-  border-radius: 50%;
-  border: 1.5svh solid #2f7a45;
-  box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 2px var(--ink);
-  background-image:
-    radial-gradient(circle at 18% 30%, var(--red) 0 0.5svh, transparent 0.6svh),
-    radial-gradient(circle at 82% 36%, var(--red) 0 0.5svh, transparent 0.6svh),
-    radial-gradient(circle at 50% 92%, var(--red) 0 0.6svh, transparent 0.7svh);
-  display: grid;
-  place-items: center;
+  overflow: visible;
 }
 
-.walkNumber {
+/* The day number on a little caption box, like the time stamps in the comic. */
+.walkTag {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  padding: 0.3svh 1.1svh;
+  background: #f3ead0;
+  box-shadow: 0 0 0 var(--door-line) var(--door-ink);
   font-family: var(--head);
   font-weight: 700;
-  font-size: 4.6svh;
-  line-height: 1;
-  color: var(--cream);
-  text-shadow: 0.25svh 0.25svh 0 var(--ink);
+  font-size: 2.6svh;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  color: var(--door-ink);
+}
+
+.walkPanel {
+  position: absolute;
+  top: 62%;
+  bottom: 7%;
+  left: 15%;
+  right: 15%;
+  border-radius: 0.4svh;
+  box-shadow:
+    0 0 0 var(--door-line) var(--door-ink),
+    inset 0.5svh 0.5svh 0 rgba(42, 23, 18, 0.14);
 }
 
 .walkKnob {
   position: absolute;
-  right: 12%;
-  top: 56%;
-  width: 10%;
+  right: 7%;
+  top: 52%;
+  width: 7%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 2px var(--ink);
+  background: #e2a93b;
+  box-shadow: 0 0 0 var(--door-line) var(--door-ink), inset -0.25svh -0.25svh 0 rgba(42, 23, 18, 0.25);
 }
 
+/* At the end of the zoom, fade to the night sky the page sits on. */
 .walkFlash {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 50%, #fffbe6 0%, var(--cream) 60%);
+  background: var(--night);
   opacity: 0;
   animation: walkFlash 3400ms forwards;
 }
@@ -993,6 +1038,28 @@
   margin-top: 18px;
   font-size: 20px;
   white-space: nowrap;
+}
+
+/* ── tablets and phones on their side: the date drops out of the bar so it can't run into 'back to the tree' ── */
+
+@media (max-width: 1180px) {
+  .readerDate {
+    display: none;
+  }
+
+  .close {
+    font-size: 20px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .readerBar {
+    height: 60px;
+  }
+
+  .readerTitle {
+    font-size: 28px;
+  }
 }
 
 /* ── phone ── */
@@ -1010,12 +1077,7 @@
     width: 100%;
   }
 
-  .wallFooter {
-    justify-content: center;
-    padding: 16px;
-  }
-
-  .holly {
+    .holly {
     width: 90px;
     right: 28px;
     top: -26px;
@@ -1092,6 +1154,35 @@
     padding: 30px 24px 28px;
   }
 
+  /* Song screen: hint and button centred under the card, clear of its shadow. */
+  .stage_song .songHint {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  .stage_song .revealButton {
+    display: block;
+    margin: 14px auto 0;
+  }
+
+  /* Page screen: a smaller song pill so it covers less of the comic. */
+  .stage_page .songPanel {
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .songLink {
+    gap: 9px;
+    padding: 6px 16px 6px 6px;
+    font-size: 17px;
+    box-shadow: 4px 4px 0 var(--red);
+  }
+
+  .playDot {
+    width: 32px;
+    height: 32px;
+  }
+
 
 }
 
@@ -1163,12 +1254,12 @@
 }
 
 @keyframes walkFlash {
-  0%, 76% { opacity: 0; }
-  92%, 100% { opacity: 1; }
+  0%, 85% { opacity: 0; }
+  95%, 100% { opacity: 1; }
 }
 
 @keyframes walkOut {
-  0%, 93% { opacity: 1; }
+  0%, 95% { opacity: 1; }
   100% { opacity: 0; }
 }
 
