@@ -79,21 +79,80 @@ function makeSnow(): Flake[] {
   }))
 }
 
-/* A string of lights for the top of the door wall. */
-const GARLAND_W = 1000
-const GARLAND_SPANS = 6
-const garlandY = (x: number) => {
-  const t = (x % (GARLAND_W / GARLAND_SPANS)) / (GARLAND_W / GARLAND_SPANS)
-  return 6 + 26 * 4 * t * (1 - t)
+/* ── the tree ──
+ * Everything is laid out in tree units: the tree is 100 wide and TREE_H tall,
+ * and the tags are placed in percentages of that, so it scales as one piece.
+ * Days climb from the bottom-left (1) row by row up to the star (24).
+ */
+const TREE_H = 106
+const TAG = 10 // tag width and height
+const TAG_GAP = 2.4
+// Rows from the top. Three tiers of two rows each: 2+3 | 3+4 | 5+6 = 23 tags, plus the star.
+const ROW_COUNTS = [2, 3, 3, 4, 5, 6]
+const ROW_Y = [26, 38, 51, 63, 76, 88]
+const TIERS = [
+  { top: 66, topHalf: 26, bottom: 95, bottomHalf: 47 },
+  { top: 41, topHalf: 13, bottom: 70, bottomHalf: 33 },
+  { top: 13, topHalf: 0, bottom: 45, bottomHalf: 25 },
+]
+const STAR = { x: 50, y: 11, size: 19 }
+
+type TagSpot = { day: number; x: number; y: number }
+
+const TAG_SPOTS: TagSpot[] = (() => {
+  const spots: TagSpot[] = []
+  let day = 1
+  for (let r = ROW_COUNTS.length - 1; r >= 0; r--) {
+    const n = ROW_COUNTS[r]
+    const width = n * TAG + (n - 1) * TAG_GAP
+    for (let i = 0; i < n; i++) spots.push({ day: day++, x: 50 - width / 2 + TAG / 2 + i * (TAG + TAG_GAP), y: ROW_Y[r] })
+  }
+  return spots
+})()
+
+const tierPath = (t: (typeof TIERS)[number], inset = 0, lift = 0) => {
+  const top = t.top + inset
+  const bottom = t.bottom - lift
+  const bh = t.bottomHalf - inset * 1.4
+  const scallops = Math.max(3, Math.round((bh * 2) / 7))
+  const w = (bh * 2) / scallops
+  let d = t.topHalf ? `M${50 - t.topHalf + inset} ${top} L${50 + t.topHalf - inset} ${top}` : `M50 ${top}`
+  d += ` L${50 + bh} ${bottom}`
+  for (let i = 0; i < scallops; i++) {
+    const x0 = 50 + bh - i * w
+    d += ` Q${(x0 - w / 2).toFixed(2)} ${(bottom + 3).toFixed(2)} ${(x0 - w).toFixed(2)} ${bottom}`
+  }
+  return d + ' Z'
 }
-const GARLAND_PATH = Array.from({ length: 101 }, (_, i) => {
-  const x = (i / 100) * GARLAND_W
-  return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${garlandY(x === GARLAND_W ? GARLAND_W - 0.01 : x).toFixed(1)}`
-}).join(' ')
-const BULBS = Array.from({ length: 23 }, (_, i) => {
-  const x = ((i + 0.5) / 23) * GARLAND_W
-  return { x, y: garlandY(x), colour: (['red', 'gold', 'green', 'cream'] as const)[i % 4], tilt: (i % 2 ? 1 : -1) * (6 + (i % 3) * 4) }
-})
+
+const tinselPath = (t: (typeof TIERS)[number]) => {
+  const y = t.bottom - 2.2
+  const half = t.bottomHalf - 4
+  return `M${50 - half} ${y} Q50 ${y + 2.6} ${50 + half} ${y}`
+}
+
+/* A string of lights over each row; bulbs hang between the tags and at both ends. */
+const LIGHT_COLOURS = ['red', 'gold', 'green', 'cream'] as const
+const STRINGS = (() => {
+  let k = 0
+  return ROW_COUNTS.map((n, r) => {
+    const width = n * TAG + (n - 1) * TAG_GAP
+    const left = 50 - width / 2 - 2.5
+    const right = 50 + width / 2 + 2.5
+    const y = ROW_Y[r] - TAG / 2 - 0.8
+    const xs = [left, ...Array.from({ length: n - 1 }, (_, i) => 50 - width / 2 + TAG + TAG_GAP / 2 + i * (TAG + TAG_GAP)), right]
+    let d = `M${left - 1.5} ${y - 0.6}`
+    xs.forEach((x, i) => {
+      const prev = i === 0 ? left - 1.5 : xs[i - 1]
+      d += ` Q${((prev + x) / 2).toFixed(2)} ${(y + 1.6).toFixed(2)} ${x.toFixed(2)} ${y}`
+    })
+    d += ` Q${(right + 0.75).toFixed(2)} ${(y + 0.6).toFixed(2)} ${(right + 1.5).toFixed(2)} ${y - 0.6}`
+    const bulbs = xs.map((x, i) => ({ x, y, colour: LIGHT_COLOURS[k++ % LIGHT_COLOURS.length], tilt: (i % 2 ? 1 : -1) * 10 }))
+    return { d, bulbs }
+  })
+})()
+
+const pct = (x: number, y: number) => ({ left: `${x}%`, top: `${(y / TREE_H) * 100}%` })
 
 /* ── spotify ── */
 
@@ -297,6 +356,7 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
       {mounted && view === 'welcome' && (
         <main className={styles.welcome}>
           <div className={styles.welcomeCard}>
+            <Holly className={styles.holly} />
             <h1 className={styles.welcomeTitle}>Hello, Ramen.</h1>
             <p className={styles.welcomeLead}>
               This is your advent calendar &rsquo;26. You already know how this works: 24 days until Christmas, one
@@ -329,57 +389,48 @@ export default function LimmyAdvent({ fontClassName }: { fontClassName: string }
             <p className={styles.wallDate}>{jhbDateLabel(now)}</p>
           </header>
 
-          <Garland />
-
-          <div className={styles.frame}>
-            <ol className={styles.grid}>
-              {days.map((d) => {
-                const state = doorState(d.day)
+          <div className={styles.treeStage}>
+            <div className={styles.tree}>
+              <TreeDrawing />
+              {[...TAG_SPOTS, { day: 24, x: STAR.x, y: STAR.y }].map(({ day: n, x, y }) => {
+                const d = days[n - 1]
+                const state = doorState(n)
                 const label =
-                  state === 'locked'
-                    ? `Day ${d.day}, locked`
-                    : state === 'today'
-                      ? `Day ${d.day}, today, open the door`
-                      : `Day ${d.day}, opened`
-                const showThumb = state === 'opened' && d.image
+                  state === 'locked' ? `Day ${n}, locked` : state === 'today' ? `Day ${n}, today, open the door` : `Day ${n}, opened`
+                const isStar = n === 24
+                const showThumb = !isStar && state === 'opened' && d.image
                 return (
-                  <li key={d.day} className={styles.cell}>
-                    <button
-                      type="button"
-                      ref={(el) => {
-                        doorRefs.current[d.day] = el
-                      }}
-                      aria-label={label}
-                      aria-disabled={state === 'locked' || undefined}
-                      onClick={() => openDoor(d.day)}
-                      style={tiltStyle(d.day)}
-                      className={[
-                        styles.door,
-                        styles[state],
-                        state === 'locked' ? '' : styles[colourFor(d.day)],
-                        shaking === d.day ? styles.shake : '',
-                      ].join(' ')}
-                    >
-                      {showThumb ? (
-                        <>
-                          <Image
-                            src={d.image!}
-                            alt=""
-                            fill
-                            sizes="(max-width: 820px) 25vw, 170px"
-                            className={styles.thumb}
-                          />
-                          <span className={styles.thumbNumber}>{pad(d.day)}</span>
-                        </>
-                      ) : (
-                        <span className={styles.number}>{d.day}</span>
-                      )}
-                      {state === 'today' && <Headphones className={styles.headphones} />}
-                    </button>
-                  </li>
+                  <button
+                    key={n}
+                    type="button"
+                    ref={(el) => {
+                      doorRefs.current[n] = el
+                    }}
+                    aria-label={label}
+                    aria-disabled={state === 'locked' || undefined}
+                    onClick={() => openDoor(n)}
+                    style={{ ...pct(x, y), ...tiltStyle(n) }}
+                    className={[
+                      isStar ? styles.star : styles.door,
+                      styles[state],
+                      state === 'opened' && !showThumb && !isStar ? styles.red : '',
+                      shaking === n ? styles.shake : '',
+                    ].join(' ')}
+                  >
+                    {isStar && <StarShape />}
+                    {showThumb ? (
+                      <>
+                        <Image src={d.image!} alt="" fill sizes="(max-width: 820px) 12vw, 90px" className={styles.thumb} />
+                        <span className={styles.thumbNumber}>{pad(n)}</span>
+                      </>
+                    ) : (
+                      <span className={styles.number}>{n}</span>
+                    )}
+                    {state === 'today' && !isStar && <Headphones className={styles.headphones} />}
+                  </button>
                 )
               })}
-            </ol>
+            </div>
           </div>
 
           <footer className={styles.wallFooter}>
@@ -446,11 +497,8 @@ function Reader(props: {
         <button type="button" className={styles.arrow} onClick={props.onNext} disabled={!props.canNext} aria-label="Next day">
           <Arrow dir="right" />
         </button>
-        <button type="button" ref={props.closeRef} className={styles.close} onClick={props.onClose} aria-label="Close, back to the doors">
-          <span aria-hidden="true">doors</span>
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
-            <path d="M4 4 L16 16 M16 4 L4 16" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-          </svg>
+        <button type="button" ref={props.closeRef} className={styles.close} onClick={props.onClose}>
+          back to the tree
         </button>
       </nav>
 
@@ -617,10 +665,9 @@ function SongPanel({ day, stage, onReveal }: { day: LimmyDay; stage: Stage; onRe
         </>
       ) : (
         <a className={styles.songLink} href={day.spotifyUrl ?? spotifySearch(day)} target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
-            <path d="M7 15.5 V4.5 L16 2.5 V13.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
-            <circle cx="5" cy="15.5" r="2.6" fill="currentColor" />
-            <circle cx="14" cy="13.5" r="2.6" fill="currentColor" />
+          <svg className={styles.playDot} viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="20" r="18" fill="var(--red)" stroke="var(--ink)" strokeWidth="3" />
+            <path d="M16 12.5 L28 20 L16 27.5 Z" fill="var(--cream)" />
           </svg>
           <span>
             {day.artist} &middot; {day.song}
@@ -634,39 +681,77 @@ function SongPanel({ day, stage, onReveal }: { day: LimmyDay; stage: Stage; onRe
 /* ── little drawings ── */
 
 /*
- * The lights chase: each colour takes its turn to glow (red, gold, green, cream)
- * while the rest go dim, round and round.
+ * The tree itself: trunk, three scalloped tiers with a dashed tinsel line, and a
+ * string of lights over each row. The lights chase: each colour takes its turn
+ * to glow (red, gold, green, cream) while the rest go dim.
  */
 const CHASE_S = 2.4
 const CHASE_GROUPS = 4
 
-function Garland() {
+function TreeDrawing() {
+  let bulb = 0
   return (
-    <svg className={styles.garland} viewBox={`0 0 ${GARLAND_W} 60`} aria-hidden="true" focusable="false">
+    <svg className={styles.treeSvg} viewBox={`0 0 100 ${TREE_H}`} aria-hidden="true" focusable="false">
       <defs>
         <filter id="limmy-bulb-glow" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="5" />
+          <feGaussianBlur stdDeviation="0.9" />
         </filter>
       </defs>
-      <path d={GARLAND_PATH} fill="none" stroke="#2a1712" strokeWidth="3" strokeLinecap="round" />
-      {BULBS.map((b, i) => {
-        const delay = { animationDelay: `${((i % CHASE_GROUPS) * CHASE_S) / CHASE_GROUPS}s` }
-        return (
-          <g key={i} transform={`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${b.tilt})`}>
-            <ellipse
-              cx="0"
-              cy="16"
-              rx="13"
-              ry="16"
-              filter="url(#limmy-bulb-glow)"
-              className={`${styles.bulbGlow} ${styles[`bulb_${b.colour}`]}`}
-              style={delay}
-            />
-            <rect x="-4" y="0" width="8" height="7" rx="1.5" fill="#2a1712" />
-            <ellipse cx="0" cy="16" rx="7" ry="10" className={`${styles.bulb} ${styles[`bulb_${b.colour}`]}`} style={delay} />
-          </g>
-        )
-      })}
+      <rect x="44.5" y="92" width="11" height="12.5" rx="0.8" fill="#7a4529" stroke="var(--ink)" strokeWidth="0.7" />
+      <path d="M50 94 V103" stroke="var(--cream)" strokeWidth="0.5" strokeDasharray="1.2 1.2" />
+      {TIERS.map((t, i) => (
+        <g key={i}>
+          <path d={tierPath(t)} fill="#2f8a4f" stroke="var(--ink)" strokeWidth="0.7" strokeLinejoin="round" />
+          <path d={tinselPath(t)} fill="none" stroke="var(--cream)" strokeWidth="0.45" strokeDasharray="1.4 1.2" strokeLinecap="round" opacity="0.85" />
+        </g>
+      ))}
+      {STRINGS.map((row, r) => (
+        <g key={r}>
+          <path d={row.d} fill="none" stroke="var(--ink)" strokeWidth="0.45" strokeLinecap="round" />
+          {row.bulbs.map((b) => {
+            const delay = { animationDelay: `${((bulb++ % CHASE_GROUPS) * CHASE_S) / CHASE_GROUPS}s` }
+            return (
+              <g key={b.x} transform={`translate(${b.x.toFixed(2)} ${b.y.toFixed(2)}) rotate(${b.tilt})`}>
+                <ellipse cx="0" cy="1.9" rx="1.7" ry="2" filter="url(#limmy-bulb-glow)" className={`${styles.bulbGlow} ${styles[`bulb_${b.colour}`]}`} style={delay} />
+                <rect x="-0.5" y="0" width="1" height="0.8" fill="var(--ink)" />
+                <ellipse cx="0" cy="1.9" rx="0.85" ry="1.25" className={`${styles.bulb} ${styles[`bulb_${b.colour}`]}`} style={delay} />
+              </g>
+            )
+          })}
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+/* The star on top, for day 24: a cream star with a dashed red star inside. */
+const starPoints = (outer: number, inner: number) =>
+  Array.from({ length: 10 }, (_, i) => {
+    const r = i % 2 ? inner : outer
+    const a = (Math.PI / 5) * i - Math.PI / 2
+    return `${(50 + r * Math.cos(a)).toFixed(2)},${(52 + r * Math.sin(a)).toFixed(2)}`
+  }).join(' ')
+
+function StarShape() {
+  return (
+    <svg className={styles.starSvg} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+      <polygon points={starPoints(49, 22)} className={styles.starFill} stroke="var(--ink)" strokeWidth="3.5" strokeLinejoin="round" />
+      <polygon points={starPoints(38, 17)} fill="none" stroke="var(--red)" strokeWidth="2" strokeDasharray="5 4" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/* A holly sprig: two leaves and three berries. */
+function Holly({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 120 70" aria-hidden="true" focusable="false">
+      <g stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round">
+        <path d="M58 40 C40 18 20 16 4 22 C14 26 12 32 20 34 C16 40 26 42 30 40 C34 46 46 44 58 40 Z" fill="#2f8a4f" />
+        <path d="M62 40 C80 18 100 16 116 22 C106 26 108 32 100 34 C104 40 94 42 90 40 C86 46 74 44 62 40 Z" fill="#2f8a4f" />
+        <circle cx="54" cy="46" r="8" fill="var(--red)" />
+        <circle cx="68" cy="46" r="8" fill="var(--red)" />
+        <circle cx="61" cy="34" r="8" fill="var(--red)" />
+      </g>
     </svg>
   )
 }
