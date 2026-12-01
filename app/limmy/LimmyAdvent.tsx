@@ -477,20 +477,26 @@ type Stage = 'song' | 'opening' | 'page'
 const WALK_MS = 3400
 
 /*
- * First person: the door stands in the distance, you walk up to it (the view
- * bobs with each step, the floor slides under you), it creaks open onto light,
- * and you walk through into the page.
+ * First person: you stand in a little room with the day's door at the far wall.
+ * The whole room comes towards you as you walk (the view bobs with each step),
+ * you stop at the door, it creaks open onto light, and you walk through.
  */
 function WalkIn({ day }: { day: number }) {
   return (
     <div className={styles.walk} aria-hidden="true">
-      <div className={styles.walkFloor} />
-      <div className={styles.walkApproach}>
-        <div className={styles.walkBob}>
+      <div className={styles.walkBob}>
+        <div className={styles.walkScene}>
+          <div className={styles.walkWall} />
+          <div className={styles.walkFloor}>
+            <div className={styles.walkPlanks} />
+          </div>
+          <div className={styles.walkSpill} />
           <div className={styles.walkFrame}>
             <div className={styles.walkLight} />
             <div className={`${styles.walkDoor} ${styles[colourFor(day)]}`}>
-              <span className={styles.walkNumber}>{day}</span>
+              <span className={styles.walkWreath}>
+                <span className={styles.walkNumber}>{day}</span>
+              </span>
               <span className={styles.walkKnob} />
             </div>
           </div>
