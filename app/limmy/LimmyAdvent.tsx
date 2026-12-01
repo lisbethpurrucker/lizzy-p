@@ -533,7 +533,7 @@ const WALK_MS = 3400
  * you stop at the door, it creaks open onto the day's comic, and you walk into it.
  * Days without a page yet open onto plain orange light instead.
  */
-function WalkIn({ day, image }: { day: number; image?: string }) {
+function WalkIn({ day, image }: { day: number; image?: string | null }) {
   return (
     <div className={styles.walk} aria-hidden="true">
       <div className={styles.walkBob}>
