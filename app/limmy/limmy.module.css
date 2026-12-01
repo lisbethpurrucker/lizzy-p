@@ -1,15 +1,15 @@
-/* Limmy's advent: matches the day 1 comic page (public/limmy/pages/01.jpg). */
+/* Limmy's advent: Christmas colours. Pine-green night, red and holly-green doors, gold accents. */
 
 .root {
-  --night: #1e3a2b;
+  --night: #163a2b;
   --ink: #2a1712;
-  --cream: #f8f0bf;
-  --mustard: #ecc046;
-  --orange: #ea7c41;
-  --teal: #95bba1;
+  --cream: #fbf3d9;
+  --gold: #f2c230;
+  --red: #c9332d;
+  --green: #4f9a5b;
   --line: 4px;
   --head: var(--limmy-head), 'Gaegu', cursive;
-  --body: var(--limmy-body), 'Patrick Hand', cursive;
+  --body: var(--limmy-body), 'Grandstander', cursive;
 
   /* Sits above the site's nav and footer so the route stands on its own. */
   position: fixed;
@@ -17,7 +17,11 @@
   z-index: 1000;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--night);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(201, 51, 45, 0.22), transparent 38%),
+    radial-gradient(circle at 88% 6%, rgba(242, 194, 48, 0.14), transparent 32%),
+    var(--night);
+  background-attachment: fixed;
   color: var(--cream);
   font-family: var(--body);
   font-size: 20px;
@@ -54,10 +58,9 @@
 
 .flake {
   position: absolute;
-  top: -10px;
-  border-radius: 50%;
-  background: var(--cream);
-  opacity: 0.8;
+  top: -30px;
+  opacity: 0.9;
+  overflow: visible;
   animation-name: fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -77,12 +80,17 @@
 .bulb {
   stroke: var(--ink);
   stroke-width: 2.5;
-  animation: twinkle 2.6s ease-in-out infinite;
+  animation: bulbChase 2.4s linear infinite;
 }
 
-.bulb_orange { fill: var(--orange); }
-.bulb_teal { fill: var(--teal); }
-.bulb_mustard { fill: var(--mustard); }
+.bulbGlow {
+  opacity: 0;
+  animation: glowChase 2.4s linear infinite;
+}
+
+.bulb_red { fill: var(--red); }
+.bulb_green { fill: var(--green); }
+.bulb_gold { fill: var(--gold); }
 .bulb_cream { fill: var(--cream); }
 
 .grain {
@@ -96,15 +104,14 @@
 
 /* ── shared colour classes (tiles, drying card, door panel) ── */
 
-.orange { background: var(--orange); color: var(--ink); }
-.teal { background: var(--teal); color: var(--ink); }
-.mustard { background: var(--mustard); color: var(--ink); }
+.red { background: var(--red); color: var(--cream); }
+.green { background: var(--green); color: var(--ink); }
+.gold { background: var(--gold); color: var(--ink); }
 
 /* A hand-drawn outline: a separate layer so the wobble filter never touches images or text. */
 .door::after,
 .frame::after,
 .drying::after,
-.doorPanel::after,
 .welcomeCard::after,
 .songCard::after,
 .bigButton::after,
@@ -118,6 +125,17 @@
   pointer-events: none;
 }
 
+/* Everything but the doors (which clip their contents) draws the line a touch outside
+   its own edge, so the wobble never lets the cream background peek out past the ink. */
+.frame::after,
+.drying::after,
+.welcomeCard::after,
+.songCard::after,
+.bigButton::after,
+.spotifyButton::after {
+  inset: -3px;
+}
+
 /* ── preview badge ── */
 
 .previewBadge {
@@ -126,7 +144,7 @@
   bottom: 14px;
   transform: translateX(-50%) rotate(-1.5deg);
   z-index: 60;
-  background: var(--orange);
+  background: var(--red);
   color: var(--ink);
   font-family: var(--head);
   letter-spacing: 0.15em;
@@ -158,6 +176,7 @@
   border-radius: 22px;
   padding: 40px 40px 36px;
   transform: rotate(-0.8deg);
+  box-shadow: 10px 10px 0 var(--red);
 }
 
 .welcomeTitle {
@@ -174,8 +193,12 @@
   margin-bottom: 18px;
 }
 
-.welcomeLead:last-of-type {
-  margin-bottom: 28px;
+.welcomeSign {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 4px 0 28px;
+  transform: rotate(-2deg);
+  transform-origin: left center;
 }
 
 .bigButton {
@@ -184,7 +207,7 @@
   min-height: 52px;
   padding: 10px 26px;
   border-radius: 14px;
-  background: var(--mustard);
+  background: var(--gold);
   color: var(--ink);
   font-family: var(--head);
   font-weight: 700;
@@ -192,6 +215,7 @@
   letter-spacing: 0.08em;
   transform: rotate(1deg);
   transition: transform 150ms ease;
+  box-shadow: 5px 5px 0 var(--green);
 }
 
 .bigButton:hover {
@@ -221,7 +245,8 @@
 .wallTitle {
   font-family: var(--head);
   font-weight: 700;
-  color: var(--mustard);
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--red);
   font-size: clamp(28px, 4.4vw, 46px);
   letter-spacing: 0.18em;
   line-height: 1;
@@ -245,6 +270,7 @@
   background: var(--cream);
   border-radius: 24px;
   padding: 14px;
+  box-shadow: 12px 12px 0 var(--red);
 }
 
 .grid {
@@ -273,7 +299,9 @@
 }
 
 .door.locked {
-  background: var(--night);
+  background-color: #0f2d21;
+  background-image: radial-gradient(rgba(251, 243, 217, 0.1) 1.8px, transparent 2.3px);
+  background-size: 12px 12px;
   color: var(--cream);
   cursor: not-allowed;
 }
@@ -335,7 +363,7 @@
 }
 
 .wallFooter {
-  margin-top: 18px;
+  margin-top: 36px;
   display: flex;
   justify-content: flex-end;
 }
@@ -351,7 +379,7 @@
 }
 
 .textLink:hover {
-  color: var(--mustard);
+  color: var(--gold);
 }
 
 /* ── reader ── */
@@ -359,6 +387,7 @@
 .reader {
   position: relative;
   z-index: 1;
+  overflow-x: clip;
   min-height: 100%;
   padding: 0 24px 32px;
 }
@@ -380,7 +409,8 @@
   font-weight: 700;
   font-size: 24px;
   letter-spacing: 0.2em;
-  color: var(--mustard);
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--red);
   min-width: 11ch;
   text-align: center;
   white-space: nowrap;
@@ -405,7 +435,7 @@
 
 .arrow:hover:not(:disabled),
 .close:hover {
-  color: var(--mustard);
+  color: var(--gold);
 }
 
 .arrow:disabled {
@@ -493,6 +523,7 @@
 }
 
 .songPanel {
+  position: relative;
   flex: 0 0 330px;
   width: 330px;
 }
@@ -522,6 +553,7 @@
   border-radius: 14px;
   padding: 22px 18px 18px;
   transform: rotate(0.8deg);
+  box-shadow: 9px 9px 0 var(--green);
 }
 
 .songArtist {
@@ -554,7 +586,7 @@
   min-height: 44px;
   padding: 6px 16px;
   border-radius: 12px;
-  background: var(--teal);
+  background: var(--green);
   color: var(--ink);
   font-family: var(--head);
   font-weight: 700;
@@ -564,7 +596,7 @@
 }
 
 .spotifyButton:hover {
-  background: var(--mustard);
+  background: var(--gold);
 }
 
 .songHint {
@@ -573,30 +605,177 @@
   color: var(--cream);
 }
 
-/* Door-opening animation: a door exactly over the page swings open. */
-.doorLayer {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  perspective: 1400px;
+/*
+ * Screen 1: the song on its own, centred. The page is loaded but hidden.
+ * Screen 2: the page, with the song card beside it (below on phones).
+ * Between them: the door appears, creaks, swings inward and the view rushes
+ * through the doorway into a flash of light, landing on the page.
+ */
+.stage_song {
+  min-height: calc(100svh - 96px);
+}
+
+.stage_song .pageWrap {
+  display: none;
+}
+
+.stage_song .songPanel {
+  flex-basis: min(440px, 100%);
+  width: min(440px, 100%);
+  animation: fadeIn 300ms ease-out;
+}
+
+.stage_opening .songPanel {
+  opacity: 0;
   pointer-events: none;
 }
 
-.doorPanel {
+/* Page screen: the song leaves the layout so the page gets all the room. */
+.stage_page .songPanel {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 6;
+  width: auto;
+  flex: none;
+}
+
+.stage_page .songCaption,
+.stage_page .songCard {
+  position: fixed;
+  left: -9999px;
+  width: 300px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage_page .spotifyButton {
+  display: none;
+}
+
+.songLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 6px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--red);
+  font-size: 16px;
+  line-height: 1.2;
+  transform: rotate(-1deg);
+  animation: fadeIn 500ms ease-out;
+}
+
+.songLink span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.songLink:hover {
+  background: var(--gold);
+}
+
+.walk {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #24543f 0%, var(--night) 60%);
+  animation: walkOut 3400ms linear forwards;
+}
+
+/* The ground you walk on: lines rush towards you while you walk, stop when you arrive. */
+.walkFloor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 56%;
+  bottom: -30%;
+  transform-origin: 50% 0;
+  transform: perspective(320px) rotateX(62deg);
+  background-color: #1f4a37;
+  background-image: repeating-linear-gradient(to bottom, rgba(42, 23, 18, 0.5) 0 3px, transparent 3px 70px);
+  animation: walkFloor 3400ms linear forwards;
+}
+
+/* Getting closer: big strides first, slowing as you reach it; then straight through. */
+.walkApproach {
   position: absolute;
   inset: 0;
-  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 50%;
+  animation: walkApproach 3400ms forwards;
+}
+
+/* Footsteps: the view dips and sways a little with each step. */
+.walkBob {
+  animation: walkBob 860ms ease-in-out 2;
+}
+
+.walkFrame {
+  position: relative;
+  height: min(62svh, 560px);
+  aspect-ratio: 1 / 2;
+  border: 10px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  background: var(--ink);
+  perspective: 900px;
+}
+
+.walkLight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, #fffbe6 0%, var(--cream) 30%, var(--gold) 75%);
+}
+
+.walkDoor {
+  position: absolute;
+  inset: 0 0 4% 0;
+  border-radius: 6px 6px 0 0;
   display: grid;
   place-items: center;
   transform-origin: left center;
-  animation: swing 600ms cubic-bezier(0.55, 0, 0.6, 1) forwards;
+  box-shadow: inset 0 0 0 4px var(--ink), 0 14px 22px -6px #ffe9a0;
+  animation: walkDoor 3400ms forwards;
 }
 
-.doorPanelNumber {
+.walkNumber {
   font-family: var(--head);
   font-weight: 700;
-  font-size: clamp(80px, 14vw, 180px);
-  letter-spacing: 0.06em;
+  font-size: min(11svh, 96px);
+  letter-spacing: 0.04em;
+}
+
+.walkKnob {
+  position: absolute;
+  right: 12%;
+  top: 52%;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+.walkFlash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #fffbe6 0%, var(--cream) 60%);
+  opacity: 0;
+  animation: walkFlash 3400ms forwards;
+}
+
+.revealButton {
+  margin-top: 18px;
+  font-size: 20px;
+  white-space: nowrap;
 }
 
 /* ── phone ── */
@@ -673,9 +852,18 @@
     width: calc(100% - 28px);
   }
 
+  .stage_song .songPanel {
+    width: min(440px, calc(100% - 28px));
+  }
+
   .welcomeCard {
     padding: 30px 24px 28px;
   }
+
+  .frame {
+    box-shadow: 8px 8px 0 var(--red);
+  }
+
 
 }
 
@@ -683,12 +871,20 @@
 
 @keyframes fall {
   from { transform: translate(0, 0); }
-  to { transform: translate(var(--drift), 105vh); }
+  to { transform: translate(var(--drift), 108vh) rotate(var(--spin)); }
 }
 
-@keyframes twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
+/* On for a quarter of the cycle, then off while the other colours take their turn. */
+@keyframes bulbChase {
+  0%, 22% { opacity: 1; }
+  27%, 95% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes glowChase {
+  0%, 22% { opacity: 0.85; }
+  27%, 95% { opacity: 0; }
+  100% { opacity: 0.85; }
 }
 
 @keyframes fadeIn {
@@ -710,10 +906,44 @@
   80% { transform: rotate(var(--tilt)) translateX(2px); }
 }
 
-@keyframes swing {
-  0% { transform: rotateY(0deg); opacity: 1; }
-  75% { opacity: 1; }
-  100% { transform: rotateY(-100deg); opacity: 0; }
+/* ── walking through the door (3.4s, all on one clock) ── */
+
+@keyframes walkApproach {
+  0% { transform: scale(0.26); animation-timing-function: cubic-bezier(0.3, 0.1, 0.4, 1); }
+  52% { transform: scale(1); }
+  74% { transform: scale(1.06); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4); }
+  95%, 100% { transform: scale(7); }
+}
+
+@keyframes walkBob {
+  0%, 100% { transform: translateY(0) rotate(-0.8deg); }
+  25% { transform: translateY(-12px) rotate(0deg); }
+  50% { transform: translateY(0) rotate(0.8deg); }
+  75% { transform: translateY(-12px) rotate(0deg); }
+}
+
+@keyframes walkFloor {
+  0% { background-position: 0 0; opacity: 1; }
+  52% { background-position: 0 420px; opacity: 1; }
+  74% { background-position: 0 440px; opacity: 1; }
+  86%, 100% { background-position: 0 640px; opacity: 0; }
+}
+
+@keyframes walkDoor {
+  0%, 54% { transform: rotateY(0deg); }
+  59% { transform: rotateY(7deg); }
+  63% { transform: rotateY(4deg); }
+  80%, 100% { transform: rotateY(100deg); }
+}
+
+@keyframes walkFlash {
+  0%, 76% { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}
+
+@keyframes walkOut {
+  0%, 93% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -724,7 +954,8 @@
 
   .door.today,
   .shake,
-  .bulb {
+  .bulb,
+  .bulbGlow {
     animation: none;
   }
 
@@ -733,9 +964,6 @@
     display: none;
   }
 
-  .doorLayer {
-    display: none;
-  }
 
   .readerBody,
   .wall,

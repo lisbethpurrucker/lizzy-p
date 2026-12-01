@@ -1,4 +1,4 @@
-import { Gaegu, Patrick_Hand } from 'next/font/google'
+import { Gaegu, Grandstander } from 'next/font/google'
 
 export const gaegu = Gaegu({
   subsets: ['latin'],
@@ -7,9 +7,8 @@ export const gaegu = Gaegu({
   display: 'swap',
 })
 
-export const patrickHand = Patrick_Hand({
+export const grandstander = Grandstander({
   subsets: ['latin'],
-  weight: ['400'],
   variable: '--limmy-body',
   display: 'swap',
 })
