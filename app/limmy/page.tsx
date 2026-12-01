@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import LimmyAdvent from './LimmyAdvent'
-import { gaegu, patrickHand } from './fonts'
+import { gaegu, grandstander } from './fonts'
 
 // Hidden route: not linked from anywhere, not indexed.
 export const metadata: Metadata = {
@@ -14,5 +14,5 @@ export const metadata: Metadata = {
 }
 
 export default function LimmyPage() {
-  return <LimmyAdvent fontClassName={`${gaegu.variable} ${patrickHand.variable}`} />
+  return <LimmyAdvent fontClassName={`${gaegu.variable} ${grandstander.variable}`} />
 }

@@ -1,15 +1,15 @@
-/* Limmy's advent: matches the day 1 comic page (public/limmy/pages/01.jpg). */
+/* Limmy's advent: Christmas colours. Pine-green night, red and holly-green doors, gold accents. */
 
 .root {
-  --night: #1e3a2b;
+  --night: #163a2b;
   --ink: #2a1712;
-  --cream: #f8f0bf;
-  --mustard: #ecc046;
-  --orange: #ea7c41;
-  --teal: #95bba1;
+  --cream: #fbf3d9;
+  --gold: #f2c230;
+  --red: #c9332d;
+  --green: #4f9a5b;
   --line: 4px;
   --head: var(--limmy-head), 'Gaegu', cursive;
-  --body: var(--limmy-body), 'Patrick Hand', cursive;
+  --body: var(--limmy-body), 'Grandstander', cursive;
 
   /* Sits above the site's nav and footer so the route stands on its own. */
   position: fixed;
@@ -17,7 +17,11 @@
   z-index: 1000;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--night);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(201, 51, 45, 0.22), transparent 38%),
+    radial-gradient(circle at 88% 6%, rgba(242, 194, 48, 0.14), transparent 32%),
+    var(--night);
+  background-attachment: fixed;
   color: var(--cream);
   font-family: var(--body);
   font-size: 20px;
@@ -54,35 +58,28 @@
 
 .flake {
   position: absolute;
-  top: -10px;
-  border-radius: 50%;
-  background: var(--cream);
-  opacity: 0.8;
+  top: -30px;
+  opacity: 0.9;
+  overflow: visible;
   animation-name: fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
 
-/* String of lights over the top edge of the door wall. */
-.garland {
-  position: relative;
-  z-index: 2;
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: -22px;
-  overflow: visible;
-}
-
 .bulb {
   stroke: var(--ink);
   stroke-width: 2.5;
-  animation: twinkle 2.6s ease-in-out infinite;
+  animation: bulbChase 2.4s linear infinite;
 }
 
-.bulb_orange { fill: var(--orange); }
-.bulb_teal { fill: var(--teal); }
-.bulb_mustard { fill: var(--mustard); }
+.bulbGlow {
+  opacity: 0;
+  animation: glowChase 2.4s linear infinite;
+}
+
+.bulb_red { fill: var(--red); }
+.bulb_green { fill: var(--green); }
+.bulb_gold { fill: var(--gold); }
 .bulb_cream { fill: var(--cream); }
 
 .grain {
@@ -96,15 +93,14 @@
 
 /* ── shared colour classes (tiles, drying card, door panel) ── */
 
-.orange { background: var(--orange); color: var(--ink); }
-.teal { background: var(--teal); color: var(--ink); }
-.mustard { background: var(--mustard); color: var(--ink); }
+.red { background: var(--red); color: var(--cream); }
+.green { background: var(--green); color: var(--ink); }
+.gold { background: var(--gold); color: var(--ink); }
 
 /* A hand-drawn outline: a separate layer so the wobble filter never touches images or text. */
 .door::after,
-.frame::after,
+.pageButton::after,
 .drying::after,
-.doorPanel::after,
 .welcomeCard::after,
 .songCard::after,
 .bigButton::after,
@@ -118,6 +114,17 @@
   pointer-events: none;
 }
 
+/* Everything but the doors (which clip their contents) draws the line a touch outside
+   its own edge, so the wobble never lets the cream background peek out past the ink. */
+.pageButton::after,
+.drying::after,
+.welcomeCard::after,
+.songCard::after,
+.bigButton::after,
+.spotifyButton::after {
+  inset: -3px;
+}
+
 /* ── preview badge ── */
 
 .previewBadge {
@@ -126,7 +133,7 @@
   bottom: 14px;
   transform: translateX(-50%) rotate(-1.5deg);
   z-index: 60;
-  background: var(--orange);
+  background: var(--red);
   color: var(--ink);
   font-family: var(--head);
   letter-spacing: 0.15em;
@@ -158,6 +165,27 @@
   border-radius: 22px;
   padding: 40px 40px 36px;
   transform: rotate(-0.8deg);
+  box-shadow: 10px 10px 0 var(--red);
+}
+
+/* A dashed red line just inside the card's edge, and a holly sprig on the corner. */
+.welcomeCard::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 2px dashed var(--red);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.holly {
+  position: absolute;
+  top: -34px;
+  right: 64px;
+  width: 120px;
+  z-index: 2;
+  transform: rotate(-6deg);
+  pointer-events: none;
 }
 
 .welcomeTitle {
@@ -174,8 +202,12 @@
   margin-bottom: 18px;
 }
 
-.welcomeLead:last-of-type {
-  margin-bottom: 28px;
+.welcomeSign {
+  font-size: 22px;
+  line-height: 1.3;
+  margin: 4px 0 28px;
+  transform: rotate(-2deg);
+  transform-origin: left center;
 }
 
 .bigButton {
@@ -184,7 +216,7 @@
   min-height: 52px;
   padding: 10px 26px;
   border-radius: 14px;
-  background: var(--mustard);
+  background: var(--gold);
   color: var(--ink);
   font-family: var(--head);
   font-weight: 700;
@@ -192,113 +224,160 @@
   letter-spacing: 0.08em;
   transform: rotate(1deg);
   transition: transform 150ms ease;
+  box-shadow: 5px 5px 0 var(--green);
 }
 
 .bigButton:hover {
   transform: rotate(-1deg) scale(1.03);
 }
 
-/* ── door wall ── */
+/* ── the tree ── */
 
 .wall {
   position: relative;
   z-index: 1;
-  max-width: min(1040px, calc((100svh - 170px) * 1.2));
-  min-width: min(100%, 640px);
-  margin: 0 auto;
-  padding: 28px 24px 40px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
   animation: fadeIn 300ms ease-out;
 }
 
 .wallHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 18px;
+  position: absolute;
+  left: 56px;
+  top: 48px;
+  z-index: 2;
 }
 
 .wallTitle {
   font-family: var(--head);
   font-weight: 700;
-  color: var(--mustard);
-  font-size: clamp(28px, 4.4vw, 46px);
-  letter-spacing: 0.18em;
-  line-height: 1;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--red);
+  font-size: clamp(40px, 4.2vw, 64px);
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  max-width: 6.4em;
 }
 
 .apostrophe {
   letter-spacing: 0;
-  margin: 0 -0.08em 0 -0.12em;
+  margin: 0 -0.3em 0 -0.12em;
 }
 
 .wallDate {
+  margin-top: 28px;
   font-family: var(--head);
   font-weight: 700;
-  font-size: clamp(16px, 2vw, 22px);
+  font-size: clamp(18px, 1.8vw, 26px);
   letter-spacing: 0.22em;
   white-space: nowrap;
 }
 
-.frame {
-  position: relative;
-  background: var(--cream);
-  border-radius: 24px;
-  padding: 14px;
-}
-
-.grid {
-  list-style: none;
+.treeStage {
+  flex: 1;
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 12px;
+  place-items: center;
+  padding: 40px 24px 32px;
 }
 
-.cell {
-  aspect-ratio: 4 / 5;
-}
-
-.door {
-  --tilt: 0deg;
+/* All sizes inside the tree are in cqw, so it scales as one drawing. */
+.tree {
+  --line: max(2px, 0.42cqw);
   position: relative;
+  width: min(100%, 780px, calc((100svh - 150px) * 100 / 106));
+  aspect-ratio: 100 / 106;
+  container-type: inline-size;
+}
+
+.treeSvg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  min-height: 44px;
-  border-radius: 14px;
+  overflow: visible;
+}
+
+/* The tree is drawn in units of 1/100 of its width, so the bulb outline has to be thin. */
+.treeSvg .bulb {
+  stroke-width: 0.3;
+}
+
+/* Gift tags hanging on the tree. */
+.door {
+  --tilt: 0deg;
+  position: absolute;
+  width: 10%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--tilt));
+  border-radius: 1.4cqw;
   overflow: hidden;
   display: grid;
   place-items: center;
-  transform: rotate(var(--tilt));
+  background: var(--cream);
+  color: var(--red);
+  box-shadow: 0 0.5cqw 0 rgba(0, 0, 0, 0.22);
   transition: transform 160ms ease;
 }
 
+.door::before {
+  content: '';
+  position: absolute;
+  inset: 0.9cqw;
+  z-index: 1;
+  border: max(1.5px, 0.28cqw) dashed var(--red);
+  border-radius: 0.7cqw;
+  pointer-events: none;
+}
+
 .door.locked {
-  background: var(--night);
-  color: var(--cream);
   cursor: not-allowed;
 }
 
 .door.today,
-.door.opened {
+.door.opened,
+.star.today,
+.star.opened {
   cursor: pointer;
 }
 
 .door.opened:hover,
 .door.today:hover {
-  transform: rotate(calc(var(--tilt) * -1)) scale(1.04);
+  transform: translate(-50%, -50%) rotate(calc(var(--tilt) * -1)) scale(1.07);
 }
 
 .door.today {
-  outline: 3px dashed var(--ink);
-  outline-offset: 3px;
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 0 0 0 0.5cqw rgba(242, 194, 48, 0.3), 0 0 3cqw rgba(242, 194, 48, 0.75);
   animation: wobble 2.4s ease-in-out infinite;
 }
 
+.door.today::before {
+  border-color: var(--ink);
+}
+
+/* Opened but the page is still drying: a red tag. Opened with a page: the page shows through. */
+.door.red {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.door.red::before {
+  border-color: var(--cream);
+}
+
+.door.opened:not(.red)::before {
+  display: none;
+}
+
 .number {
+  position: relative;
+  z-index: 2;
   font-family: var(--head);
   font-weight: 700;
-  font-size: clamp(26px, 4vw, 46px);
-  letter-spacing: 0.06em;
+  font-size: 4.6cqw;
+  letter-spacing: 0.04em;
   line-height: 1;
 }
 
@@ -309,25 +388,70 @@
 
 .thumbNumber {
   position: absolute;
-  left: 6px;
-  bottom: 6px;
+  left: 0.5cqw;
+  bottom: 0.5cqw;
+  z-index: 2;
   background: var(--cream);
   color: var(--ink);
-  border: 2px solid var(--ink);
+  border: max(1px, 0.22cqw) solid var(--ink);
   font-family: var(--head);
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1.9cqw;
   letter-spacing: 0.1em;
-  padding: 0 6px;
+  padding: 0 0.5cqw;
   transform: rotate(-2deg);
 }
 
 .headphones {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 26px;
-  height: 26px;
+  top: 0.6cqw;
+  right: 0.6cqw;
+  z-index: 2;
+  width: 2.6cqw;
+  height: 2.6cqw;
+}
+
+/* Day 24: the star on top. */
+.star {
+  --tilt: 0deg;
+  position: absolute;
+  width: 19%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  color: var(--red);
+  filter: drop-shadow(0 0 1.8cqw rgba(242, 194, 48, 0.55));
+}
+
+.star.locked {
+  cursor: not-allowed;
+}
+
+.starSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.starFill {
+  fill: var(--cream);
+}
+
+.star.today .starFill,
+.star.opened .starFill {
+  fill: var(--gold);
+}
+
+.star .number {
+  font-size: 4.6cqw;
+  margin-top: 1.2cqw;
+}
+
+.star.today {
+  animation: wobble 2.4s ease-in-out infinite;
 }
 
 .shake {
@@ -335,23 +459,51 @@
 }
 
 .wallFooter {
-  margin-top: 18px;
   display: flex;
   justify-content: flex-end;
+  padding: 20px 56px;
+  background: var(--cream);
+  border-top: 3px solid var(--ink);
 }
 
 .textLink {
   min-height: 44px;
   padding: 0 4px;
-  font-size: 20px;
-  color: var(--cream);
+  font-size: 22px;
+  color: var(--ink);
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
 
 .textLink:hover {
-  color: var(--mustard);
+  color: var(--red);
+}
+
+/* Not enough room beside the tree: the title goes above it. */
+@media (max-width: 1240px) {
+  .wallHeader {
+    position: static;
+    text-align: center;
+    padding: 32px 16px 0;
+  }
+
+  .wallTitle {
+    max-width: none;
+    font-size: clamp(30px, 6vw, 52px);
+  }
+
+  .wallDate {
+    margin-top: 12px;
+  }
+
+  .treeStage {
+    padding-top: 24px;
+  }
+
+  .tree {
+    width: min(100%, 780px, calc((100svh - 290px) * 100 / 106));
+  }
 }
 
 /* ── reader ── */
@@ -359,6 +511,7 @@
 .reader {
   position: relative;
   z-index: 1;
+  overflow-x: clip;
   min-height: 100%;
   padding: 0 24px 32px;
 }
@@ -367,28 +520,33 @@
   position: sticky;
   top: 0;
   z-index: 5;
+  margin: 0 -24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  height: 64px;
-  background: var(--night);
+  gap: 18px;
+  height: 84px;
+  background-color: #183427;
+  background-image: radial-gradient(circle, var(--red) 2.6px, transparent 3.2px);
+  background-size: 22px 8px;
+  background-repeat: repeat-x;
+  background-position: 0 100%;
 }
 
 .readerTitle {
   font-family: var(--head);
   font-weight: 700;
-  font-size: 24px;
-  letter-spacing: 0.2em;
-  color: var(--mustard);
+  font-size: 38px;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--red);
   min-width: 11ch;
   text-align: center;
   white-space: nowrap;
 }
 
 .readerDate {
-  color: var(--cream);
-  font-size: 18px;
+  color: inherit;
 }
 
 .arrow,
@@ -405,7 +563,7 @@
 
 .arrow:hover:not(:disabled),
 .close:hover {
-  color: var(--mustard);
+  color: var(--gold);
 }
 
 .arrow:disabled {
@@ -415,12 +573,15 @@
 
 .close {
   position: absolute;
-  right: 0;
-  padding: 0 10px;
+  right: 24px;
+  padding: 0 6px;
   font-family: var(--head);
   font-weight: 700;
-  font-size: 20px;
-  letter-spacing: 0.12em;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
 }
 
 .readerBody {
@@ -428,6 +589,7 @@
   justify-content: center;
   align-items: center;
   gap: 32px;
+  padding-top: 20px;
   animation: fadeIn 260ms ease-out;
 }
 
@@ -436,10 +598,23 @@
   flex: 0 0 auto;
 }
 
+/* The page sits in a cream card with a dashed red line, like the welcome card. */
 .pageButton {
+  position: relative;
   display: block;
+  padding: 22px;
+  background: var(--cream);
+  border-radius: 18px;
   cursor: zoom-in;
-  border-radius: 6px;
+}
+
+.pageButton::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed var(--red);
+  border-radius: 12px;
+  pointer-events: none;
 }
 
 .zoomed .pageButton {
@@ -449,9 +624,12 @@
 
 /* Desktop: fit the page to the window height, song beside it. */
 .pageImage {
-  height: calc(100svh - 96px);
+  display: block;
+  height: calc(100svh - 84px - 44px - 40px);
   width: auto;
   max-width: none;
+  border: 3px solid var(--ink);
+  border-radius: 4px;
 }
 
 .zoomed .readerBody {
@@ -469,7 +647,7 @@
 
 .drying {
   position: relative;
-  height: calc(100svh - 96px);
+  height: calc(100svh - 84px - 40px);
   aspect-ratio: 16 / 23;
   border-radius: 18px;
   display: flex;
@@ -493,6 +671,7 @@
 }
 
 .songPanel {
+  position: relative;
   flex: 0 0 330px;
   width: 330px;
 }
@@ -522,6 +701,7 @@
   border-radius: 14px;
   padding: 22px 18px 18px;
   transform: rotate(0.8deg);
+  box-shadow: 9px 9px 0 var(--green);
 }
 
 .songArtist {
@@ -554,7 +734,7 @@
   min-height: 44px;
   padding: 6px 16px;
   border-radius: 12px;
-  background: var(--teal);
+  background: var(--green);
   color: var(--ink);
   font-family: var(--head);
   font-weight: 700;
@@ -564,7 +744,7 @@
 }
 
 .spotifyButton:hover {
-  background: var(--mustard);
+  background: var(--gold);
 }
 
 .songHint {
@@ -573,30 +753,246 @@
   color: var(--cream);
 }
 
-/* Door-opening animation: a door exactly over the page swings open. */
-.doorLayer {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  perspective: 1400px;
+/*
+ * Screen 1: the song on its own, centred. The page is loaded but hidden.
+ * Screen 2: the page, with the song card beside it (below on phones).
+ * Between them: the door appears, creaks, swings inward and the view rushes
+ * through the doorway into a flash of light, landing on the page.
+ */
+.stage_song {
+  min-height: calc(100svh - 96px);
+}
+
+.stage_song .pageWrap {
+  display: none;
+}
+
+.stage_song .songPanel {
+  flex-basis: min(440px, 100%);
+  width: min(440px, 100%);
+  animation: fadeIn 300ms ease-out;
+}
+
+.stage_opening .songPanel {
+  opacity: 0;
   pointer-events: none;
 }
 
-.doorPanel {
-  position: absolute;
-  inset: 0;
-  border-radius: 18px;
-  display: grid;
-  place-items: center;
-  transform-origin: left center;
-  animation: swing 600ms cubic-bezier(0.55, 0, 0.6, 1) forwards;
+/* Page screen: the song leaves the layout so the page gets all the room. */
+.stage_page .songPanel {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 6;
+  width: auto;
+  flex: none;
 }
 
-.doorPanelNumber {
+.stage_page .songCaption,
+.stage_page .songCard {
+  position: fixed;
+  left: -9999px;
+  width: 300px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage_page .spotifyButton {
+  display: none;
+}
+
+.songLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(380px, calc(100vw - 32px));
+  padding: 8px 22px 8px 8px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--red);
   font-family: var(--head);
   font-weight: 700;
-  font-size: clamp(80px, 14vw, 180px);
-  letter-spacing: 0.06em;
+  font-size: 22px;
+  line-height: 1.2;
+  animation: fadeIn 500ms ease-out;
+}
+
+.songLink span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playDot {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.songLink:hover {
+  background: var(--gold);
+}
+
+.walk {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  overflow: hidden;
+  background: var(--night);
+  animation: walkOut 3400ms linear forwards;
+}
+
+/* Footsteps: the view dips and sways a little with each step. */
+.walkBob {
+  position: absolute;
+  inset: 0;
+  animation: walkBob 860ms ease-in-out 2;
+}
+
+/* The room. It scales around the middle of the door, so the door is where you are walking to. */
+.walkScene {
+  --horizon: 64%;
+  --door-h: 30svh;
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% calc(var(--horizon) - var(--door-h) / 2);
+  animation: walkApproach 3400ms forwards;
+}
+
+.walkWall {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--horizon);
+  background-color: #1b4532;
+  background-image:
+    radial-gradient(ellipse at 50% 85%, rgba(255, 226, 140, 0.22), transparent 45%),
+    repeating-linear-gradient(90deg, rgba(251, 243, 217, 0.05) 0 22px, transparent 22px 44px);
+  border-bottom: 10px solid var(--ink);
+}
+
+/* Floorboards laid in perspective: the planks run towards the door. */
+.walkFloor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--horizon);
+  bottom: 0;
+  overflow: hidden;
+  perspective: 420px;
+  perspective-origin: 50% 0;
+  background: #5a3220;
+}
+
+.walkPlanks {
+  position: absolute;
+  left: -150%;
+  right: -150%;
+  top: 0;
+  height: 400%;
+  transform-origin: 50% 0;
+  transform: rotateX(76deg);
+  background-color: #7a4529;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 180px, rgba(42, 23, 18, 0.5) 180px 184px),
+    repeating-linear-gradient(90deg, transparent 0 66px, rgba(42, 23, 18, 0.75) 66px 70px);
+}
+
+/* Warm light spilling out under the door onto the boards. */
+.walkSpill {
+  position: absolute;
+  top: var(--horizon);
+  left: 50%;
+  width: 34svh;
+  height: 16svh;
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 226, 140, 0.65), rgba(255, 226, 140, 0) 70%);
+  animation: walkSpill 3400ms forwards;
+}
+
+.walkFrame {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - var(--horizon));
+  height: var(--door-h);
+  aspect-ratio: 1 / 2;
+  transform: translateX(-50%);
+  border: 1.1svh solid var(--cream);
+  border-bottom: 0;
+  border-radius: 1svh 1svh 0 0;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 0 0 2px var(--ink);
+  background: var(--ink);
+  perspective: 900px;
+}
+
+.walkLight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, #fffbe6 0%, var(--cream) 35%, var(--gold) 80%);
+}
+
+.walkDoor {
+  position: absolute;
+  inset: 0 0 3% 0;
+  transform-origin: left center;
+  box-shadow: inset 0 0 0 3px var(--ink);
+  animation: walkDoor 3400ms forwards;
+}
+
+.walkWreath {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: 62%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 1.5svh solid #2f7a45;
+  box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 2px var(--ink);
+  background-image:
+    radial-gradient(circle at 18% 30%, var(--red) 0 0.5svh, transparent 0.6svh),
+    radial-gradient(circle at 82% 36%, var(--red) 0 0.5svh, transparent 0.6svh),
+    radial-gradient(circle at 50% 92%, var(--red) 0 0.6svh, transparent 0.7svh);
+  display: grid;
+  place-items: center;
+}
+
+.walkNumber {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 4.6svh;
+  line-height: 1;
+  color: var(--cream);
+  text-shadow: 0.25svh 0.25svh 0 var(--ink);
+}
+
+.walkKnob {
+  position: absolute;
+  right: 12%;
+  top: 56%;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.walkFlash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, #fffbe6 0%, var(--cream) 60%);
+  opacity: 0;
+  animation: walkFlash 3400ms forwards;
+}
+
+.revealButton {
+  margin-top: 18px;
+  font-size: 20px;
+  white-space: nowrap;
 }
 
 /* ── phone ── */
@@ -606,20 +1002,23 @@
     font-size: 18px;
   }
 
-  .wall {
-    max-width: none;
-    min-width: 0;
-    padding: 20px 14px 32px;
+  .treeStage {
+    padding: 20px 8px 28px;
   }
 
-  .grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+  .tree {
+    width: 100%;
   }
 
-  .frame {
-    padding: 10px;
-    border-radius: 18px;
+  .wallFooter {
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .holly {
+    width: 90px;
+    right: 28px;
+    top: -26px;
   }
 
   .reader {
@@ -631,8 +1030,13 @@
     padding-left: 6px;
   }
 
+  .readerBar {
+    height: 64px;
+    margin: 0;
+  }
+
   .readerTitle {
-    font-size: 20px;
+    font-size: 22px;
     min-width: 0;
   }
 
@@ -641,7 +1045,8 @@
   }
 
   .close {
-    right: 4px;
+    right: 8px;
+    font-size: 17px;
   }
 
   .readerBody {
@@ -655,6 +1060,12 @@
 
   .pageButton {
     cursor: default;
+    margin: 0 10px;
+    padding: 12px;
+  }
+
+  .pageButton::before {
+    inset: 5px;
   }
 
   .pageImage {
@@ -673,9 +1084,14 @@
     width: calc(100% - 28px);
   }
 
+  .stage_song .songPanel {
+    width: min(440px, calc(100% - 28px));
+  }
+
   .welcomeCard {
     padding: 30px 24px 28px;
   }
+
 
 }
 
@@ -683,12 +1099,20 @@
 
 @keyframes fall {
   from { transform: translate(0, 0); }
-  to { transform: translate(var(--drift), 105vh); }
+  to { transform: translate(var(--drift), 108vh) rotate(var(--spin)); }
 }
 
-@keyframes twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
+/* On for a quarter of the cycle, then off while the other colours take their turn. */
+@keyframes bulbChase {
+  0%, 22% { opacity: 1; }
+  27%, 95% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+@keyframes glowChase {
+  0%, 22% { opacity: 0.85; }
+  27%, 95% { opacity: 0; }
+  100% { opacity: 0.85; }
 }
 
 @keyframes fadeIn {
@@ -697,23 +1121,55 @@
 }
 
 @keyframes wobble {
-  0%, 100% { transform: rotate(var(--tilt)); }
-  25% { transform: rotate(calc(var(--tilt) - 2.5deg)) scale(1.03); }
-  75% { transform: rotate(calc(var(--tilt) + 2.5deg)) scale(1.03); }
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--tilt)); }
+  25% { transform: translate(-50%, -50%) rotate(calc(var(--tilt) - 3deg)) scale(1.05); }
+  75% { transform: translate(-50%, -50%) rotate(calc(var(--tilt) + 3deg)) scale(1.05); }
 }
 
 @keyframes shake {
-  0%, 100% { transform: rotate(var(--tilt)) translateX(0); }
-  20% { transform: rotate(var(--tilt)) translateX(-6px); }
-  40% { transform: rotate(var(--tilt)) translateX(5px); }
-  60% { transform: rotate(var(--tilt)) translateX(-4px); }
-  80% { transform: rotate(var(--tilt)) translateX(2px); }
+  0%, 100% { transform: translate(-50%, -50%) rotate(var(--tilt)) translateX(0); }
+  20% { transform: translate(-50%, -50%) rotate(var(--tilt)) translateX(-6px); }
+  40% { transform: translate(-50%, -50%) rotate(var(--tilt)) translateX(5px); }
+  60% { transform: translate(-50%, -50%) rotate(var(--tilt)) translateX(-4px); }
+  80% { transform: translate(-50%, -50%) rotate(var(--tilt)) translateX(2px); }
 }
 
-@keyframes swing {
-  0% { transform: rotateY(0deg); opacity: 1; }
-  75% { opacity: 1; }
-  100% { transform: rotateY(-100deg); opacity: 0; }
+/* ── walking through the door (3.4s, all on one clock) ── */
+
+@keyframes walkApproach {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(0.3, 0.1, 0.4, 1); }
+  52% { transform: scale(2); }
+  74% { transform: scale(2.1); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.4); }
+  95%, 100% { transform: scale(14); }
+}
+
+@keyframes walkBob {
+  0%, 100% { transform: translateY(0) rotate(-0.25deg); }
+  25% { transform: translateY(-12px) rotate(0deg); }
+  50% { transform: translateY(0) rotate(0.25deg); }
+  75% { transform: translateY(-12px) rotate(0deg); }
+}
+
+@keyframes walkSpill {
+  0%, 54% { opacity: 0.7; transform: translateX(-50%) scale(1, 1); }
+  80%, 100% { opacity: 1; transform: translateX(-50%) scale(1.5, 1.8); }
+}
+
+@keyframes walkDoor {
+  0%, 54% { transform: rotateY(0deg); }
+  59% { transform: rotateY(7deg); }
+  63% { transform: rotateY(4deg); }
+  80%, 100% { transform: rotateY(100deg); }
+}
+
+@keyframes walkFlash {
+  0%, 76% { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}
+
+@keyframes walkOut {
+  0%, 93% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -723,8 +1179,10 @@
   }
 
   .door.today,
+  .star.today,
   .shake,
-  .bulb {
+  .bulb,
+  .bulbGlow {
     animation: none;
   }
 
@@ -733,9 +1191,6 @@
     display: none;
   }
 
-  .doorLayer {
-    display: none;
-  }
 
   .readerBody,
   .wall,
