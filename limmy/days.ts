@@ -26,7 +26,7 @@ export type LimmyDay = {
 export const days: LimmyDay[] = [
   { day: 1, date: '2026-12-01', weekday: 'Tue', image: '/limmy/pages/01.jpg', artist: 'STRFKR', song: 'Born', spotifyUrl: 'https://open.spotify.com/track/7rvqjmUiSruQg6qt1c32ng' },
   { day: 2, date: '2026-12-02', weekday: 'Wed', image: '/limmy/pages/02.jpg', artist: 'Red Hot Chili Peppers', song: 'Dark Necessities', spotifyUrl: 'https://open.spotify.com/track/2oaK4JLVnmRGIO9ytBE1bt' },
-  { day: 3, date: '2026-12-03', weekday: 'Thu', image: null, artist: 'Lou Reed', song: 'Walk on the Wild Side', spotifyUrl: 'https://open.spotify.com/track/5p3JunprHCxClJjOmcLV8G' },
+  { day: 3, date: '2026-12-03', weekday: 'Thu', image: '/limmy/pages/03.jpg', artist: 'Lou Reed', song: 'Walk on the Wild Side', spotifyUrl: 'https://open.spotify.com/track/5p3JunprHCxClJjOmcLV8G' },
   { day: 4, date: '2026-12-04', weekday: 'Fri', image: null, artist: 'PinkPantheress', song: "Boy's a liar", spotifyUrl: 'https://open.spotify.com/track/3NanY0K4okhIQzL33U5Ad8' },
   { day: 5, date: '2026-12-05', weekday: 'Sat', image: null, artist: 'Fatima Yamaha', song: "What's a Girl to Do", spotifyUrl: 'https://open.spotify.com/track/5N720bYInxSsiUDvBOLM3C' },
   { day: 6, date: '2026-12-06', weekday: 'Sun', image: null, artist: 'Vegyn', song: "It's Nice to Be Alive", spotifyUrl: 'https://open.spotify.com/track/4QfDm4vCwNi1qGjb6KM5oc' },
