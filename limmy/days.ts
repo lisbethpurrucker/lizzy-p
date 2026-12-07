@@ -31,7 +31,7 @@ export const days: LimmyDay[] = [
   { day: 5, date: '2026-12-05', weekday: 'Sat', image: '/limmy/pages/05.jpg', artist: 'Fatima Yamaha', song: "What's a Girl to Do", spotifyUrl: 'https://open.spotify.com/track/5N720bYInxSsiUDvBOLM3C' },
   { day: 6, date: '2026-12-06', weekday: 'Sun', image: '/limmy/pages/06.jpg', artist: 'Vegyn', song: "It's Nice to Be Alive", spotifyUrl: 'https://open.spotify.com/track/4QfDm4vCwNi1qGjb6KM5oc' },
   { day: 7, date: '2026-12-07', weekday: 'Mon', image: '/limmy/pages/07.jpg', artist: 'Pink Floyd', song: 'Breathe (In the Air)', spotifyUrl: 'https://open.spotify.com/track/2ctvdKmETyOzPb2GiJJT53' },
-  { day: 8, date: '2026-12-08', weekday: 'Tue', image: null, artist: 'Bickle', song: 'Naked', spotifyUrl: 'https://open.spotify.com/track/5Vth7eImumlAyhsW8PqqAM' },
+  { day: 8, date: '2026-12-08', weekday: 'Tue', image: '/limmy/pages/08.jpg', artist: 'Talking Heads', song: 'Psycho Killer', spotifyUrl: 'https://open.spotify.com/track/2T42dHq61RCZKioz0Cn0vR' },
   { day: 9, date: '2026-12-09', weekday: 'Wed', image: null, artist: 'Lou Reed', song: 'Walk on the Wild Side', spotifyUrl: 'https://open.spotify.com/track/5p3JunprHCxClJjOmcLV8G' },
   { day: 10, date: '2026-12-10', weekday: 'Thu', image: null, artist: 'Gorillaz', song: 'On Melancholy Hill', spotifyUrl: 'https://open.spotify.com/track/0q6LuUqGLUiCPP1cbdwFs3' },
   { day: 11, date: '2026-12-11', weekday: 'Fri', image: null, artist: 'Pond', song: 'Waiting Around for Grace', spotifyUrl: 'https://open.spotify.com/track/14HgO5RZ1uhJILh8ZhThj3' },
