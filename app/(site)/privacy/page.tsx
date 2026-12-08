@@ -20,8 +20,8 @@ export default function Privacy() {
         <section className={l.block}>
           <h2 className={l.h2}>1. Who is responsible</h2>
           <p className={l.p}>
-            The controller under the GDPR is Lisbeth Purrucker, <Todo>address</Todo>, <Todo>email</Todo>. Contact me at
-            that address for any privacy question.
+            The controller under the GDPR is Lisbeth Purrucker, Merianstr. 7, 69168 Wiesloch, Germany,{' '}
+            <a href="mailto:lisbethpurrucker@gmail.com">lisbethpurrucker@gmail.com</a>. Contact me at that address for any privacy question.
           </p>
         </section>
 
@@ -167,7 +167,9 @@ export default function Privacy() {
             You have the right to access, rectification, erasure, restriction of processing, data portability and to
             object to processing based on legitimate interest (Art. 15–21 GDPR). You can withdraw consent at any time
             with effect for the future. You can also complain to a data protection supervisory authority, for example the
-            one responsible for me: <Todo>authority of your federal state</Todo>.
+            one responsible for me: the State Commissioner for Data Protection and Freedom of Information
+            Baden-Württemberg (LfDI BW),{' '}
+            <a href="https://www.baden-wuerttemberg.datenschutz.de">www.baden-wuerttemberg.datenschutz.de</a>.
           </p>
         </section>
 
