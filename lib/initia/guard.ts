@@ -24,7 +24,7 @@ const limiter = (prefix: string, tokens: number, window: '1 h' | '24 h') =>
   })
 
 const LIMITS = {
-  brief: [limiter('brief:h', 5, '1 h'), limiter('brief:d', 20, '24 h')],
+  brief: [limiter('brief:d', 3, '24 h')],
   send: [limiter('send:h', 3, '1 h'), limiter('send:d', 10, '24 h')],
 }
 
