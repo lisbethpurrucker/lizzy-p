@@ -1,0 +1,53 @@
+.head {
+  padding: 64px 0 48px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.headCopy { display: flex; flex-direction: column; gap: 20px; }
+
+.intro { max-width: 560px; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter {
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  font-family: var(--f-term);
+  font-size: 20px;
+  color: var(--primary);
+}
+.filter:hover { color: var(--strong); }
+.filter[aria-pressed='true'] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--bg);
+}
+
+/* Masonry */
+.wall {
+  padding-bottom: 96px;
+  column-width: 320px;
+  column-gap: 16px;
+}
+
+.photo {
+  margin: 0 0 16px;
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.caption {
+  font-family: var(--f-term);
+  font-size: 18px;
+  color: var(--muted);
+}

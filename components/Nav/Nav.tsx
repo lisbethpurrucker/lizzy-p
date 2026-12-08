@@ -5,6 +5,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import styles from './Nav.module.css'
 
+// Routes that use the redesigned shell in app/(site), which has its own nav and footer.
+export const SITE_ROUTES = ['/', '/play', '/film', '/notes']
+
 const links = [
   { href: '/universe',  label: 'Universe' },
   { href: '/words',     label: 'Words' },
@@ -90,8 +93,7 @@ export default function Nav() {
 
   useEffect(() => { setOpen(false) }, [pathname])
 
-  // The homepage has its own nav and footer.
-  if (pathname.startsWith('/studio') || pathname === '/') return null
+  if (pathname.startsWith('/studio') || SITE_ROUTES.includes(pathname)) return null
 
   return (
     <>

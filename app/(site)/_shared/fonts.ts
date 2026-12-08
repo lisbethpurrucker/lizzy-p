@@ -28,4 +28,4 @@ export const inter = Inter({
   display: 'swap',
 })
 
-export const homeFonts = [anton, spaceMono, vt323, inter].map((f) => f.variable).join(' ')
+export const siteFonts = [anton, spaceMono, vt323, inter].map((f) => f.variable).join(' ')

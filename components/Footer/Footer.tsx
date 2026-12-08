@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import styles from './Footer.module.css'
+import { SITE_ROUTES } from '../Nav/Nav'
 
 const links = [
   { href: '/universe', label: 'Universe' },
@@ -13,8 +14,7 @@ const links = [
 
 export default function Footer({ email }: { email: string }) {
   const pathname = usePathname()
-  // The homepage has its own nav and footer.
-  if (pathname.startsWith('/studio') || pathname === '/') return null
+  if (pathname.startsWith('/studio') || SITE_ROUTES.includes(pathname)) return null
 
   return (
     <footer className={styles.footer}>
