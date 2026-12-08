@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import styles from './Nav.module.css'
 
 // Routes that use the redesigned shell in app/(site), which has its own nav and footer.
-export const SITE_ROUTES = ['/', '/play', '/film', '/notes']
+export const SITE_ROUTES = ['/', '/play', '/film', '/notes', '/impressum', '/privacy']
 
 const links = [
   { href: '/universe',  label: 'Universe' },
