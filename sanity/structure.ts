@@ -21,6 +21,24 @@ export const structure: StructureResolver = async (S, context) => {
             .title('Site Settings'),
         ),
 
+      // ─── New site: homepage content ─────────────────────────────
+      S.listItem()
+        .title('Homepage')
+        .child(
+          S.list()
+            .title('Homepage')
+            .items([
+              S.listItem()
+                .title('Offers')
+                .child(S.document().schemaType('offers').documentId('offers').title('Offers')),
+              S.listItem()
+                .title('Method')
+                .child(S.document().schemaType('method').documentId('method').title('Method')),
+              S.listItem()
+                .title('FAQ')
+                .child(S.document().schemaType('faq').documentId('faq').title('FAQ')),
+            ]),
+        ),
       S.divider(),
 
       // ─── My Universe ────────────────────────────────────────────
@@ -85,6 +103,7 @@ export const structure: StructureResolver = async (S, context) => {
           S.list()
             .title('Words')
             .items([
+              S.documentTypeListItem('talk').title('Talks'),
               S.documentTypeListItem('poem').title('Poems'),
               S.listItem()
                 .title('Substack Settings')
