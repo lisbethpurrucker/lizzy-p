@@ -1,0 +1,214 @@
+/*
+ * Tailwind for the redesigned pages (everything in app/(site)).
+ *
+ * - No preflight: globals.css already resets, and the older pages must not change.
+ * - Sources are limited to this folder, so the older pages' markup can't generate utilities.
+ * - Colours are theme tokens that swap with <html data-theme>, so components never
+ *   need dark: variants. Canvas scenes read the *-rgb triplets.
+ */
+@import 'tailwindcss/theme.css' layer(theme) source(none);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source './';
+
+/* ── Theme tokens: light by default, dark via <html data-theme="dark"> ── */
+
+@layer base {
+  [data-site-shell] {
+    --site-bg: #f6f3ea;
+    --site-panel: #eceefa;
+    --site-panel-hot: #fde9e7;
+    --site-line: #cfd3ea;
+    --site-dim: #4a4f6a;
+    --site-muted: #4a4f6a;
+    --site-fg: #14151f;
+    --site-strong: #0d0f1a;
+    --site-accent-fg: #2a0d0a;
+    --site-on-fill: #fefefe;
+    --site-primary: #1f3dff;
+    --site-primary-rgb: 31 61 255;
+    --site-accent: #e1251b;
+    --site-accent-rgb: 225 37 27;
+  }
+
+  [data-theme='dark'] [data-site-shell] {
+    --site-bg: #040704;
+    --site-panel: #071107;
+    --site-panel-hot: #140716;
+    --site-line: #2c5a24;
+    --site-dim: #6fbf5a;
+    --site-muted: #8fc97c;
+    --site-fg: #d6f5cc;
+    --site-strong: #ffffff;
+    --site-accent-fg: #ffe3f6;
+    --site-on-fill: #040704;
+    --site-primary: #9dff7a;
+    --site-primary-rgb: 157 255 122;
+    --site-accent: #ff5fd2;
+    --site-accent-rgb: 255 95 210;
+  }
+
+  /* The one piece of Tailwind's preflight these pages need: borders start at 0, so
+     single-side utilities like border-b don't give the other sides a default 3px. */
+  [data-site-shell] *,
+  [data-site-shell] ::before,
+  [data-site-shell] ::after {
+    border-width: 0;
+    border-style: solid;
+    border-color: currentColor;
+  }
+
+  /* Links are primary by default and brighten on hover; filled buttons override with utilities. */
+  [data-site-shell] a { color: var(--site-primary); }
+  [data-site-shell] a:hover { color: var(--site-strong); }
+
+  [data-site-shell] ::selection { background: var(--site-accent); color: var(--site-on-fill); }
+
+  [data-site-shell] a:focus-visible,
+  [data-site-shell] button:focus-visible,
+  [data-site-shell] input:focus-visible,
+  [data-site-shell] textarea:focus-visible {
+    outline: 2px solid var(--site-accent);
+    outline-offset: 3px;
+  }
+
+  /* Theme toggle: show the icon for the current theme */
+  [data-site-shell] [data-when='dark'] { display: none; }
+  [data-theme='dark'] [data-site-shell] [data-when='dark'] { display: inline; }
+  [data-theme='dark'] [data-site-shell] [data-when='light'] { display: none; }
+}
+
+/* Named text sizes keep the design's normal line-height (Tailwind's defaults add their own). */
+@theme {
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-lg--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-2xl--line-height: normal;
+  --text-3xl--line-height: normal;
+  --text-4xl--line-height: normal;
+  --text-5xl--line-height: normal;
+}
+
+@theme inline {
+  --color-ground: var(--site-bg);
+  --color-panel: var(--site-panel);
+  --color-panel-hot: var(--site-panel-hot);
+  --color-line: var(--site-line);
+  --color-dim: var(--site-dim);
+  --color-muted: var(--site-muted);
+  --color-fg: var(--site-fg);
+  --color-strong: var(--site-strong);
+  --color-accent-fg: var(--site-accent-fg);
+  --color-on-fill: var(--site-on-fill);
+  --color-primary: var(--site-primary);
+  --color-accent: var(--site-accent);
+
+  --font-poster: var(--font-anton), 'Anton', sans-serif;
+  --font-code: var(--font-space), 'Space Mono', monospace;
+  --font-term: var(--font-vt323), 'VT323', monospace;
+  --font-body: var(--font-inter), 'Inter', sans-serif;
+}
+
+/* ── Textures ── */
+
+@utility scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgb(var(--site-primary-rgb) / 0.035) 0px,
+    rgb(var(--site-primary-rgb) / 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+@utility dither-1 {
+  background-image: radial-gradient(var(--site-primary) 1px, transparent 1.2px);
+  background-size: 4px 4px;
+}
+
+@utility dither-2 {
+  background-image: radial-gradient(var(--site-primary) 1.4px, transparent 1.6px);
+  background-size: 6px 6px;
+}
+
+@utility dither-3 {
+  background-image: linear-gradient(45deg, var(--site-primary) 25%, transparent 25%, transparent 75%, var(--site-primary) 75%);
+  background-size: 6px 6px;
+  opacity: 0.55;
+}
+
+@utility screen-grid {
+  background-image:
+    linear-gradient(rgb(var(--site-primary-rgb) / 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--site-primary-rgb) / 0.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility key-dots {
+  background-image: radial-gradient(rgb(var(--site-primary-rgb) / 0.25) 1px, transparent 1.3px);
+  background-size: 4px 4px;
+}
+
+/* 3D tilt on hover (Tailwind's hover: already only fires on devices that hover) */
+@utility tilt {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  @media (hover: hover) {
+    &:hover {
+      transform: perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(-4px);
+      box-shadow: 10px 10px 0 var(--site-accent);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover { transform: none; }
+  }
+}
+
+/* ── Circuit traces with travelling signals ── */
+
+@utility circuit-traces {
+  fill: none;
+  stroke: var(--site-primary);
+  stroke-opacity: 0.45;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@utility circuit-signals {
+  fill: none;
+  stroke: var(--site-accent);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--site-accent));
+  & path {
+    stroke-dasharray: 18 1500;
+    animation: circuit-signal 3.4s linear infinite;
+  }
+  & path:nth-child(2n) { animation-delay: -1.3s; }
+  & path:nth-child(3n) { animation-delay: -2.4s; }
+  @media (prefers-reduced-motion: reduce) { display: none; }
+}
+
+@utility circuit-nodes {
+  fill: var(--site-bg);
+  stroke: var(--site-accent);
+  stroke-width: 3;
+}
+
+@keyframes circuit-signal {
+  from { stroke-dashoffset: 1500; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ── Ask Initia: blinking cursor ── */
+
+@utility cursor-blink {
+  animation: cursor-blink 1s steps(1) infinite;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}

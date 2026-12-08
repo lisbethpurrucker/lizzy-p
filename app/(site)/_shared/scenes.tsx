@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react'
  * Canvas 2D scenes for the homepage: the Initia point figure (hero),
  * the five method forms and the smiley globe.
  *
- * Colours come from the page's CSS tokens (--primary-rgb, --accent-rgb), so
+ * Colours come from the page's CSS tokens (--site-primary-rgb, --site-accent-rgb), so
  * the scenes follow the light/dark theme. Each canvas only animates while
  * it is on screen, and draws a single still frame for "reduce motion".
  */
@@ -30,8 +30,8 @@ function readTokens(el: HTMLElement) {
   const cs = getComputedStyle(el)
   const rgb = (name: string) => cs.getPropertyValue(name).trim().split(/\s+/).join(',')
   return {
-    primary: rgb('--primary-rgb'),
-    accent: rgb('--accent-rgb'),
+    primary: rgb('--site-primary-rgb'),
+    accent: rgb('--site-accent-rgb'),
     font: cs.getPropertyValue('--font-vt323').trim() || 'monospace',
   }
 }
@@ -130,10 +130,29 @@ function heroPoints(): HeroPoint[] {
   return pts.map((p) => ({ ...p, sx: spread(), sy: spread(), sz: spread() }))
 }
 
-export function HeroScene({ className }: { className?: string }) {
-  const state = useRef({ pts: null as HeroPoint[] | null, prog: 0, t0: 0, mx: 0, my: 0 })
+type HeroProps = {
+  className?: string
+  /** Drive assembly directly (0-1) instead of from scroll position, e.g. Ask Initia's answers. */
+  progress?: number
+  /** Draw in the accent colour (pink in dark mode), e.g. while Initia writes the brief. */
+  hot?: boolean
+  label?: string
+}
 
-  const ref = useScene(({ g, w, h, frame, now, reduce, primary, font }) => {
+export function HeroScene({
+  className,
+  progress,
+  hot = false,
+  label = 'Initia, a rotating 3D figure of light points assembling',
+}: HeroProps) {
+  const state = useRef({ pts: null as HeroPoint[] | null, prog: 0, t0: 0, mx: 0, my: 0 })
+  // Read through refs so prop changes apply without restarting the animation loop.
+  const progressRef = useRef(progress)
+  progressRef.current = progress
+  const hotRef = useRef(hot)
+  hotRef.current = hot
+
+  const ref = useScene(({ g, w, h, frame, now, reduce, primary, accent, font }) => {
     const s = state.current
     if (!s.pts) {
       s.pts = heroPoints()
@@ -143,7 +162,9 @@ export function HeroScene({ className }: { className?: string }) {
     const scrollY = Math.max(0, window.scrollY, document.body.scrollTop, document.documentElement.scrollTop)
     const vh = window.innerHeight || 800
     const intro = Math.min(1, (now - s.t0) / 1600) * 0.35
-    const target = Math.min(1, intro + scrollY / (vh * 0.55))
+    const controlled = progressRef.current
+    const target =
+      controlled === undefined ? Math.min(1, intro + scrollY / (vh * 0.55)) : Math.max(0, Math.min(1, controlled))
     s.prog += (target - s.prog) * 0.08
     const k = reduce ? 1 : s.prog
     const e = 1 - Math.pow(1 - k, 3)
@@ -154,6 +175,7 @@ export function HeroScene({ className }: { className?: string }) {
     const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx)
     const scale = Math.min(w, h) * 0.3
 
+    const colour = hotRef.current ? accent : primary
     g.font = `11px ${font}`
     for (const p of s.pts) {
       const x = p.sx + (p.x - p.sx) * e
@@ -167,7 +189,7 @@ export function HeroScene({ className }: { className?: string }) {
       const px = w / 2 + x1 * scale * f
       const py = h / 2 + y1 * scale * f
       const b = Math.max(0.15, Math.min(1, 0.6 - z2 * 0.45))
-      g.fillStyle = `rgba(${primary},${b.toFixed(2)})`
+      g.fillStyle = `rgba(${colour},${b.toFixed(2)})`
       if (b > 0.85) g.fillText(z2 < -0.9 ? '1' : '0', px, py)
       else g.fillRect(px, py, 1.6 * f, 1.6 * f)
     }
@@ -178,7 +200,7 @@ export function HeroScene({ className }: { className?: string }) {
       ref={ref}
       className={className}
       role="img"
-      aria-label="Initia, a rotating 3D figure of light points assembling"
+      aria-label={label}
       onPointerMove={(ev) => {
         const r = ev.currentTarget.getBoundingClientRect()
         state.current.mx = (ev.clientX - r.left) / r.width - 0.5

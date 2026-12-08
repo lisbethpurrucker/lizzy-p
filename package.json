@@ -10,18 +10,28 @@
     "test:limmy": "node --test limmy/unlock.test.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@portabletext/react": "^6.0.3",
     "@sanity/icons": "^3.3.0",
     "@sanity/image-url": "^1.0.2",
     "@sanity/vision": "^3.57.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
+    "autoprefixer": "^10.7.1",
     "next": "14.2.18",
     "next-sanity": "^9.8.5",
+    "postcss": "^8.5.34",
     "react": "^18",
     "react-dom": "^18",
     "react-is": "^19.2.4",
     "react-pdf": "^7.7.3",
+    "resend": "^6.42.0",
     "sanity": "^3.57.0",
-    "styled-components": "^6.3.12"
+    "server-only": "^0.0.1",
+    "styled-components": "^6.3.12",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",

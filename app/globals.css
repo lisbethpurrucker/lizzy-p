@@ -1,3 +1,12 @@
+/*
+ * Cascade layers: these site-wide resets live in `base`, so Tailwind utilities
+ * (layer `utilities`, used by the redesigned pages in app/(site)) can override
+ * them. CSS modules on the older pages are unlayered and still win as before.
+ */
+@layer theme, base, components, utilities;
+
+@layer base {
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -127,3 +136,5 @@ button { cursor: pointer; border: none; background: none; font: inherit; color: 
 img { max-width: 100%; display: block; }
 
 ::selection { background: var(--accent); color: #fff; }
+
+} /* @layer base */

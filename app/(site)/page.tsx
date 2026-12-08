@@ -1,12 +1,7 @@
-import styles from './home.module.css'
-import s from './site.module.css'
 import { HeroScene, MethodScene, GlobeScene } from './_shared/scenes'
-import { client, isConfigured } from '@/sanity/lib/client'
-import { getSiteSettingsQuery } from '@/sanity/lib/queries'
-
-export const revalidate = 60
-
-const FALLBACK_EMAIL = 'lisbethpurrucker@gmail.com'
+import { ui, cx, type Dither } from './_shared/ui'
+import { CALENDLY_URL } from './_shared/links'
+import AskInitiaButton from './_initia/AskInitiaButton'
 
 const STATS = [
   { value: '50k', label: 'users on a solo-built MVP' },
@@ -23,13 +18,13 @@ const PHASES = [
   { title: 'RELEASE ✦', text: 'Everything documented, your next engineer or CTO onboarded, keys handed over.', hot: true },
 ]
 
-const WORK = [
-  { name: 'QUOUCH', shot: 'd1', text: 'Solo-built MVP to 50k users. Co-founder & CTO, €500k+ raised, €10k MRR.' },
-  { name: 'DEMI', shot: 'd2', text: 'Fintech app built from zero as co-founder & CTO. Now the first Initia client.' },
-  { name: 'ĀERA', shot: 'd3', text: 'Corporate breathwork, from concept to a working MVP. [RESULT]' },
-] as const
+const WORK: { name: string; shot: Dither; text: string }[] = [
+  { name: 'QUOUCH', shot: 'dither-1', text: 'Solo-built MVP to 50k users. Co-founder & CTO, €500k+ raised, €10k MRR.' },
+  { name: 'DEMI', shot: 'dither-2', text: 'Fintech app built from zero as co-founder & CTO. Now the first Initia client.' },
+  { name: 'ĀERA', shot: 'dither-3', text: 'Corporate breathwork, from concept to a working MVP. [RESULT]' },
+]
 
-/* Circuit traces: grey tracks with pink signals travelling along them. */
+/* Circuit traces: tracks with signals travelling along them. */
 const TRACES_A = ['M0 30 H180 L210 60 H420 L450 30 H640']
 const TRACES_B = ['M0 60 H120 L150 30 H180 L210 60 H420 L450 30 H640']
 const TRACES_COMMON = [
@@ -48,10 +43,10 @@ const NODES: [number, number][] = [
 function Circuit({ variant }: { variant: 'a' | 'b' }) {
   const paths = [...(variant === 'a' ? TRACES_A : TRACES_B), ...TRACES_COMMON]
   return (
-    <svg className={styles.circuit} aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice">
-      <g className={styles.traces}>{paths.map((d) => <path key={d} d={d} />)}</g>
-      <g className={styles.signals}>{paths.map((d) => <path key={d} d={d} />)}</g>
-      <g className={styles.nodes}>{NODES.map(([cx, cy]) => <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="6" />)}</g>
+    <svg className="block h-[120px] w-full" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice">
+      <g className="circuit-traces">{paths.map((d) => <path key={d} d={d} />)}</g>
+      <g className="circuit-signals">{paths.map((d) => <path key={d} d={d} />)}</g>
+      <g className="circuit-nodes">{NODES.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="6" />)}</g>
     </svg>
   )
 }
@@ -68,103 +63,115 @@ function PixelSmiley() {
   )
 }
 
-export default async function Home() {
-  let email = FALLBACK_EMAIL
-  if (isConfigured) {
-    try {
-      const settings = await client.fetch(getSiteSettingsQuery)
-      if (settings?.email) email = settings.email
-    } catch { /* use fallback */ }
-  }
-  const bookCall = `mailto:${email}?subject=${encodeURIComponent('Intro call')}`
+const screenLabel = 'absolute font-term text-lg max-sm:text-base'
+const key = [
+  'inline-flex h-[120px] min-w-[120px] items-center justify-center border-2 px-6 font-term text-[54px] leading-none',
+  'transition-[translate,box-shadow] duration-[120ms] ease-out motion-reduce:transition-none',
+  'hover:translate-x-1 hover:translate-y-1 active:translate-x-2 active:translate-y-2 active:shadow-none',
+  'max-sm:h-24 max-sm:min-w-24 max-sm:px-[18px] max-sm:text-[44px]',
+].join(' ')
+const keyPlain =
+  'border-primary bg-panel key-dots text-primary shadow-[8px_8px_0_var(--site-primary)] hover:shadow-[4px_4px_0_var(--site-primary)]'
+const keyAccent =
+  'border-accent bg-accent text-on-fill shadow-[8px_8px_0_var(--site-primary)] hover:shadow-[4px_4px_0_var(--site-primary)]'
+const keyPrimary =
+  'border-primary bg-primary text-on-fill shadow-[8px_8px_0_var(--site-accent)] hover:shadow-[4px_4px_0_var(--site-accent)]'
 
+const section = 'flex flex-col gap-8 pb-24'
+const sectionHead = 'flex flex-col gap-2'
+
+export default function Home() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <div className={styles.serial}>
+      <section className="flex flex-wrap items-stretch gap-10 pt-10 pb-[72px]">
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col justify-center gap-7">
+          <div className="font-term text-xl leading-[1.2] text-dim">
             SERIAL: /LP-001 /FOUNDER-MODE<br />STATUS: ■ ACCEPTING MISSIONS
           </div>
-          <h1 className={styles.h1}>IDEA ▸<br />INVESTABLE.</h1>
-          <p className={styles.lede}>
+          <h1 className="m-0 font-poster text-[length:clamp(60px,8vw,112px)] font-normal leading-[0.92] text-accent">
+            IDEA ▸<br />INVESTABLE.
+          </h1>
+          <p className="m-0 max-w-[540px] text-[21px] leading-[1.5]">
             I take non-technical founders from idea to an investable product in months, and set them up to scale without me.
           </p>
-          <div className={styles.btnRow}>
-            <a href={bookCall} className={s.btnPrimary}>Book an intro call</a>
-            <a href="#initia" className={s.btnGhost}>&gt; ask_initia()_</a>
+          <div className="flex flex-wrap gap-3.5">
+            <a href={CALENDLY_URL} className={ui.btnPrimary}>Book an intro call</a>
+            <AskInitiaButton className={cx(ui.btnGhost, 'cursor-pointer bg-transparent')} />
           </div>
-          <div className={styles.tags}>
-            <span className={styles.tagAccent}>✦ CREATIVE TECHNOLOGIST</span>
-            <span className={styles.tagPrimary}>FRACTIONAL FOUNDING CTO</span>
+          <div className="flex flex-wrap gap-2.5 font-term text-xl text-on-fill">
+            <span className="bg-accent px-2.5 py-0.5">✦ CREATIVE TECHNOLOGIST</span>
+            <span className="bg-primary px-2.5 py-0.5">FRACTIONAL FOUNDING CTO</span>
           </div>
         </div>
 
-        <div className={styles.heroVisual}>
-          <div className={styles.dithCol} aria-hidden="true">
-            <div className={`${styles.dithCell} ${s.d1}`} />
-            <div className={`${styles.dithCell} ${s.d2}`} />
-            <div className={`${styles.dithCell} ${s.d3}`} />
-            <div className={`${styles.dithCell} ${s.d1}`} style={{ opacity: 0.6 }} />
-            <div className={`${styles.dithCell} ${s.d2}`} style={{ opacity: 0.4 }} />
-            <div className={`${styles.dithCell} ${s.d3}`} style={{ opacity: 0.3 }} />
+        <div className="flex min-w-0 flex-[1_1_520px] gap-3">
+          <div className="flex w-11 shrink-0 flex-col gap-3 max-sm:hidden" aria-hidden="true">
+            <div className="h-11 border border-line dither-1" />
+            <div className="h-11 border border-line dither-2" />
+            <div className="h-11 border border-line dither-3" />
+            <div className="h-11 border border-line dither-1 opacity-60" />
+            <div className="h-11 border border-line dither-2 opacity-40" />
+            <div className="h-11 border border-line dither-3 opacity-30" />
           </div>
-          <div id="initia" className={styles.screen}>
-            <div className={`${styles.screenLabel} ${styles.tl}`}>INITIA.SYS // ASSEMBLING</div>
-            <div className={`${styles.screenLabel} ${styles.tr}`}>● LIVE 3D</div>
-            <HeroScene className={styles.heroCanvas} />
-            <div className={`${styles.screenLabel} ${styles.bl}`}>
-              SCROLL TO ASSEMBLE ↓<span className={styles.hoverHint}> · MOVE TO TILT</span>
+          <div id="initia" className="relative min-h-[520px] flex-1 border border-primary bg-panel screen-grid max-sm:min-h-[420px]">
+            <div className={cx(screenLabel, 'top-2.5 left-3 text-dim')}>INITIA.SYS // ASSEMBLING</div>
+            <div className={cx(screenLabel, 'top-2.5 right-3 text-accent')}>● LIVE 3D</div>
+            <HeroScene className="absolute inset-x-0 top-9 block h-[calc(100%-72px)] w-full cursor-crosshair" />
+            <div className={cx(screenLabel, 'bottom-2.5 left-3 text-dim')}>
+              SCROLL TO ASSEMBLE ↓<span className="pointer-coarse:hidden"> · MOVE TO TILT</span>
             </div>
-            <div className={`${styles.screenLabel} ${styles.br} ${styles.version}`}>v.2026</div>
+            <div className={cx(screenLabel, 'right-3 bottom-2.5 text-dim max-sm:hidden')}>v.2026</div>
           </div>
         </div>
       </section>
 
-      <div className={styles.circuitTop}><Circuit variant="a" /></div>
+      <div className="pb-6"><Circuit variant="a" /></div>
 
       {/* ── Proof ── */}
-      <section className={styles.stats} aria-label="Track record">
+      <section aria-label="Track record" className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-3 pb-24">
         {STATS.map(({ value, label }) => (
-          <div key={value} className={styles.stat}>
-            <div className={styles.statNum}>{value}</div>
-            <div className={styles.statLabel}>■ {label}</div>
+          <div key={value} className="flex flex-col gap-1.5 border border-line p-5">
+            <div className="font-code text-[40px] font-bold text-accent">{value}</div>
+            <div className="font-term text-xl text-muted">■ {label}</div>
           </div>
         ))}
       </section>
 
       {/* ── Method ── */}
-      <section id="method" className={styles.section}>
-        <div className={styles.sectionHead}>
-          <div className={s.eyebrow}>01 // THE INITIA METHOD</div>
-          <h2 className={s.h2}>Every product begins with an initiation.</h2>
+      <section id="method" className={section}>
+        <div className={sectionHead}>
+          <div className={ui.eyebrow}>01 // THE INITIA METHOD</div>
+          <h2 className={ui.h2}>Every product begins with an initiation.</h2>
         </div>
-        <MethodScene className={styles.methodCanvas} />
-        <ol className={styles.phases}>
+        <MethodScene className="block h-[190px] w-full border border-line" />
+        <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3 p-0">
           {PHASES.map(({ title, text, hot }, i) => (
-            <li key={title} className={`${styles.phase} ${hot ? styles.phaseHot : ''}`}>
-              <div className={styles.phaseHead}>[{i + 1}] {title}</div>
-              <div className={styles.phaseBody}>{text}</div>
+            <li key={title} className={cx('border', hot ? 'border-accent bg-panel-hot' : 'border-line bg-panel')}>
+              <div className={cx('border-b border-dashed px-3 py-2 font-term text-xl', hot ? 'border-accent text-accent' : 'border-line text-muted')}>
+                [{i + 1}] {title}
+              </div>
+              <div className={cx('px-3 py-3.5 text-[15px] leading-[1.5]', hot && 'text-accent-fg')}>{text}</div>
             </li>
           ))}
         </ol>
       </section>
 
       {/* ── Work ── */}
-      <section id="work" className={styles.section}>
-        <div className={styles.sectionHead}>
-          <div className={s.eyebrow}>02 // MISSION LOG</div>
-          <h2 className={s.h2}>Built from zero.</h2>
+      <section id="work" className={section}>
+        <div className={sectionHead}>
+          <div className={ui.eyebrow}>02 // MISSION LOG</div>
+          <h2 className={ui.h2}>Built from zero.</h2>
         </div>
-        <div className={styles.cards}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
           {WORK.map(({ name, shot, text }) => (
-            <a key={name} href="#" className={`${styles.card} ${s.tilt}`}>
-              <div className={`${styles.cardShot} ${s[shot]}`}>
-                <span className={s.placeholder}>[ {name} SCREENSHOT ]</span>
+            <a key={name} href="#" className="tilt flex flex-col border border-line text-fg hover:text-fg">
+              <div className={cx('flex h-[200px] items-end p-2.5 font-term text-lg', shot)}>
+                <span className={ui.placeholder}>[ {name} SCREENSHOT ]</span>
               </div>
-              <div className={styles.cardBody}>
-                <div className={styles.cardTitle}>{name}</div>
-                <div className={styles.cardText}>{text}</div>
+              <div className="flex flex-col gap-2 p-4">
+                <div className="font-code text-[26px] font-bold text-primary">{name}</div>
+                <div className="text-[15px] leading-[1.5]">{text}</div>
               </div>
             </a>
           ))}
@@ -172,23 +179,23 @@ export default async function Home() {
       </section>
 
       {/* ── Offer ── */}
-      <section id="offer" className={styles.section}>
-        <div className={styles.sectionHead}>
-          <div className={s.eyebrow}>03 // CHOOSE YOUR MISSION</div>
-          <h2 className={s.h2}>Two ways in.</h2>
+      <section id="offer" className={section}>
+        <div className={sectionHead}>
+          <div className={ui.eyebrow}>03 // CHOOSE YOUR MISSION</div>
+          <h2 className={ui.h2}>Two ways in.</h2>
         </div>
-        <div className={styles.offers}>
-          <div className={`${styles.offer} ${s.tilt}`}>
-            <div className={styles.offerMeta}>2–3 WEEKS · FIXED PRICE · [SPRINT PRICE]</div>
-            <h3 className={styles.offerTitle}>Init Sprint</h3>
-            <p className={styles.offerText}>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-4">
+          <div className="tilt flex flex-col gap-3.5 border border-primary p-7">
+            <div className="font-term text-xl text-muted">2–3 WEEKS · FIXED PRICE · [SPRINT PRICE]</div>
+            <h3 className="m-0 font-code text-[30px] font-bold text-primary">Init Sprint</h3>
+            <p className="m-0 text-base leading-[1.6]">
               MVP scope, a clickable prototype, an experience concept, your architecture, a build roadmap and a pitch slide. Yours to keep, whoever builds it. Sign a partnership within 14 days and €1,500 comes off your first month.
             </p>
           </div>
-          <div className={`${styles.offer} ${styles.offerHot} ${s.tilt}`}>
-            <div className={styles.offerMeta}>6–18 MONTHS · CASH + EQUITY, TAILORED TO YOUR STAGE</div>
-            <h3 className={styles.offerTitle}>Venture Build Partnership</h3>
-            <p className={styles.offerText}>
+          <div className="tilt flex flex-col gap-3.5 border border-accent bg-panel-hot p-7">
+            <div className="font-term text-xl text-accent">6–18 MONTHS · CASH + EQUITY, TAILORED TO YOUR STAGE</div>
+            <h3 className="m-0 font-code text-[30px] font-bold text-strong">Venture Build Partnership</h3>
+            <p className="m-0 text-base leading-[1.6] text-accent-fg">
               Your fractional founding CTO. I build and launch the product, get you investor-ready and end with a planned Release. Design and mobile available as add-ons.
             </p>
           </div>
@@ -196,47 +203,52 @@ export default async function Home() {
       </section>
 
       {/* ── About ── */}
-      <section id="about" className={styles.about}>
-        <div className={`${styles.portrait} ${s.d2}`}>
-          <span className={s.placeholder}>[ PORTRAIT, DITHERED ]</span>
+      <section id="about" className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] items-start gap-10 pb-24">
+        <div className="flex h-[400px] items-end border border-line p-2.5 font-term text-lg dither-2">
+          <span className={ui.placeholder}>[ PORTRAIT, DITHERED ]</span>
         </div>
-        <div className={styles.aboutCopy}>
-          <div className={s.eyebrow}>04 // AGENT PROFILE</div>
-          <h2 className={`${s.h2} ${styles.h2About}`}>Builder. Teacher. Creative technologist.</h2>
-          <p className={styles.body}>
+        <div className="flex flex-col gap-[18px]">
+          <div className={ui.eyebrow}>04 // AGENT PROFILE</div>
+          <h2 className={cx(ui.h2Base, 'tracking-[0.01em] text-[length:clamp(40px,5vw,56px)]')}>Builder. Teacher. Creative technologist.</h2>
+          <p className="m-0 text-[17px] leading-[1.65]">
             I shipped Quouch&apos;s first product on my own and grew with it into co-founder and CTO. I co-founded and built Demi. For five years I taught web development, so I explain tech in a way founders actually understand.
           </p>
-          <p className={styles.body}>
-            On the side I make installations with TouchDesigner and old CRT TVs at <a href="https://studiopilz.art" className={styles.inlineLink}>Studio Pilz</a>. It&apos;s why the products I build don&apos;t look like everyone else&apos;s.
+          <p className="m-0 text-[17px] leading-[1.65]">
+            On the side I make installations with TouchDesigner and old CRT TVs at{' '}
+            <a href="https://studiopilz.art" className="underline">Studio Pilz</a>. It&apos;s why the products I build don&apos;t look like everyone else&apos;s.
           </p>
         </div>
       </section>
 
       {/* ── Why ── */}
-      <section className={styles.why}>
-        <GlobeScene className={styles.globe} />
-        <div className={styles.whyCopy}>
-          <div className={s.eyebrow}>05 // WHY I BUILD</div>
-          <h2 className={styles.h2Big}>Let&apos;s build the good timeline.</h2>
-          <p className={styles.whyText}>
+      <section className="flex flex-wrap items-center gap-10 pt-6 pb-[72px]">
+        <GlobeScene className="block h-[460px] min-w-0 flex-[1_1_440px] max-sm:h-[340px]" />
+        <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-[18px]">
+          <div className={ui.eyebrow}>05 // WHY I BUILD</div>
+          <h2 className="m-0 font-poster text-[length:clamp(56px,6vw,88px)] font-normal leading-[0.95] uppercase text-accent">
+            Let&apos;s build the good timeline.
+          </h2>
+          <p className="m-0 max-w-[520px] text-[19px] leading-[1.6]">
             I want what we build together to leave people better off than it found them. [YOUR WHY, IN ONE MORE SENTENCE]
           </p>
         </div>
       </section>
 
-      <div className={styles.circuitBottom}><Circuit variant="b" /></div>
+      <div className="pb-2"><Circuit variant="b" /></div>
 
       {/* ── Contact ── */}
-      <section id="contact" className={styles.contact}>
-        <div className={s.eyebrow}>&gt; INCOMING TRANSMISSION_</div>
-        <h2 className={styles.keys} aria-label="Ready to begin?">
-          <span className={styles.key} aria-hidden="true">ready</span>
-          <span className={`${styles.key} ${styles.keyAccent}`} aria-hidden="true">to</span>
-          <span className={styles.key} aria-hidden="true">begin</span>
-          <span className={`${styles.key} ${styles.keyPrimary}`} aria-hidden="true"><PixelSmiley /></span>
+      <section id="contact" className="flex flex-col items-center gap-6 border-t border-dashed border-line py-20 text-center">
+        <div className={ui.eyebrow}>&gt; INCOMING TRANSMISSION_</div>
+        <h2 className="mt-4 mb-2 flex flex-wrap justify-center gap-[18px] font-normal" aria-label="Ready to begin?">
+          <span className={cx(key, keyPlain)} aria-hidden="true">ready</span>
+          <span className={cx(key, keyAccent)} aria-hidden="true">to</span>
+          <span className={cx(key, keyPlain)} aria-hidden="true">begin</span>
+          <span className={cx(key, keyPrimary)} aria-hidden="true"><PixelSmiley /></span>
         </h2>
-        <p className={styles.contactText}>Tell me what you&apos;re building. In 30 minutes we&apos;ll know if we&apos;re a fit.</p>
-        <a href={bookCall} className={s.btnAccent}>Book an intro call ►</a>
+        <p className="m-0 max-w-[560px] text-[19px] leading-[1.55]">
+          Tell me what you&apos;re building. In 30 minutes we&apos;ll know if we&apos;re a fit.
+        </p>
+        <a href={CALENDLY_URL} className={ui.btnAccent}>Book an intro call ►</a>
       </section>
     </>
   )
