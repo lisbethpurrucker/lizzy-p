@@ -2,6 +2,11 @@ import { HeroScene, MethodScene, GlobeScene } from './_shared/scenes'
 import { ui, cx, type Dither } from './_shared/ui'
 import { CALENDLY_URL } from './_shared/links'
 import AskInitiaButton from './_initia/AskInitiaButton'
+import Photo from './_shared/Photo'
+import RichText, { hasText } from './_shared/RichText'
+import { fetchSite, homeQuery, type HomeData } from '@/sanity/lib/siteQueries'
+
+export const revalidate = 60
 
 const STATS = [
   { value: '50k', label: 'users on a solo-built MVP' },
@@ -10,19 +15,33 @@ const STATS = [
   { value: '5 yrs', label: 'teaching developers' },
 ]
 
-const PHASES = [
+const PHASES: { title: string; text?: string; highlight?: boolean }[] = [
   { title: 'THRESHOLD', text: 'The Init Sprint: scope, prototype, architecture and a roadmap in 2–3 weeks.' },
   { title: 'FOUNDATIONS', text: 'Stack, security and data set up properly, so nothing gets rebuilt.' },
   { title: 'BUILD', text: 'The MVP in short cycles. A demo every two weeks, in plain language.' },
   { title: 'LAUNCH', text: 'Real users, analytics and a tech story investors take seriously.' },
-  { title: 'RELEASE ✦', text: 'Everything documented, your next engineer or CTO onboarded, keys handed over.', hot: true },
+  { title: 'RELEASE ✦', text: 'Everything documented, your next engineer or CTO onboarded, keys handed over.', highlight: true },
 ]
 
-const WORK: { name: string; shot: Dither; text: string }[] = [
-  { name: 'QUOUCH', shot: 'dither-1', text: 'Solo-built MVP to 50k users. Co-founder & CTO, €500k+ raised, €10k MRR.' },
-  { name: 'DEMI', shot: 'dither-2', text: 'Fintech app built from zero as co-founder & CTO. Now the first Initia client.' },
-  { name: 'ĀERA', shot: 'dither-3', text: 'Corporate breathwork, from concept to a working MVP. [RESULT]' },
+const DITHERS: Dither[] = ['dither-1', 'dither-2', 'dither-3']
+
+/* Design placeholders, used until projects are marked "featured" in Sanity */
+const WORK_FALLBACK = [
+  { title: 'QUOUCH', slug: '', outcomeLine: 'Solo-built MVP to 50k users. Co-founder & CTO, €500k+ raised, €10k MRR.', cover: null },
+  { title: 'DEMI', slug: '', outcomeLine: 'Fintech app built from zero as co-founder & CTO. Now the first Initia client.', cover: null },
+  { title: 'ĀERA', slug: '', outcomeLine: 'Corporate breathwork, from concept to a working MVP. [RESULT]', cover: null },
 ]
+
+const SPRINT_FALLBACK = {
+  title: 'Init Sprint',
+  meta: '2–3 WEEKS · FIXED PRICE · [SPRINT PRICE]',
+  text: 'MVP scope, a clickable prototype, an experience concept, your architecture, a build roadmap and a pitch slide. Yours to keep, whoever builds it. Sign a partnership within 14 days and €1,500 comes off your first month.',
+}
+const PARTNERSHIP_FALLBACK = {
+  title: 'Venture Build Partnership',
+  meta: '6–18 MONTHS · CASH + EQUITY, TAILORED TO YOUR STAGE',
+  text: 'Your fractional founding CTO. I build and launch the product, get you investor-ready and end with a planned Release. Design and mobile available as add-ons.',
+}
 
 /* Circuit traces: tracks with signals travelling along them. */
 const TRACES_A = ['M0 30 H180 L210 60 H420 L450 30 H640']
@@ -80,7 +99,14 @@ const keyPrimary =
 const section = 'flex flex-col gap-8 pb-24'
 const sectionHead = 'flex flex-col gap-2'
 
-export default function Home() {
+export default async function Home() {
+  const data = await fetchSite<HomeData>(homeQuery)
+  const work = data?.work?.length ? data.work : WORK_FALLBACK
+  const phases = data?.method?.phases?.length ? data.method.phases : PHASES
+  const sprint = { ...SPRINT_FALLBACK, ...pick(data?.offers?.sprint) }
+  const partnership = { ...PARTNERSHIP_FALLBACK, ...pick(data?.offers?.partnership) }
+  const about = data?.about
+
   return (
     <>
       {/* ── Hero ── */}
@@ -142,11 +168,11 @@ export default function Home() {
       <section id="method" className={section}>
         <div className={sectionHead}>
           <div className={ui.eyebrow}>01 // THE INITIA METHOD</div>
-          <h2 className={ui.h2}>Every product begins with an initiation.</h2>
+          <h2 className={ui.h2}>{data?.method?.heading || 'Every product begins with an initiation.'}</h2>
         </div>
         <MethodScene className="block h-[190px] w-full border border-line" />
         <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3 p-0">
-          {PHASES.map(({ title, text, hot }, i) => (
+          {phases.map(({ title, text, highlight: hot }, i) => (
             <li key={title} className={cx('border', hot ? 'border-accent bg-panel-hot' : 'border-line bg-panel')}>
               <div className={cx('border-b border-dashed px-3 py-2 font-term text-xl', hot ? 'border-accent text-accent' : 'border-line text-muted')}>
                 [{i + 1}] {title}
@@ -164,14 +190,23 @@ export default function Home() {
           <h2 className={ui.h2}>Built from zero.</h2>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
-          {WORK.map(({ name, shot, text }) => (
-            <a key={name} href="#" className="tilt flex flex-col border border-line text-fg hover:text-fg">
-              <div className={cx('flex h-[200px] items-end p-2.5 font-term text-lg', shot)}>
-                <span className={ui.placeholder}>[ {name} SCREENSHOT ]</span>
-              </div>
+          {work.map(({ title, slug, outcomeLine, cover }, i) => (
+            <a
+              key={title}
+              href={slug ? `/work/${slug}` : '#'}
+              className="tilt flex flex-col border border-line text-fg hover:text-fg"
+            >
+              <Photo
+                image={cover}
+                alt=""
+                label={`${title.toUpperCase()} SCREENSHOT`}
+                dither={DITHERS[i % 3]}
+                sizes="(max-width: 700px) 100vw, 400px"
+                className="h-[200px] border-0"
+              />
               <div className="flex flex-col gap-2 p-4">
-                <div className="font-code text-[26px] font-bold text-primary">{name}</div>
-                <div className="text-[15px] leading-[1.5]">{text}</div>
+                <div className="font-code text-[26px] font-bold text-primary uppercase">{title}</div>
+                {outcomeLine && <div className="text-[15px] leading-[1.5]">{outcomeLine}</div>}
               </div>
             </a>
           ))}
@@ -186,37 +221,45 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-4">
           <div className="tilt flex flex-col gap-3.5 border border-primary p-7">
-            <div className="font-term text-xl text-muted">2–3 WEEKS · FIXED PRICE · [SPRINT PRICE]</div>
-            <h3 className="m-0 font-code text-[30px] font-bold text-primary">Init Sprint</h3>
-            <p className="m-0 text-base leading-[1.6]">
-              MVP scope, a clickable prototype, an experience concept, your architecture, a build roadmap and a pitch slide. Yours to keep, whoever builds it. Sign a partnership within 14 days and €1,500 comes off your first month.
-            </p>
+            <div className="font-term text-xl text-muted">{sprint.meta}</div>
+            <h3 className="m-0 font-code text-[30px] font-bold text-primary">{sprint.title}</h3>
+            <p className="m-0 text-base leading-[1.6]">{sprint.text}</p>
           </div>
           <div className="tilt flex flex-col gap-3.5 border border-accent bg-panel-hot p-7">
-            <div className="font-term text-xl text-accent">6–18 MONTHS · CASH + EQUITY, TAILORED TO YOUR STAGE</div>
-            <h3 className="m-0 font-code text-[30px] font-bold text-strong">Venture Build Partnership</h3>
-            <p className="m-0 text-base leading-[1.6] text-accent-fg">
-              Your fractional founding CTO. I build and launch the product, get you investor-ready and end with a planned Release. Design and mobile available as add-ons.
-            </p>
+            <div className="font-term text-xl text-accent">{partnership.meta}</div>
+            <h3 className="m-0 font-code text-[30px] font-bold text-strong">{partnership.title}</h3>
+            <p className="m-0 text-base leading-[1.6] text-accent-fg">{partnership.text}</p>
           </div>
         </div>
       </section>
 
       {/* ── About ── */}
       <section id="about" className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] items-start gap-10 pb-24">
-        <div className="flex h-[400px] items-end border border-line p-2.5 font-term text-lg dither-2">
-          <span className={ui.placeholder}>[ PORTRAIT, DITHERED ]</span>
-        </div>
+        <Photo
+          image={about?.aboutPortrait}
+          alt="Liz Purrucker"
+          label="PORTRAIT, DITHERED"
+          sizes="(max-width: 700px) 100vw, 600px"
+          className="h-[400px]"
+        />
         <div className="flex flex-col gap-[18px]">
           <div className={ui.eyebrow}>04 // AGENT PROFILE</div>
-          <h2 className={cx(ui.h2Base, 'tracking-[0.01em] text-[length:clamp(40px,5vw,56px)]')}>Builder. Teacher. Creative technologist.</h2>
-          <p className="m-0 text-[17px] leading-[1.65]">
-            I shipped Quouch&apos;s first product on my own and grew with it into co-founder and CTO. I co-founded and built Demi. For five years I taught web development, so I explain tech in a way founders actually understand.
-          </p>
-          <p className="m-0 text-[17px] leading-[1.65]">
-            On the side I make installations with TouchDesigner and old CRT TVs at{' '}
-            <a href="https://studiopilz.art" className="underline">Studio Pilz</a>. It&apos;s why the products I build don&apos;t look like everyone else&apos;s.
-          </p>
+          <h2 className={cx(ui.h2Base, 'tracking-[0.01em] text-[length:clamp(40px,5vw,56px)]')}>
+            {about?.aboutHeading || 'Builder. Teacher. Creative technologist.'}
+          </h2>
+          {hasText(about?.aboutBody) ? (
+            <RichText value={about?.aboutBody} className="flex flex-col gap-[18px]" />
+          ) : (
+            <>
+              <p className="m-0 text-[17px] leading-[1.65]">
+                I shipped Quouch&apos;s first product on my own and grew with it into co-founder and CTO. I co-founded and built Demi. For five years I taught web development, so I explain tech in a way founders actually understand.
+              </p>
+              <p className="m-0 text-[17px] leading-[1.65]">
+                On the side I make installations with TouchDesigner and old CRT TVs at{' '}
+                <a href="https://studiopilz.art" className="underline">Studio Pilz</a>. It&apos;s why the products I build don&apos;t look like everyone else&apos;s.
+              </p>
+            </>
+          )}
         </div>
       </section>
 
@@ -252,4 +295,9 @@ export default function Home() {
       </section>
     </>
   )
+}
+
+/** Only the offer fields that are actually filled in, so empty ones keep the fallback text. */
+function pick(o?: { title?: string; meta?: string; text?: string } | null) {
+  return Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => typeof v === 'string' && v.trim()))
 }

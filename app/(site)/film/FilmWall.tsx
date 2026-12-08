@@ -1,13 +1,18 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import { ui, cx, type Dither } from '../_shared/ui'
 
 export type FilmTag = 'people' | 'places' | 'life'
 
 export type FilmPhoto = {
   id: string
-  tag: FilmTag
+  /** Untagged photos only show under ALL */
+  tag?: FilmTag
+  alt?: string
+  /** A real scan from Sanity; without one, a dithered placeholder box of `height` is shown */
+  image?: { url: string; w: number; h: number; lqip?: string }
   caption: string
   height: number
   tex: Dither
@@ -23,32 +28,51 @@ const FILTERS: { value: FilmTag | 'all'; label: string }[] = [
 export default function FilmWall({ intro, photos }: { intro: React.ReactNode; photos: FilmPhoto[] }) {
   const [filter, setFilter] = useState<FilmTag | 'all'>('all')
   const shown = filter === 'all' ? photos : photos.filter((p) => p.tag === filter)
+  // Only offer filters that have photos (none at all until photos are tagged in Sanity)
+  const filters = FILTERS.filter((f) => f.value === 'all' || photos.some((p) => p.tag === f.value))
 
   return (
     <>
       <section className="flex flex-wrap items-end justify-between gap-6 pt-16 pb-12">
         {intro}
-        <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter photos">
-          {FILTERS.map(({ value, label }) => (
-            <button
-              key={value}
-              type="button"
-              className="cursor-pointer border border-line bg-transparent px-3 py-1 font-term text-xl text-primary hover:text-strong aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-ground pointer-coarse:min-h-11 pointer-coarse:px-4"
-              aria-pressed={filter === value}
-              onClick={() => setFilter(value)}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+        {filters.length > 1 && (
+          <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter photos">
+            {filters.map(({ value, label }) => (
+              <button
+                key={value}
+                type="button"
+                className="cursor-pointer border border-line bg-transparent px-3 py-1 font-term text-xl text-primary hover:text-strong aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-ground pointer-coarse:min-h-11 pointer-coarse:px-4"
+                aria-pressed={filter === value}
+                onClick={() => setFilter(value)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="columns-[320px] gap-4 pb-24" aria-live="polite">
         {shown.map((p) => (
           <figure key={p.id} className="mb-4 flex break-inside-avoid flex-col gap-2">
-            <div className={cx(ui.shot, p.tex)} style={{ height: p.height }}>
-              <span className={ui.placeholder}>[ FILM {p.id} ]</span>
-            </div>
+            {p.image ? (
+              <div className="border border-line bg-panel">
+                <Image
+                  src={p.image.url}
+                  alt={p.alt ?? ''}
+                  width={p.image.w}
+                  height={p.image.h}
+                  sizes="(max-width: 700px) 100vw, 400px"
+                  placeholder={p.image.lqip ? 'blur' : 'empty'}
+                  blurDataURL={p.image.lqip}
+                  className="block h-auto w-full"
+                />
+              </div>
+            ) : (
+              <div className={cx(ui.shot, p.tex)} style={{ height: p.height }}>
+                <span className={ui.placeholder}>[ FILM {p.id} ]</span>
+              </div>
+            )}
             <figcaption className="font-term text-lg text-muted">{p.caption}</figcaption>
           </figure>
         ))}

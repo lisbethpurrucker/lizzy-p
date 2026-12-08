@@ -8,6 +8,9 @@ import styles from './Nav.module.css'
 // Routes that use the redesigned shell in app/(site), which has its own nav and footer.
 export const SITE_ROUTES = ['/', '/play', '/film', '/notes', '/impressum', '/privacy']
 
+/** Pages with the redesign's own nav and footer: the routes above plus case studies (/work/<slug>). */
+export const isSiteRoute = (pathname: string) => SITE_ROUTES.includes(pathname) || pathname.startsWith('/work/')
+
 const links = [
   { href: '/universe',  label: 'Universe' },
   { href: '/words',     label: 'Words' },
@@ -93,7 +96,7 @@ export default function Nav() {
 
   useEffect(() => { setOpen(false) }, [pathname])
 
-  if (pathname.startsWith('/studio') || SITE_ROUTES.includes(pathname)) return null
+  if (pathname.startsWith('/studio') || isSiteRoute(pathname)) return null
 
   return (
     <>

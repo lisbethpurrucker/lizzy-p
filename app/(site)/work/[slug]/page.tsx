@@ -1,0 +1,146 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import Image from 'next/image'
+import { ui, cx } from '../../_shared/ui'
+import Photo from '../../_shared/Photo'
+import RichText, { hasText } from '../../_shared/RichText'
+import { CALENDLY_URL } from '../../_shared/links'
+import { caseStudyQuery, caseStudySlugsQuery, fetchSite, type CaseStudy } from '@/sanity/lib/siteQueries'
+
+export const revalidate = 60
+
+export async function generateStaticParams() {
+  const slugs = await fetchSite<string[]>(caseStudySlugsQuery)
+  return (slugs ?? []).map((slug) => ({ slug }))
+}
+
+const getCase = (slug: string) => fetchSite<CaseStudy>(caseStudyQuery, { slug })
+
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const c = await getCase(params.slug)
+  if (!c) return {}
+  return { title: `${c.title} — Liz Purrucker`, description: c.outcomeLine || c.tagline }
+}
+
+export default async function CaseStudyPage({ params }: { params: { slug: string } }) {
+  const c = await getCase(params.slug)
+  if (!c) notFound()
+
+  // The five case-study sections; projects not yet rewritten fall back to the older write-up.
+  const sections = [
+    { title: 'STARTING POINT', body: c.startingPoint },
+    { title: 'DECISIONS', body: c.decisions },
+    { title: 'WHAT I BUILT', body: c.whatIBuilt },
+    { title: 'RESULT', body: c.result },
+    { title: 'RELEASE', body: c.release },
+  ].filter((s) => hasText(s.body))
+  const shown = sections.length
+    ? sections
+    : [
+        { title: 'WHY IT EXISTS', body: c.theWhy },
+        { title: 'HOW IT WAS BUILT', body: c.theHow },
+        { title: 'WHAT I LEARNED', body: c.whatILearned },
+      ].filter((s) => hasText(s.body))
+
+  const years = c.yearEnd && c.yearEnd !== c.yearStart ? [c.yearStart, c.yearEnd].filter(Boolean).join('–') : c.yearStart ?? ''
+  const meta = [c.role, years].filter(Boolean).join(' · ').toUpperCase()
+  const gallery = (c.gallery ?? []).filter((g) => g.url !== c.cover?.url)
+
+  return (
+    <article>
+      <section className={ui.pageHead}>
+        <Link href="/#work" className="w-fit font-term text-xl">
+          ◄ /work
+        </Link>
+        <div className={ui.eyebrow}>
+          CASE STUDY{meta && ` // ${meta}`}
+        </div>
+        <h1 className={cx(ui.pageTitle, 'uppercase')}>{c.title}</h1>
+        {(c.outcomeLine || c.tagline) && (
+          <p className={cx(ui.pageIntro, 'max-w-[720px]')}>{c.outcomeLine || c.tagline}</p>
+        )}
+        {c.isInitiaClient && (
+          <span className="w-fit bg-accent px-2.5 py-0.5 font-term text-xl text-on-fill">✦ INITIA CLIENT</span>
+        )}
+      </section>
+
+      {c.metrics?.length ? (
+        <section aria-label="Results" className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3 pb-12">
+          {c.metrics.map((m, i) => (
+            <div key={i} className="flex flex-col gap-1.5 border border-line p-5">
+              <div className="font-code text-[40px] font-bold text-accent">{m.value}</div>
+              {m.label && <div className="font-term text-xl text-muted">■ {m.label}</div>}
+            </div>
+          ))}
+        </section>
+      ) : null}
+
+      <div className="pb-16">
+        <Photo
+          image={c.cover}
+          alt={c.title}
+          label={`${c.title.toUpperCase()} SCREENSHOT`}
+          sizes="(max-width: 1280px) 100vw, 1216px"
+          className="h-[min(60vw,560px)] max-sm:h-[260px]"
+          priority
+        />
+      </div>
+
+      <div className="flex max-w-[820px] flex-col gap-14 pb-20">
+        {shown.map((s, i) => (
+          <section key={s.title} className="flex flex-col gap-4">
+            <div className={ui.eyebrow}>
+              {String(i + 1).padStart(2, '0')} // {s.title}
+            </div>
+            <RichText value={s.body} />
+          </section>
+        ))}
+
+        {c.founderQuote?.quote && (
+          <figure className="m-0 flex flex-col gap-4 border border-accent bg-panel-hot p-8 max-sm:p-5">
+            <blockquote className="m-0 font-code text-[22px] leading-[1.45] text-strong max-sm:text-lg">
+              &ldquo;{c.founderQuote.quote}&rdquo;
+            </blockquote>
+            {(c.founderQuote.name || c.founderQuote.role) && (
+              <figcaption className="font-term text-xl text-accent">
+                — {[c.founderQuote.name, c.founderQuote.role].filter(Boolean).join(', ')}
+              </figcaption>
+            )}
+          </figure>
+        )}
+      </div>
+
+      {gallery.length > 0 && (
+        <section aria-label="Screens" className="columns-[320px] gap-4 pb-20">
+          {gallery.map((g) => (
+            <div key={g.url} className="mb-4 break-inside-avoid border border-line bg-panel">
+              <Image src={g.url} alt="" width={g.w} height={g.h} sizes="(max-width: 700px) 100vw, 400px" className="block h-auto w-full" />
+            </div>
+          ))}
+        </section>
+      )}
+
+      <section className="flex flex-col items-start gap-6 border-t border-dashed border-line py-16">
+        {(c.tags?.length || c.externalLink) && (
+          <div className="flex flex-wrap items-center gap-2.5 font-term text-xl">
+            {c.tags?.map((t) => (
+              <span key={t} className="border border-line px-2.5 py-0.5 text-muted">
+                {t}
+              </span>
+            ))}
+            {c.externalLink && (
+              <a href={c.externalLink} target="_blank" rel="noopener noreferrer" className="px-1">
+                visit ►
+              </a>
+            )}
+          </div>
+        )}
+        <h2 className={ui.h2}>Building something like this?</h2>
+        <a href={CALENDLY_URL} className={ui.btnAccent}>
+          Book an intro call ►
+        </a>
+      </section>
+    </article>
+  )
+}
