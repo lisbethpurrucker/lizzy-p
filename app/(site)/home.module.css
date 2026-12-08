@@ -144,7 +144,7 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 12px;
   padding-bottom: 96px;
 }
@@ -195,7 +195,7 @@
 .phases {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -219,7 +219,7 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -255,7 +255,7 @@
 
 .offers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -289,7 +289,7 @@
 .about {
   padding-bottom: 96px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 40px;
   align-items: start;
 }
@@ -386,21 +386,31 @@
   box-shadow: 8px 8px 0 var(--primary);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
-.key:hover { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--primary); }
+@media (hover: hover) {
+  .key:hover { transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--primary); }
+  .keyPrimary:hover { box-shadow: 4px 4px 0 var(--accent); }
+}
 .key:active { transform: translate(8px, 8px); box-shadow: 0 0 0 var(--primary); }
 
 .keyAccent { background: var(--accent); border-color: var(--accent); color: var(--on-fill); }
 
 .keyPrimary { background: var(--primary); color: var(--on-fill); box-shadow: 8px 8px 0 var(--accent); }
-.keyPrimary:hover { box-shadow: 4px 4px 0 var(--accent); }
 .keyPrimary:active { box-shadow: 0 0 0 var(--accent); }
 
 .contactText { margin: 0; max-width: 560px; font-size: 19px; line-height: 1.55; }
 
 /* ─── Small screens ─── */
 
+/* Touch screens: the "move to tilt" hint doesn't apply */
+@media (hover: none) {
+  .hoverHint { display: none; }
+}
+
 @media (max-width: 640px) {
   .screen { min-height: 420px; }
+  .screenLabel { font-size: 16px; }
+  .version { display: none; }
+  .dithCol { display: none; }
   .globe { height: 340px; }
   .key { min-width: 96px; height: 96px; font-size: 44px; padding: 0 18px; }
 }

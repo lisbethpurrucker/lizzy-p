@@ -32,8 +32,11 @@ export default function SiteNav() {
           </Link>
         ))}
       </div>
-      <ThemeToggle className={s.themeBtn} darkIcon="☀" lightIcon="☾" />
-      <Link href="/#contact" className={s.navCta}>BOOK A CALL ►</Link>
+      <ThemeToggle className={s.themeBtn} darkIcon={"☀\uFE0E"} lightIcon="☾" />
+      <Link href="/#contact" className={s.navCta}>
+        {/* one inline wrapper: flex items would swallow the spaces around the hidden part */}
+        <span>BOOK<span className={s.ctaLong}> A CALL</span> ►</span>
+      </Link>
     </nav>
   )
 }

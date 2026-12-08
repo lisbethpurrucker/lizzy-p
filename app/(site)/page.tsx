@@ -113,8 +113,10 @@ export default async function Home() {
             <div className={`${styles.screenLabel} ${styles.tl}`}>INITIA.SYS // ASSEMBLING</div>
             <div className={`${styles.screenLabel} ${styles.tr}`}>● LIVE 3D</div>
             <HeroScene className={styles.heroCanvas} />
-            <div className={`${styles.screenLabel} ${styles.bl}`}>SCROLL TO ASSEMBLE ↓ · MOVE TO TILT</div>
-            <div className={`${styles.screenLabel} ${styles.br}`}>v.2026</div>
+            <div className={`${styles.screenLabel} ${styles.bl}`}>
+              SCROLL TO ASSEMBLE ↓<span className={styles.hoverHint}> · MOVE TO TILT</span>
+            </div>
+            <div className={`${styles.screenLabel} ${styles.br} ${styles.version}`}>v.2026</div>
           </div>
         </div>
       </section>

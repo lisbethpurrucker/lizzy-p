@@ -81,6 +81,26 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Stop iOS from enlarging text in landscape */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+ * Redesigned pages (app/(site)): let the window scroll instead of <body>, so
+ * mobile browser bars collapse on scroll and back/forward restores position.
+ * Browsers without :has() keep the old behaviour, which still works.
+ */
+html:has([data-site-shell]),
+html:has([data-site-shell]) body {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-site-shell]) { scroll-behavior: smooth; }
+}
+
 body {
   background:
     radial-gradient(ellipse 80% 60% at 15% 0%,  rgba(255, 213, 74, 0.10),  transparent 60%),

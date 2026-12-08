@@ -1,6 +1,8 @@
 'use client'
 
 /*
+ * Pass icons with U+FE0E (text presentation) so iOS doesn't draw ☀ as an emoji.
+ *
  * Flips data-theme on <html> and remembers it, same key as the site Nav.
  * The icon is chosen in CSS from data-theme, so server and client render the same markup.
  */

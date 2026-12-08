@@ -55,7 +55,8 @@ function useScene(draw: Draw) {
     const render = (now: number) => {
       const w = el.clientWidth
       const h = el.clientHeight
-      const dpr = window.devicePixelRatio || 1
+      // Phones report 3x; 2x looks the same for points this small and is far cheaper to draw.
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       if (el.width !== Math.round(w * dpr) || el.height !== Math.round(h * dpr)) {
         el.width = Math.round(w * dpr)
         el.height = Math.round(h * dpr)

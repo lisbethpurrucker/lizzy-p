@@ -140,9 +140,19 @@
 
 /* 3D tilt on hover */
 .tilt { transition: transform 0.35s ease, box-shadow 0.35s ease; }
-.tilt:hover {
-  transform: perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(-4px);
-  box-shadow: 10px 10px 0 var(--accent);
+/* Only on devices that really hover, so a tap on a phone doesn't leave a card stuck tilted. */
+@media (hover: hover) {
+  .tilt:hover {
+    transform: perspective(900px) rotateX(6deg) rotateY(-8deg) translateY(-4px);
+    box-shadow: 10px 10px 0 var(--accent);
+  }
+}
+
+/* Keyboard focus */
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* ─── Nav ─── */
@@ -194,6 +204,7 @@
   font-family: var(--f-mono);
   font-weight: 700;
   font-size: 15px;
+  white-space: nowrap;
 }
 
 /* ─── Buttons ─── */
@@ -240,10 +251,56 @@
 
 .footerLinks { display: flex; gap: 24px; }
 
-/* ─── Small screens / reduced motion ─── */
+/* ─── Small screens / touch / reduced motion ─── */
+
+
+@media (max-width: 760px) {
+  /* Row 1: logo, theme, CTA. Row 2: links, scrolling sideways if they don't fit. */
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      'logo theme cta'
+      'links links links';
+    gap: 12px;
+    padding: 16px 0 4px;
+  }
+  .page .logo { grid-area: logo; font-size: 18px; }
+  .themeBtn { grid-area: theme; }
+  .page .navCta { grid-area: cta; font-size: 13px; padding: 0 14px; }
+  .navLinks {
+    grid-area: links;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    font-size: 20px;
+  }
+  .navLinks::-webkit-scrollbar { display: none; }
+  .page .navLink { white-space: nowrap; }
+}
 
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
+}
+
+@media (max-width: 380px) {
+  .page .logo { font-size: 16px; }
+  .ctaLong { display: none; }
+}
+
+/* Thumb-sized tap targets on touch screens */
+@media (pointer: coarse) {
+  .page .logo,
+  .page .navLink,
+  .footerLinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .footer { padding-top: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

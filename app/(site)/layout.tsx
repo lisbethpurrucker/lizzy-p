@@ -10,7 +10,7 @@ import SiteNav from './_shared/SiteNav'
  */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${siteFonts} ${s.page}`}>
+    <div className={`${siteFonts} ${s.page}`} data-site-shell>
       <div className={s.wrap}>
         <SiteNav />
         <main>{children}</main>

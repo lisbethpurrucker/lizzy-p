@@ -24,7 +24,12 @@
   font-size: 20px;
   color: var(--primary);
 }
-.filter:hover { color: var(--strong); }
+@media (hover: hover) {
+  .filter:hover { color: var(--strong); }
+}
+@media (pointer: coarse) {
+  .filter { min-height: 44px; padding: 4px 16px; }
+}
 .filter[aria-pressed='true'] {
   border-color: var(--primary);
   background: var(--primary);
