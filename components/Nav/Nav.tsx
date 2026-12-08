@@ -90,7 +90,8 @@ export default function Nav() {
 
   useEffect(() => { setOpen(false) }, [pathname])
 
-  if (pathname.startsWith('/studio')) return null
+  // The homepage has its own nav and footer.
+  if (pathname.startsWith('/studio') || pathname === '/') return null
 
   return (
     <>

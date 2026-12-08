@@ -9,6 +9,9 @@ import { getSiteSettingsQuery } from '@/sanity/lib/queries'
 
 const FALLBACK_EMAIL = 'lisbethpurrucker@gmail.com'
 
+const THEME_SCRIPT =
+  "try{document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light')}catch(e){}"
+
 const departureMono = localFont({
   src: '../public/fonts/DepartureMono-Regular.woff2',
   variable: '--font-departure',
@@ -65,8 +68,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${departureMono.variable} ${publiFluorRush.variable} ${publiFluorOuverte.variable} ${jetbrainsMono.variable} ${bungee.variable} ${caveat.variable}`}
     >
+      <head>
+        {/* Apply the saved theme before first paint so the page doesn't flash. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <Nav />
         {children}

@@ -13,7 +13,8 @@ const links = [
 
 export default function Footer({ email }: { email: string }) {
   const pathname = usePathname()
-  if (pathname.startsWith('/studio')) return null
+  // The homepage has its own nav and footer.
+  if (pathname.startsWith('/studio') || pathname === '/') return null
 
   return (
     <footer className={styles.footer}>
