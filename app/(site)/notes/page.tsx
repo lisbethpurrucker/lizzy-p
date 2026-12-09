@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { ui, cx, type Dither } from '../_shared/ui'
 import Photo from '../_shared/Photo'
+import Clamp from './Clamp'
 import { fetchSite, notesQuery, type NoteEntry, type SanityImage } from '@/sanity/lib/siteQueries'
 
 export const revalidate = 60
@@ -11,32 +12,40 @@ export const metadata: Metadata = {
 }
 
 const SUBSTACK_URL = 'https://puderzuckr.substack.com'
+const TZ = 'Europe/Berlin'
 
 type Note = {
   id: string
-  date: string
+  /** ISO date, for grouping by month */
+  at: string
   tag?: string
+  kind: 'text' | 'quote'
   text: string
   sub?: string
+  by?: string
   href?: string
   hrefLabel?: string
   photo?: Dither
   image?: SanityImage
 }
 
+const SPRING =
+  'Spring in my hometown hits differently, and even though not everything needs an explanation, I’m fascinated by the sensational memory of a smell in the air causing emotions, and the fact that this smell is caused by the environment of this specific place that my body then remembers and relates to. Human experience is so layered.'
+
 // Design placeholders, shown until there are On My Mind entries in Sanity.
 const PLACEHOLDERS: Note[] = [
-  { id: '1', date: '[DATE]', tag: 'LIFE', photo: 'dither-1', text: 'I loved writing this one about truth and return to it over and over again.' },
-  { id: '2', date: '[DATE]', tag: 'ART', photo: 'dither-2', text: 'This week\'s art piece "Quiet The Mind" truly felt like mine.' },
-  { id: '3', date: '[DATE]', tag: 'LIFE', text: 'The blur of life!' },
-  { id: '4', date: '[DATE]', tag: 'WORDS', photo: 'dither-3', text: 'Read and like my first Substack article for The Forward Current.' },
-  { id: '5', date: '[DATE]', tag: 'WORK', text: '[What moved you in your work this week]' },
-  { id: '6', date: '[DATE]', tag: 'LIFE', photo: 'dither-1', text: '[A small thing you noticed this week]' },
+  { id: '1', at: '2026-08-03', tag: 'LIFE', kind: 'text', photo: 'dither-1', text: 'The blur of life?' },
+  { id: '2', at: '2026-06-18', tag: 'ART', kind: 'text', photo: 'dither-2', text: 'This week’s art piece "Quiet The Mind" truly felt like mine.' },
+  { id: '3', at: '2026-05-26', tag: 'WORDS', kind: 'text', photo: 'dither-3', text: 'Read and like my first Substack article for The Forward Current.', sub: '[A line or two about it.]', href: SUBSTACK_URL, hrefLabel: 'read ►' },
+  { id: '4', at: '2026-05-13', tag: 'LIFE', kind: 'text', photo: 'dither-1', text: 'Colours and patterns.' },
+  { id: '5', at: '2026-05-11', tag: 'THOUGHT', kind: 'quote', text: SPRING, by: 'me' },
 ]
 const PLACEHOLDER_WEEK = { label: 'THIS WEEK // [WEEK NO.]', text: '[This week’s note — one honest paragraph.]' }
 
-const fmtDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: '2-digit', timeZone: 'Europe/Berlin' }).toUpperCase()
+const fmt = (iso: string, o: Intl.DateTimeFormatOptions) =>
+  new Date(iso).toLocaleDateString('en-GB', { ...o, timeZone: TZ }).toUpperCase()
+const monthOf = (iso: string) => fmt(iso, { month: 'short', year: '2-digit' })
+const dayOf = (iso: string) => fmt(iso, { day: '2-digit', month: 'short' })
 
 /** ISO week number, for the "this week" label */
 function isoWeek(iso: string) {
@@ -48,12 +57,18 @@ function isoWeek(iso: string) {
   return Math.ceil(((t.getTime() - yearStart.getTime()) / 86400000 + 1) / 7)
 }
 
-/** One Sanity entry as a note card, whatever its type. */
+/** One Sanity entry as a note, whatever its type. */
 function toNote(e: NoteEntry): Note {
-  const base = { id: e._id, date: fmtDate(e.publishedAt), tag: e.tag?.toUpperCase(), image: e.image }
+  const base = { id: e._id, at: e.publishedAt, tag: e.tag?.toUpperCase(), image: e.image, kind: 'text' as const }
   switch (e.entryType) {
     case 'quote':
-      return { ...base, text: `“${e.quoteText ?? ''}”`, sub: e.attribution ? `— ${e.attribution}` : undefined }
+      return {
+        ...base,
+        kind: 'quote',
+        tag: base.tag ?? 'THOUGHT',
+        text: (e.quoteText ?? '').replace(/^[“"]|[”"]$/g, ''),
+        by: e.attribution?.replace(/^by\s+/i, ''),
+      }
     case 'link':
       return { ...base, text: e.linkTitle || e.url || '', sub: e.linkDescription, href: e.url, hrefLabel: 'read ►' }
     case 'video':
@@ -63,6 +78,18 @@ function toNote(e: NoteEntry): Note {
   }
 }
 
+/** Notes grouped by month, newest first (entries already arrive newest first). */
+function byMonth(notes: Note[]) {
+  const groups: { month: string; notes: Note[] }[] = []
+  for (const n of notes) {
+    const month = monthOf(n.at)
+    const last = groups[groups.length - 1]
+    if (last?.month === month) last.notes.push(n)
+    else groups.push({ month, notes: [n] })
+  }
+  return groups
+}
+
 export default async function Notes() {
   const entries = await fetchSite<NoteEntry[]>(notesQuery)
   const live = Boolean(entries?.length)
@@ -70,7 +97,7 @@ export default async function Notes() {
   const week: { label: string; text: string; sub?: string; href?: string; hrefLabel?: string } = latest
     ? { label: `THIS WEEK // WEEK ${isoWeek(latest.publishedAt)}`, ...toNote(latest) }
     : PLACEHOLDER_WEEK
-  const notes = live ? rest.map(toNote) : PLACEHOLDERS
+  const months = byMonth(live ? rest.map(toNote) : PLACEHOLDERS)
 
   return (
     <>
@@ -83,54 +110,81 @@ export default async function Notes() {
       </section>
 
       <section className="pb-10">
-        <div className="flex flex-wrap items-center justify-between gap-6 border border-accent p-7 max-sm:p-5">
-          <div className="flex max-w-[640px] flex-col gap-2">
-            <div className="font-term text-xl text-accent">{week.label}</div>
-            <p className="m-0 font-code text-[22px] leading-[1.45] text-strong max-sm:text-lg">{week.text}</p>
-            {week.sub && <p className="m-0 text-base leading-[1.55]">{week.sub}</p>}
+        <div className="flex flex-wrap items-center justify-between gap-6 border border-accent bg-panel-hot px-6 py-5 max-sm:p-5">
+          <div className="flex max-w-[820px] flex-col gap-2">
+            <div className="font-term text-lg text-accent">{week.label}</div>
+            <p className="m-0 font-code text-xl leading-[1.45] text-strong max-sm:text-lg">{week.text}</p>
+            {week.sub && <p className="m-0 text-[15px] leading-[1.55] text-accent-fg">{week.sub}</p>}
             {week.href && (
-              <a href={week.href} target="_blank" rel="noopener noreferrer" className="w-fit font-term text-xl">
+              <a href={week.href} target="_blank" rel="noopener noreferrer" className="w-fit font-code text-sm font-bold">
                 {week.hrefLabel}
               </a>
             )}
           </div>
-          <a href={SUBSTACK_URL} className={ui.btnGhost}>subscribe on substack ►</a>
+          <a
+            href={SUBSTACK_URL}
+            className="inline-flex min-h-11 items-center border border-line px-4 font-code text-sm font-bold text-primary hover:border-primary hover:text-primary"
+          >
+            subscribe ►
+          </a>
         </div>
       </section>
 
-      {notes.length > 0 && (
-        <section className="grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] items-start gap-4 pb-24">
-          {notes.map((n) => (
-            <article key={n.id} className="flex flex-col border border-line bg-panel">
-              <div className="flex justify-between border-b border-dashed border-line px-3 py-2 font-term text-lg text-muted">
-                <span>{n.date}</span>
-                {n.tag && <span className="text-accent">#{n.tag}</span>}
-              </div>
-              {(n.image || n.photo) && (
-                <div className="px-3 pt-3">
-                  <Photo
-                    image={n.image}
-                    alt=""
-                    label="PHOTO"
-                    dither={n.photo}
-                    sizes="(max-width: 700px) 100vw, 320px"
-                    className="h-[180px]"
-                  />
-                </div>
-              )}
-              <div className="flex flex-col gap-2 px-3 pt-3.5 pb-[18px]">
-                {n.text && <p className="m-0 text-base leading-[1.55]">{n.text}</p>}
-                {n.sub && <p className="m-0 text-[15px] leading-[1.5] text-muted">{n.sub}</p>}
-                {n.href && (
-                  <a href={n.href} target="_blank" rel="noopener noreferrer" className="w-fit font-term text-lg">
-                    {n.hrefLabel}
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </section>
-      )}
+      <section aria-label="Notes" className="border-t border-line pb-24">
+        {months.map(({ month, notes }) => (
+          <div key={month} className="grid grid-cols-[136px_1fr] border-b border-dashed border-line max-md:grid-cols-1">
+            <h2 className="m-0 pt-4 font-poster text-[38px] leading-none font-normal text-accent md:sticky md:top-4 md:self-start max-md:pt-6">
+              {month}
+            </h2>
+            <ol className="m-0 list-none p-0">
+              {notes.map((n, i) => (
+                <li
+                  key={n.id}
+                  className={cx(
+                    'grid grid-cols-[96px_1fr_auto] gap-x-6 gap-y-3 py-4 max-sm:grid-cols-[1fr_auto]',
+                    i > 0 && 'border-t border-dashed border-line',
+                  )}
+                >
+                  <time dateTime={n.at} className="pt-0.5 font-term text-lg text-muted max-sm:col-span-2">{dayOf(n.at)}</time>
+                  <div className="flex min-w-0 flex-col gap-2">
+                    {n.tag && <div className="font-term text-base text-accent">#{n.tag}</div>}
+                    {n.kind === 'quote' ? (
+                      <>
+                        <div className="border-l-2 border-accent pl-3">
+                          <Clamp lines={3} className="font-code text-[15px] leading-[1.6] text-strong">{n.text}</Clamp>
+                        </div>
+                        {n.by && <div className="font-code text-xs font-bold text-primary">— {n.by}</div>}
+                      </>
+                    ) : (
+                      <p className="m-0 text-base leading-[1.55]">{n.text}</p>
+                    )}
+                    {n.sub && (
+                      <Clamp lines={2} className="text-sm leading-[1.6] text-primary">{n.sub}</Clamp>
+                    )}
+                    {n.href && (
+                      <a href={n.href} target="_blank" rel="noopener noreferrer" className="w-fit font-code text-sm font-bold">
+                        {n.hrefLabel}
+                      </a>
+                    )}
+                  </div>
+                  {n.image || n.photo ? (
+                    <Photo
+                      image={n.image}
+                      alt=""
+                      label="PHOTO"
+                      dither={n.photo}
+                      sizes="180px"
+                      className="h-[120px] w-[170px] max-sm:h-[90px] max-sm:w-[120px]"
+                    />
+                  ) : (
+                    <span />
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </section>
     </>
   )
 }

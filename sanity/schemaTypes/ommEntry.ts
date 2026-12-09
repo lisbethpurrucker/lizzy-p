@@ -40,6 +40,7 @@ export const ommEntry = defineType({
           { title: 'Art', value: 'art' },
           { title: 'Work', value: 'work' },
           { title: 'Words', value: 'words' },
+          { title: 'Thought', value: 'thought' },
         ],
       },
     }),
