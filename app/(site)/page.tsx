@@ -234,10 +234,10 @@ export default async function Home() {
         <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-[18px]">
           <div className={ui.eyebrow}>05 // WHY I BUILD</div>
           <h2 className="m-0 font-poster text-[length:clamp(56px,6vw,88px)] font-normal leading-[0.95] uppercase text-accent">
-            Let&apos;s build the good timeline.
+            Let&apos;s build the good.
           </h2>
           <p className="m-0 max-w-[520px] text-[19px] leading-[1.6]">
-            I want what we build together to leave people better off than it found them. [YOUR WHY, IN ONE MORE SENTENCE]
+            Others join when it&apos;s hot. I join when it&apos;s yours. Then we build something that leaves people better off.
           </p>
         </div>
       </section>
