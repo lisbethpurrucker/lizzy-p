@@ -2,6 +2,7 @@ import Link from 'next/link'
 import './site.css'
 import { siteFonts } from './_shared/fonts'
 import SiteNav from './_shared/SiteNav'
+import CrtTransition from './_shared/CrtTransition'
 import { ui, cx } from './_shared/ui'
 
 /*
@@ -30,6 +31,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           </span>
         </footer>
       </div>
+      <CrtTransition />
     </div>
   )
 }
