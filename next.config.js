@@ -12,6 +12,10 @@ const nextConfig = {
       { protocol: 'https', hostname: 'substackcdn.com' },
     ],
   },
+  async redirects() {
+    // Film is now a section of /play
+    return [{ source: '/film', destination: '/play#film', permanent: true }]
+  },
   webpack: (config) => {
     config.resolve.alias.canvas = false
     return config

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import styles from './Nav.module.css'
 
 // Routes that use the redesigned shell in app/(site), which has its own nav and footer.
-export const SITE_ROUTES = ['/', '/play', '/film', '/notes', '/words', '/about', '/impressum', '/privacy']
+export const SITE_ROUTES = ['/', '/play', '/notes', '/words', '/about', '/impressum', '/privacy']
 
 /** Pages with the redesign's own nav and footer: the routes above plus case studies (/work/<slug>). */
 export const isSiteRoute = (pathname: string) => SITE_ROUTES.includes(pathname) || pathname.startsWith('/work/')

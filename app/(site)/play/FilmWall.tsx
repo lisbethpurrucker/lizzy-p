@@ -32,8 +32,8 @@ export default function FilmWall({ intro, photos }: { intro: React.ReactNode; ph
   const filters = FILTERS.filter((f) => f.value === 'all' || photos.some((p) => p.tag === f.value))
 
   return (
-    <>
-      <section className="flex flex-wrap items-end justify-between gap-6 pt-16 pb-12">
+    <section id="film" aria-label="Film" className="scroll-mt-6 pb-24">
+      <div className="flex flex-wrap items-end justify-between gap-6 pb-8">
         {intro}
         {filters.length > 1 && (
           <div className="flex flex-wrap gap-2.5" role="group" aria-label="Filter photos">
@@ -50,9 +50,9 @@ export default function FilmWall({ intro, photos }: { intro: React.ReactNode; ph
             ))}
           </div>
         )}
-      </section>
+      </div>
 
-      <section className="columns-[320px] gap-4 pb-24" aria-live="polite">
+      <div className="columns-[320px] gap-4" aria-live="polite">
         {shown.map((p) => (
           <figure key={p.id} className="mb-4 flex break-inside-avoid flex-col gap-2">
             {p.image ? (
@@ -76,7 +76,7 @@ export default function FilmWall({ intro, photos }: { intro: React.ReactNode; ph
             <figcaption className="font-term text-lg text-muted">{p.caption}</figcaption>
           </figure>
         ))}
-      </section>
-    </>
+      </div>
+    </section>
   )
 }

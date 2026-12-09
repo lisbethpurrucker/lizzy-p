@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { ui, cx, type Dither } from '../_shared/ui'
 import Photo from '../_shared/Photo'
-import { fetchSite, playQuery, type PlayData } from '@/sanity/lib/siteQueries'
+import { fetchSite, playQuery, filmQuery, type PlayData, type FilmProject } from '@/sanity/lib/siteQueries'
+import FilmWall from './FilmWall'
+import { toPhotos, FILM_PLACEHOLDERS } from './film'
 
 export const revalidate = 60
 
@@ -34,7 +36,8 @@ const KIND_LABEL: Record<string, string> = {
 }
 
 export default async function Play() {
-  const data = await fetchSite<PlayData>(playQuery)
+  const [data, film] = await Promise.all([fetchSite<PlayData>(playQuery), fetchSite<FilmProject[]>(filmQuery)])
+  const photos = film?.length ? toPhotos(film) : FILM_PLACEHOLDERS
   const studio = data?.studio
   const studioHref = studio?.externalLink || STUDIO_FALLBACK.href
   const studioHost = studioHref.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
@@ -97,6 +100,19 @@ export default async function Play() {
           ))}
         </div>
       </section>
+
+      <FilmWall
+        photos={photos}
+        intro={
+          <div className="flex flex-col gap-4">
+            <div className={ui.eyebrow}>FILM // DOCUMENTING</div>
+            <h2 className={cx(ui.h2Base, 'text-5xl')}>Film</h2>
+            <p className={cx(ui.pageIntro, 'max-w-[620px]')}>
+              I document my life and the people in it through different lenses. Analog, unedited, mostly.
+            </p>
+          </div>
+        }
+      />
     </>
   )
 }

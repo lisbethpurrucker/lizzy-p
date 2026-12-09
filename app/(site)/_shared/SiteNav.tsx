@@ -8,7 +8,6 @@ import { CALENDLY_URL } from './links'
 const LINKS = [
   { href: '/', label: '/work' },
   { href: '/play', label: '/play' },
-  { href: '/film', label: '/film' },
   { href: '/notes', label: '/notes' },
   { href: '/words', label: '/words' },
   { href: '/about', label: '/about' },

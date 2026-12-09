@@ -6,7 +6,7 @@ import CrtTransition from './_shared/CrtTransition'
 import { ui, cx } from './_shared/ui'
 
 /*
- * Shell for the redesigned pages (/, /play, /film, /notes, legal pages): fonts, theme
+ * Shell for the redesigned pages (/, /play, /notes, /words, /about, legal pages): fonts, theme
  * tokens, nav and footer. The old site-wide Nav and Footer hide themselves
  * on these routes (see SITE_ROUTES in components/Nav/Nav.tsx).
  */
