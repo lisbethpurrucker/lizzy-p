@@ -203,7 +203,17 @@ export function HeroScene({
   hot = false,
   label = 'Initia, a rotating 3D figure of light points assembling',
 }: HeroProps) {
-  const state = useRef({ pts: null as HeroPoint[] | null, prog: 0, t0: 0, mx: 0, my: 0 })
+  const state = useRef({
+    pts: null as HeroPoint[] | null,
+    prog: 0,
+    t0: 0,
+    mx: 0,
+    my: 0,
+    /** Assembly from scrolling, counted only while the figure is on screen. */
+    acc: 0,
+    lastY: -1,
+    lastNow: 0,
+  })
   // Read through refs so prop changes apply without restarting the animation loop.
   const progressRef = useRef(progress)
   progressRef.current = progress
@@ -219,13 +229,23 @@ export function HeroScene({
       s.pts = heroPoints()
       s.t0 = now
     }
-    // globals.css makes <body> the scroll container, so window.scrollY can stay 0.
+    // globals.css makes <body> the scroll container on older pages, so window.scrollY can stay 0.
     const scrollY = Math.max(0, window.scrollY, document.body.scrollTop, document.documentElement.scrollTop)
     const vh = window.innerHeight || 800
-    const intro = Math.min(1, (now - s.t0) / 1600) * 0.35
+    // The loop only runs while the canvas is on screen. After a gap (it was off screen),
+    // don't count the scrolling that happened meanwhile, so it assembles while you watch.
+    // Only count it once the middle of the figure is well on screen (on phones the box starts
+    // just below the fold).
+    const box = g.canvas.getBoundingClientRect()
+    const centreVisible = box.top + box.height / 2 < vh * 0.75
+    if (s.lastY < 0 || now - s.lastNow > 150 || !centreVisible) s.lastY = scrollY
+    s.acc = Math.max(0, Math.min(1, s.acc + (scrollY - s.lastY) / (vh * 0.22)))
+    s.lastY = scrollY
+    s.lastNow = now
+    const intro = Math.min(1, (now - s.t0) / 1600) * 0.45
     const controlled = progressRef.current
     const target =
-      controlled === undefined ? Math.min(1, intro + scrollY / (vh * 0.55)) : Math.max(0, Math.min(1, controlled))
+      controlled === undefined ? Math.min(1, intro + s.acc) : Math.max(0, Math.min(1, controlled))
     s.prog += (target - s.prog) * 0.08
     const k = reduce ? 1 : s.prog
     const e = 1 - Math.pow(1 - k, 3)
