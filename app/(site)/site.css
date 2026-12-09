@@ -252,15 +252,3 @@
 @media (hover: hover) and (prefers-reduced-motion: reduce) {
   .scan-reveal img { transition: none; }
 }
-
-/* ── /words: ticker of essay titles (the content is doubled, so -50% loops seamlessly) ── */
-
-@utility marquee {
-  animation: marquee 38s linear infinite;
-  &:hover { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) { animation: none; }
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}

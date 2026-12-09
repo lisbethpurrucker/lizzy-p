@@ -147,7 +147,7 @@ export const playQuery = groq`{
 
 // ─── /words ──────────────────────────────────────────────────────────────────
 
-export type Talk = { _id: string; title: string; event?: string; city?: string; date?: string; link?: string }
+export type Talk = { _id: string; title: string; kind?: string; event?: string; city?: string; date?: string; link?: string }
 export type WordsData = {
   substack: { name?: string; rssUrl?: string; additionalRssUrls?: string[]; filterAuthor?: string } | null
   speaking: { intro?: string; ctaText?: string; ctaEmail?: string } | null
@@ -159,7 +159,7 @@ export const wordsQuery = groq`{
   "substack": *[_type == "substackSettings"][0]{ name, rssUrl, additionalRssUrls, filterAuthor },
   "speaking": *[_type == "speakingSettings"][0]{ intro, ctaText, ctaEmail },
   "email": *[_type == "siteSettings"][0].email,
-  "talks": *[_type == "talk"] | order(date desc) { _id, title, event, city, date, link }
+  "talks": *[_type == "talk"] | order(date desc) { _id, title, kind, event, city, date, link }
 }`
 
 // ─── /about ──────────────────────────────────────────────────────────────────
