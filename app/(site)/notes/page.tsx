@@ -75,7 +75,7 @@ export default async function Notes() {
   return (
     <>
       <section className={ui.pageHead}>
-        <div className={ui.eyebrow}>/NOTES</div>
+        <div className={ui.eyebrow}>/NOTES // HUMAN MODE</div>
         <h1 className={ui.pageTitle}>WHAT MOVES ME.</h1>
         <p className={cx(ui.pageIntro, 'max-w-[600px]')}>
           I&apos;m a professional, yes. But I&apos;m also human, and this is where you can meet me: unpolished little notes on what I&apos;m reading, making and feeling.
