@@ -7,7 +7,7 @@ export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'Notes — Liz Purrucker',
-  description: "Unpolished little notes. What I'm reading, making, feeling.",
+  description: "I'm a professional, yes. But I'm also human, and this is where you can meet me: unpolished little notes on what I'm reading, making and feeling.",
 }
 
 const SUBSTACK_URL = 'https://puderzuckr.substack.com'
@@ -75,10 +75,10 @@ export default async function Notes() {
   return (
     <>
       <section className={ui.pageHead}>
-        <div className={ui.eyebrow}>/NOTES // UPDATED WEEKLY</div>
+        <div className={ui.eyebrow}>/NOTES</div>
         <h1 className={ui.pageTitle}>WHAT MOVES ME.</h1>
         <p className={cx(ui.pageIntro, 'max-w-[600px]')}>
-          Unpolished little notes. What I&apos;m reading, making, feeling.
+          I&apos;m a professional, yes. But I&apos;m also human, and this is where you can meet me: unpolished little notes on what I&apos;m reading, making and feeling.
         </p>
       </section>
 
