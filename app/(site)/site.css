@@ -212,3 +212,43 @@
 @keyframes cursor-blink {
   50% { opacity: 0; }
 }
+
+/* ── Offers: lines "boot" one after another when the section scrolls in (see _home/Boot) ── */
+
+[data-boot='wait'] .boot-line { visibility: hidden; }
+[data-boot='go'] .boot-line {
+  animation: boot-line 0.42s steps(7, end) both;
+  animation-delay: calc(var(--i, 0) * 150ms);
+}
+
+@keyframes boot-line {
+  0% { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+/* ── Work cards: the screenshot starts as a coarse dot scan and resolves on hover ── */
+
+@property --scan-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 7px;
+}
+
+@media (hover: hover) {
+  .scan-reveal img {
+    --scan-r: 2.4px;
+    mask-image: radial-gradient(circle, #000 var(--scan-r), transparent calc(var(--scan-r) + 0.6px));
+    mask-size: 9px 9px;
+    filter: grayscale(1) contrast(1.5);
+    transition: --scan-r 0.6s steps(6, end), filter 0.6s steps(6, end);
+  }
+  .group:hover .scan-reveal img,
+  .group:focus-visible .scan-reveal img {
+    --scan-r: 7px;
+    filter: none;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+  .scan-reveal img { transition: none; }
+}

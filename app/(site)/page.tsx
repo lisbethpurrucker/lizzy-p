@@ -1,4 +1,10 @@
-import { HeroScene, MethodScene, GlobeScene } from './_shared/scenes'
+import type { CSSProperties } from 'react'
+import { GlobeScene } from './_shared/scenes'
+import TypedHeadline from './_home/TypedHeadline'
+import HeroScreen from './_home/HeroScreen'
+import MethodSection from './_home/MethodSection'
+import Boot from './_home/Boot'
+import ReadyKeys, { SignalSource } from './_home/ReadyKeys'
 import { ui, cx, type Dither } from './_shared/ui'
 import { CALENDLY_URL } from './_shared/links'
 import AskInitiaButton from './_initia/AskInitiaButton'
@@ -82,20 +88,6 @@ function PixelSmiley() {
   )
 }
 
-const screenLabel = 'absolute font-term text-lg max-sm:text-base'
-const key = [
-  'inline-flex h-[120px] min-w-[120px] items-center justify-center border-2 px-6 font-term text-[54px] leading-none',
-  'transition-[translate,box-shadow] duration-[120ms] ease-out motion-reduce:transition-none',
-  'hover:translate-x-1 hover:translate-y-1 active:translate-x-2 active:translate-y-2 active:shadow-none',
-  'max-sm:h-24 max-sm:min-w-24 max-sm:px-[18px] max-sm:text-[44px]',
-].join(' ')
-const keyPlain =
-  'border-primary bg-panel key-dots text-primary shadow-[8px_8px_0_var(--site-primary)] hover:shadow-[4px_4px_0_var(--site-primary)]'
-const keyAccent =
-  'border-accent bg-accent text-on-fill shadow-[8px_8px_0_var(--site-primary)] hover:shadow-[4px_4px_0_var(--site-primary)]'
-const keyPrimary =
-  'border-primary bg-primary text-on-fill shadow-[8px_8px_0_var(--site-accent)] hover:shadow-[4px_4px_0_var(--site-accent)]'
-
 const section = 'flex flex-col gap-8 pb-24'
 const sectionHead = 'flex flex-col gap-2'
 
@@ -115,12 +107,7 @@ export default async function Home() {
           <div className="font-term text-xl leading-[1.2] text-dim">
             SERIAL: /LP-001 /FOUNDER-MODE<br />STATUS: ■ ACCEPTING MISSIONS
           </div>
-          <h1 className="m-0 font-poster text-[length:clamp(60px,8vw,112px)] font-normal leading-[0.92] text-accent">
-            IDEA ▸<br />INVESTABLE.
-          </h1>
-          <p className="m-0 max-w-[540px] text-[21px] leading-[1.5]">
-            I take non-technical founders from idea to an investable product in months, and set them up to scale without me.
-          </p>
+          <TypedHeadline pitch="I take non-technical founders from idea to an investable product in months, and set them up to scale without me." />
           <div className="flex flex-wrap gap-3.5">
             <a href={CALENDLY_URL} className={ui.btnPrimary}>Book an intro call</a>
             <AskInitiaButton className={cx(ui.btnGhost, 'cursor-pointer bg-transparent')} />
@@ -131,25 +118,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-[1_1_520px] gap-3">
-          <div className="flex w-11 shrink-0 flex-col gap-3 max-sm:hidden" aria-hidden="true">
-            <div className="h-11 border border-line dither-1" />
-            <div className="h-11 border border-line dither-2" />
-            <div className="h-11 border border-line dither-3" />
-            <div className="h-11 border border-line dither-1 opacity-60" />
-            <div className="h-11 border border-line dither-2 opacity-40" />
-            <div className="h-11 border border-line dither-3 opacity-30" />
-          </div>
-          <div id="initia" className="relative min-h-[520px] flex-1 border border-primary bg-panel screen-grid max-sm:min-h-[420px]">
-            <div className={cx(screenLabel, 'top-2.5 left-3 text-dim')}>INITIA.SYS // ASSEMBLING</div>
-            <div className={cx(screenLabel, 'top-2.5 right-3 text-accent')}>● LIVE 3D</div>
-            <HeroScene className="absolute inset-x-0 top-9 block h-[calc(100%-72px)] w-full cursor-crosshair" />
-            <div className={cx(screenLabel, 'bottom-2.5 left-3 text-dim')}>
-              SCROLL TO ASSEMBLE ↓<span className="pointer-coarse:hidden"> · MOVE TO TILT</span>
-            </div>
-            <div className={cx(screenLabel, 'right-3 bottom-2.5 text-dim max-sm:hidden')}>v.2026</div>
-          </div>
-        </div>
+        <HeroScreen />
       </section>
 
       <div className="pb-6"><Circuit variant="a" /></div>
@@ -170,17 +139,7 @@ export default async function Home() {
           <div className={ui.eyebrow}>01 // THE INITIA METHOD</div>
           <h2 className={ui.h2}>{data?.method?.heading || 'Every product begins with an initiation.'}</h2>
         </div>
-        <MethodScene className="block h-[190px] w-full border border-line" />
-        <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-3 p-0">
-          {phases.map(({ title, text, highlight: hot }, i) => (
-            <li key={title} className={cx('border', hot ? 'border-accent bg-panel-hot' : 'border-line bg-panel')}>
-              <div className={cx('border-b border-dashed px-3 py-2 font-term text-xl', hot ? 'border-accent text-accent' : 'border-line text-muted')}>
-                [{i + 1}] {title}
-              </div>
-              <div className={cx('px-3 py-3.5 text-[15px] leading-[1.5]', hot && 'text-accent-fg')}>{text}</div>
-            </li>
-          ))}
-        </ol>
+        <MethodSection phases={phases} />
       </section>
 
       {/* ── Work ── */}
@@ -194,7 +153,7 @@ export default async function Home() {
             <a
               key={title}
               href={slug ? `/work/${slug}` : '#'}
-              className="tilt flex flex-col border border-line text-fg hover:text-fg"
+              className="group tilt flex flex-col border border-line text-fg hover:text-fg"
             >
               <Photo
                 image={cover}
@@ -202,7 +161,7 @@ export default async function Home() {
                 label={`${title.toUpperCase()} SCREENSHOT`}
                 dither={DITHERS[i % 3]}
                 sizes="(max-width: 700px) 100vw, 400px"
-                className="h-[200px] border-0"
+                className="scan-reveal h-[200px] border-0"
               />
               <div className="flex flex-col gap-2 p-4">
                 <div className="font-code text-[26px] font-bold text-primary uppercase">{title}</div>
@@ -219,18 +178,24 @@ export default async function Home() {
           <div className={ui.eyebrow}>03 // CHOOSE YOUR MISSION</div>
           <h2 className={ui.h2}>Two ways in.</h2>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-4">
+        <Boot className="grid grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-4">
           <div className="tilt flex flex-col gap-3.5 border border-primary p-7">
-            <div className="font-term text-xl text-muted">{sprint.meta}</div>
-            <h3 className="m-0 font-code text-[30px] font-bold text-primary">{sprint.title}</h3>
-            <p className="m-0 text-base leading-[1.6]">{sprint.text}</p>
+            <div className="boot-line font-term text-lg text-dim" style={bootStep(0)} aria-hidden="true">
+              &gt; BOOT MISSION_01 ........ [OK]
+            </div>
+            <div className="boot-line font-term text-xl text-muted" style={bootStep(1)}>{sprint.meta}</div>
+            <h3 className="boot-line m-0 font-code text-[30px] font-bold text-primary" style={bootStep(2)}>{sprint.title}</h3>
+            <p className="boot-line m-0 text-base leading-[1.6]" style={bootStep(3)}>{sprint.text}</p>
           </div>
           <div className="tilt flex flex-col gap-3.5 border border-accent bg-panel-hot p-7">
-            <div className="font-term text-xl text-accent">{partnership.meta}</div>
-            <h3 className="m-0 font-code text-[30px] font-bold text-strong">{partnership.title}</h3>
-            <p className="m-0 text-base leading-[1.6] text-accent-fg">{partnership.text}</p>
+            <div className="boot-line font-term text-lg text-accent" style={bootStep(4)} aria-hidden="true">
+              &gt; BOOT MISSION_02 ........ [OK]
+            </div>
+            <div className="boot-line font-term text-xl text-accent" style={bootStep(5)}>{partnership.meta}</div>
+            <h3 className="boot-line m-0 font-code text-[30px] font-bold text-strong" style={bootStep(6)}>{partnership.title}</h3>
+            <p className="boot-line m-0 text-base leading-[1.6] text-accent-fg" style={bootStep(7)}>{partnership.text}</p>
           </div>
-        </div>
+        </Boot>
       </section>
 
       {/* ── About ── */}
@@ -277,17 +242,12 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="pb-2"><Circuit variant="b" /></div>
+      <SignalSource className="pb-2"><Circuit variant="b" /></SignalSource>
 
       {/* ── Contact ── */}
       <section id="contact" className="flex flex-col items-center gap-6 border-t border-dashed border-line py-20 text-center">
         <div className={ui.eyebrow}>&gt; INCOMING TRANSMISSION_</div>
-        <h2 className="mt-4 mb-2 flex flex-wrap justify-center gap-[18px] font-normal" aria-label="Ready to begin?">
-          <span className={cx(key, keyPlain)} aria-hidden="true">ready</span>
-          <span className={cx(key, keyAccent)} aria-hidden="true">to</span>
-          <span className={cx(key, keyPlain)} aria-hidden="true">begin</span>
-          <span className={cx(key, keyPrimary)} aria-hidden="true"><PixelSmiley /></span>
-        </h2>
+        <ReadyKeys smiley={<PixelSmiley />} />
         <p className="m-0 max-w-[560px] text-[19px] leading-[1.55]">
           Tell me what you&apos;re building. In 30 minutes we&apos;ll know if we&apos;re a fit.
         </p>
@@ -300,4 +260,9 @@ export default async function Home() {
 /** Only the offer fields that are actually filled in, so empty ones keep the fallback text. */
 function pick(o?: { title?: string; meta?: string; text?: string } | null) {
   return Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => typeof v === 'string' && v.trim()))
+}
+
+/** Boot order for the offer cards' lines: the Sprint card first, then the Partnership. */
+function bootStep(i: number) {
+  return { '--i': i } as CSSProperties
 }

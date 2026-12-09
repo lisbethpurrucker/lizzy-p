@@ -130,8 +130,65 @@ function heroPoints(): HeroPoint[] {
   return pts.map((p) => ({ ...p, sx: spread(), sy: spread(), sz: spread() }))
 }
 
+/** A dither swatch to re-render Initia with: the pattern, and how dense it is (0-1). */
+export type HeroPattern = { dither: 'dither-1' | 'dither-2' | 'dither-3'; density: number }
+
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16)
+const CELL: Record<HeroPattern['dither'], number> = { 'dither-1': 4, 'dither-2': 6, 'dither-3': 6 }
+
+type DitherBuf = { cols: number; rows: number; acc: Float32Array; blur: Float32Array }
+
+/**
+ * Ordered (Bayer) dithering of the projected points: brightness is summed per cell,
+ * softened with a 3x3 blur, then each cell either gets the swatch's mark or stays empty.
+ */
+function drawDithered(
+  g: CanvasRenderingContext2D,
+  buf: DitherBuf,
+  pattern: HeroPattern,
+  colour: string,
+) {
+  const { cols, rows, acc, blur } = buf
+  const c = CELL[pattern.dither]
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      let sum = 0
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = y + dy
+        if (yy < 0 || yy >= rows) continue
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx
+          if (xx >= 0 && xx < cols) sum += acc[yy * cols + xx]
+        }
+      }
+      blur[y * cols + x] = sum / 9
+    }
+  }
+  const gain = (44 / (c * c)) * pattern.density
+  g.fillStyle = `rgba(${colour},${(0.45 + 0.5 * pattern.density).toFixed(2)})`
+  g.beginPath()
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      if (blur[y * cols + x] * gain <= BAYER[(y & 3) * 4 + (x & 3)]) continue
+      const px = x * c
+      const py = y * c
+      if (pattern.dither === 'dither-1') g.rect(px + 1, py + 1, 2, 2)
+      else if (pattern.dither === 'dither-2') {
+        g.moveTo(px + 4.6, py + 3)
+        g.arc(px + 3, py + 3, 1.6, 0, Math.PI * 2)
+      } else {
+        g.rect(px, py, 3, 3)
+        g.rect(px + 3, py + 3, 3, 3)
+      }
+    }
+  }
+  g.fill()
+}
+
 type HeroProps = {
   className?: string
+  /** Re-render the figure in a dither pattern; null draws the plain 0/1 points. */
+  pattern?: HeroPattern | null
   /** Drive assembly directly (0-1) instead of from scroll position, e.g. Ask Initia's answers. */
   progress?: number
   /** Draw in the accent colour (pink in dark mode), e.g. while Initia writes the brief. */
@@ -142,6 +199,7 @@ type HeroProps = {
 export function HeroScene({
   className,
   progress,
+  pattern = null,
   hot = false,
   label = 'Initia, a rotating 3D figure of light points assembling',
 }: HeroProps) {
@@ -151,6 +209,9 @@ export function HeroScene({
   progressRef.current = progress
   const hotRef = useRef(hot)
   hotRef.current = hot
+  const patternRef = useRef(pattern)
+  patternRef.current = pattern
+  const buf = useRef<DitherBuf | null>(null)
 
   const ref = useScene(({ g, w, h, frame, now, reduce, primary, accent, font }) => {
     const s = state.current
@@ -176,6 +237,18 @@ export function HeroScene({
     const scale = Math.min(w, h) * 0.3
 
     const colour = hotRef.current ? accent : primary
+    const pattern = patternRef.current
+    let cell = 0
+    let d: DitherBuf | null = null
+    if (pattern) {
+      cell = CELL[pattern.dither]
+      const cols = Math.ceil(w / cell)
+      const rows = Math.ceil(h / cell)
+      d = buf.current
+      if (!d || d.cols !== cols || d.rows !== rows) {
+        d = buf.current = { cols, rows, acc: new Float32Array(cols * rows), blur: new Float32Array(cols * rows) }
+      } else d.acc.fill(0)
+    }
     g.font = `11px ${font}`
     for (const p of s.pts) {
       const x = p.sx + (p.x - p.sx) * e
@@ -189,10 +262,17 @@ export function HeroScene({
       const px = w / 2 + x1 * scale * f
       const py = h / 2 + y1 * scale * f
       const b = Math.max(0.15, Math.min(1, 0.6 - z2 * 0.45))
+      if (d) {
+        const ix = Math.floor(px / cell)
+        const iy = Math.floor(py / cell)
+        if (ix >= 0 && iy >= 0 && ix < d.cols && iy < d.rows) d.acc[iy * d.cols + ix] += b
+        continue
+      }
       g.fillStyle = `rgba(${colour},${b.toFixed(2)})`
       if (b > 0.85) g.fillText(z2 < -0.9 ? '1' : '0', px, py)
       else g.fillRect(px, py, 1.6 * f, 1.6 * f)
     }
+    if (d && pattern) drawDithered(g, d, pattern, colour)
   })
 
   return (
@@ -228,30 +308,90 @@ function methodPoints(): MethodPoint[] {
 
 const STAGES = [0, 0.35, 0.65, 0.88, 1]
 
-export function MethodScene({ className }: { className?: string }) {
-  const pts = useRef<MethodPoint[] | null>(null)
+/** Each form turns its own way, so the five don't move in lockstep. Angles per frame-time unit. */
+const SPINS: { x: number; y: number; z: number; wobble?: number }[] = [
+  { x: 0.25, y: 0.35, z: 0.1 }, // scattered points drift and tumble
+  { x: 0, y: 1.4, z: 0 }, // turns on its vertical axis
+  { x: 1.1, y: 0, z: 0 }, // rolls forward
+  { x: 0, y: -1.5, z: 0.45 }, // turns the other way, tilted
+  { x: 0, y: 0.8, z: 0, wobble: 0.25 }, // the finished sphere, calm with a gentle nod
+]
 
-  const ref = useScene(({ g, w, h, frame, primary, accent }) => {
+const clamp01 = (v: number) => Math.max(0, Math.min(1, v))
+const easeOut = (v: number) => 1 - Math.pow(1 - v, 3)
+
+function rgbMix(a: string, b: string, t: number) {
+  const pa = a.split(',').map(Number)
+  const pb = b.split(',').map(Number)
+  return pa.map((v, i) => Math.round(v + ((pb[i] ?? v) - v) * t)).join(',')
+}
+
+/**
+ * The five method forms. They assemble one after another as the canvas scrolls
+ * up through the viewport; onStage reports how many have completed so the phase
+ * cards can light up in step. The last form turns accent (pink) once complete.
+ */
+export function MethodScene({ className, onStage }: { className?: string; onStage?: (done: number) => void }) {
+  const pts = useRef<MethodPoint[] | null>(null)
+  const state = useRef({ p: 0, done: -1 })
+  const onStageRef = useRef(onStage)
+  onStageRef.current = onStage
+
+  const ref = useScene(({ g, w, h, frame, reduce, primary, accent }) => {
     if (!pts.current) pts.current = methodPoints()
-    const a = frame * 0.005 * 1.4
-    const ca = Math.cos(a), sa = Math.sin(a)
+    const s = state.current
+    const rect = g.canvas.getBoundingClientRect()
+    const vh = window.innerHeight || 800
+    // 0 as the canvas enters at the bottom, 1 once its top reaches a quarter down the screen.
+    const target = reduce ? 1 : clamp01((vh * 0.92 - rect.top) / (vh * 0.67))
+    s.p = reduce ? 1 : s.p + (target - s.p) * 0.08
+
+    const t = frame * 0.005
     const size = Math.min(h * 0.32, w / 14)
+    let done = 0
+
     STAGES.forEach((q, k) => {
+      const local = clamp01(s.p * STAGES.length - k)
+      if (local >= 0.97) done++
+      const e = easeOut(local)
+      const spin = SPINS[k]
+      const ax = reduce ? 0.3 : t * spin.x + (spin.wobble ? Math.sin(t * 3) * spin.wobble : 0)
+      const ay = reduce ? 0.4 : t * spin.y
+      const az = reduce ? 0 : t * spin.z
+      const [cx, sx, cy, sy, cz, sz] = [Math.cos(ax), Math.sin(ax), Math.cos(ay), Math.sin(ay), Math.cos(az), Math.sin(az)]
       const ox = (w * (k + 0.5)) / STAGES.length
       const oy = h / 2
-      const col = k === STAGES.length - 1 ? accent : primary
+      const last = k === STAGES.length - 1
+      const col = last ? rgbMix(primary, accent, clamp01((local - 0.85) / 0.15)) : primary
+      const alpha = 0.2 + 0.8 * e
       for (const p of pts.current!) {
-        const x = p.rx + (p.x - p.rx) * q
-        const y = p.ry + (p.y - p.ry) * q
-        const z = p.rz + (p.z - p.rz) * q
-        const x1 = x * ca - z * sa
-        const z1 = x * sa + z * ca
-        const f = 3 / (3 + z1)
-        const b = Math.max(0.15, Math.min(1, 0.6 - z1 * 0.4))
+        // From far scattered to this phase's form.
+        const fx = p.rx + (p.x - p.rx) * q
+        const fy = p.ry + (p.y - p.ry) * q
+        const fz = p.rz + (p.z - p.rz) * q
+        const spread = 1 + (1 - e) * 1.6
+        let x = fx * spread, y = fy * spread, z = fz * spread
+        // rotate x, then y, then z
+        let y1 = y * cx - z * sx
+        let z1 = y * sx + z * cx
+        y = y1; z = z1
+        const x1 = x * cy + z * sy
+        z1 = -x * sy + z * cy
+        x = x1; z = z1
+        const x2 = x * cz - y * sz
+        y1 = x * sz + y * cz
+        x = x2; y = y1
+        const f = 3 / (3 + z)
+        const b = Math.max(0.12, Math.min(1, 0.6 - z * 0.4)) * alpha
         g.fillStyle = `rgba(${col},${b.toFixed(2)})`
-        g.fillRect(ox + x1 * size * f, oy + y * size * f, 1.6 * f, 1.6 * f)
+        g.fillRect(ox + x * size * f, oy + y * size * f, 1.6 * f, 1.6 * f)
       }
     })
+
+    if (done !== s.done) {
+      s.done = done
+      onStageRef.current?.(done)
+    }
   })
 
   return (
@@ -267,14 +407,28 @@ export function MethodScene({ className }: { className?: string }) {
 /* ── Globe: wireframe sphere with a smiling face ── */
 
 export function GlobeScene({ className }: { className?: string }) {
+  // Where the cursor is relative to the globe (-1..1 each way), and the eased look direction.
+  const look = useRef({ tx: 0, ty: 0, x: 0, y: 0 })
+
   const ref = useScene(({ g, w, h, frame, reduce, primary, accent }) => {
     const R = Math.min(w, h) * 0.44
     const cx = w / 2, cy = h / 2
-    const yaw = reduce ? 0 : Math.sin(frame * 0.005 * 3) * 0.85
+    const L = look.current
+    L.x += (L.tx - L.x) * 0.06
+    L.y += (L.ty - L.y) * 0.06
+    // A gentle idle sway, damped while it's looking at the cursor.
+    const sway = Math.sin(frame * 0.005 * 3) * 0.85 * (1 - Math.min(1, Math.hypot(L.x, L.y)) * 0.7)
+    const yaw = reduce ? 0 : sway + L.x * 0.55
+    const pitch = reduce ? 0 : L.y * 0.4
+    const cp = Math.cos(pitch), sp = Math.sin(pitch)
     const D = Math.PI / 180
     const P = (la: number, lo: number): [number, number, number] => {
       const c = Math.cos(la * D)
-      return [cx + R * c * Math.sin(lo * D + yaw), cy - R * Math.sin(la * D), c * Math.cos(lo * D + yaw)]
+      const X = c * Math.sin(lo * D + yaw)
+      const Y = Math.sin(la * D)
+      const Z = c * Math.cos(lo * D + yaw)
+      // Tilt toward the cursor: positive pitch turns the face down.
+      return [cx + R * X, cy - R * (Y * cp - Z * sp), Y * sp + Z * cp]
     }
 
     g.lineWidth = 2.2
@@ -315,7 +469,29 @@ export function GlobeScene({ className }: { className?: string }) {
     }
   })
 
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const move = (ev: PointerEvent) => {
+      const el = ref.current
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      const L = look.current
+      L.tx = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.5)))
+      L.ty = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.5)))
+    }
+    const reset = () => {
+      look.current.tx = 0
+      look.current.ty = 0
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    document.documentElement.addEventListener('pointerleave', reset)
+    return () => {
+      window.removeEventListener('pointermove', move)
+      document.documentElement.removeEventListener('pointerleave', reset)
+    }
+  }, [ref])
+
   return (
-    <canvas ref={ref} className={className} role="img" aria-label="A rotating wireframe globe with a smiling face" />
+    <canvas ref={ref} className={className} role="img" aria-label="A wireframe globe with a smiling face that turns toward your cursor" />
   )
 }
