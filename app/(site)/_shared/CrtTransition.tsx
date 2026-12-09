@@ -9,7 +9,7 @@ import { usePathname, useRouter } from 'next/navigation'
  * changes, then it all opens up again. Skipped for reduced motion.
  */
 
-const CHANNELS = ['/', '/play', '/film', '/notes']
+const CHANNELS = ['/', '/play', '/film', '/notes', '/words', '/about']
 const isChannel = (path: string) => CHANNELS.includes(path) || path.startsWith('/work/')
 
 const EASE_IN = 'cubic-bezier(0.55, 0, 1, 0.45)'

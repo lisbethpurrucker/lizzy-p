@@ -144,3 +144,34 @@ export const playQuery = groq`{
     "experimentKind": coalesce(experimentKind, category->slug.current), ${image('coverImage')}
   }{ ..., "cover": coverImage }
 }`
+
+// ─── /words ──────────────────────────────────────────────────────────────────
+
+export type Talk = { _id: string; title: string; event?: string; city?: string; date?: string; link?: string }
+export type WordsData = {
+  substack: { name?: string; rssUrl?: string; additionalRssUrls?: string[]; filterAuthor?: string } | null
+  speaking: { intro?: string; ctaText?: string; ctaEmail?: string } | null
+  email?: string
+  talks: Talk[]
+}
+
+export const wordsQuery = groq`{
+  "substack": *[_type == "substackSettings"][0]{ name, rssUrl, additionalRssUrls, filterAuthor },
+  "speaking": *[_type == "speakingSettings"][0]{ intro, ctaText, ctaEmail },
+  "email": *[_type == "siteSettings"][0].email,
+  "talks": *[_type == "talk"] | order(date desc) { _id, title, event, city, date, link }
+}`
+
+// ─── /about ──────────────────────────────────────────────────────────────────
+
+export type AboutData = {
+  portrait: SanityImage
+  cvUrl?: string
+  linkedin?: string
+}
+
+export const aboutQuery = groq`{
+  "portrait": *[_type == "siteSettings"][0].aboutPortrait{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height, "lqip": asset->metadata.lqip },
+  "cvUrl": *[_type == "siteSettings"][0].cv.asset->url,
+  "linkedin": *[_type == "socialLink" && lower(label) == "linkedin"][0].url
+}`

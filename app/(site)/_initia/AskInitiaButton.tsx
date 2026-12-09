@@ -1,13 +1,13 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 
 // The overlay only loads when someone opens it.
 const AskInitia = dynamic(() => import('./AskInitia'), { ssr: false })
 
 /** The hero's "> ask_initia()" button. Keeps the overlay mounted after the first open, so closing it never loses answers. */
-export default function AskInitiaButton({ className }: { className?: string }) {
+export default function AskInitiaButton({ className, children }: { className?: string; children?: ReactNode }) {
   const [opened, setOpened] = useState(false)
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
@@ -24,7 +24,11 @@ export default function AskInitiaButton({ className }: { className?: string }) {
           setOpen(true)
         }}
       >
-        &gt; ask_initia()<span className="cursor-blink">_</span>
+        {children ?? (
+          <>
+            &gt; ask_initia()<span className="cursor-blink">_</span>
+          </>
+        )}
       </button>
       {opened && (
         <AskInitia

@@ -7,6 +7,9 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'cdn.sanity.io',
       },
+      // Essay images from the Substack feeds on /words
+      { protocol: 'https', hostname: 'substack-post-media.s3.amazonaws.com' },
+      { protocol: 'https', hostname: 'substackcdn.com' },
     ],
   },
   webpack: (config) => {

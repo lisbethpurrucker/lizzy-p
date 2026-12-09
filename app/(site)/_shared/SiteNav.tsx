@@ -11,7 +11,7 @@ const LINKS = [
   { href: '/film', label: '/film' },
   { href: '/notes', label: '/notes' },
   { href: '/words', label: '/words' },
-  { href: '/#about', label: '/about' },
+  { href: '/about', label: '/about' },
 ]
 
 const tap = 'pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center'

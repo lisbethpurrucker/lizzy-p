@@ -657,7 +657,7 @@ export default function SolarSystem({ categories, projects, initialCategorySlug 
 
         {/* Sun click target — navigates to about section on home page */}
         <Link
-          href="/#about"
+          href="/about"
           className={styles.sunBtn}
           aria-label="About me"
         />
