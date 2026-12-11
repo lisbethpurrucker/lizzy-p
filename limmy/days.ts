@@ -35,7 +35,7 @@ export const days: LimmyDay[] = [
   { day: 9, date: '2026-12-09', weekday: 'Wed', image: '/limmy/pages/09.jpg', artist: 'Lou Reed', song: 'Walk on the Wild Side', spotifyUrl: 'https://open.spotify.com/track/5p3JunprHCxClJjOmcLV8G' },
   { day: 10, date: '2026-12-10', weekday: 'Thu', image: '/limmy/pages/10.jpg', artist: 'Gorillaz', song: 'On Melancholy Hill', spotifyUrl: 'https://open.spotify.com/track/0q6LuUqGLUiCPP1cbdwFs3' },
   { day: 11, date: '2026-12-11', weekday: 'Fri', image: '/limmy/pages/11.jpg', artist: 'Pond', song: 'Waiting Around for Grace', spotifyUrl: 'https://open.spotify.com/track/14HgO5RZ1uhJILh8ZhThj3' },
-  { day: 12, date: '2026-12-12', weekday: 'Sat', image: null, artist: 'Pond', song: 'Paint Me Silver', spotifyUrl: 'https://open.spotify.com/track/7121Oi1jU4U472rzTMIUby' },
+  { day: 12, date: '2026-12-12', weekday: 'Sat', image: '/limmy/pages/12.jpg', artist: 'Connan Mockasin', song: "B'nD", spotifyUrl: 'https://open.spotify.com/track/5fty13GaUkkD31bHwB6Bse' },
   { day: 13, date: '2026-12-13', weekday: 'Sun', image: null, artist: 'Gorillaz', song: 'Baby Queen', spotifyUrl: 'https://open.spotify.com/track/3FwCEB2BNFzWQ9rn4goCXZ' },
   { day: 14, date: '2026-12-14', weekday: 'Mon', image: null, artist: 'The Smashing Pumpkins', song: 'Today', spotifyUrl: 'https://open.spotify.com/track/3cahGAUUQ0n55EjLBs2Wjo' },
   { day: 15, date: '2026-12-15', weekday: 'Tue', image: null, artist: 'Fontaines D.C.', song: "I Don't Belong", spotifyUrl: 'https://open.spotify.com/track/1849PWjZE6Pl88bADfYPpi' },
