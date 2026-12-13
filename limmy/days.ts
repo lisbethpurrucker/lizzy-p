@@ -36,7 +36,7 @@ export const days: LimmyDay[] = [
   { day: 10, date: '2026-12-10', weekday: 'Thu', image: '/limmy/pages/10.jpg', artist: 'Gorillaz', song: 'On Melancholy Hill', spotifyUrl: 'https://open.spotify.com/track/0q6LuUqGLUiCPP1cbdwFs3' },
   { day: 11, date: '2026-12-11', weekday: 'Fri', image: '/limmy/pages/11.jpg', artist: 'Pond', song: 'Waiting Around for Grace', spotifyUrl: 'https://open.spotify.com/track/14HgO5RZ1uhJILh8ZhThj3' },
   { day: 12, date: '2026-12-12', weekday: 'Sat', image: '/limmy/pages/12.jpg', artist: 'Connan Mockasin', song: "B'nD", spotifyUrl: 'https://open.spotify.com/track/5fty13GaUkkD31bHwB6Bse' },
-  { day: 13, date: '2026-12-13', weekday: 'Sun', image: null, artist: 'Gorillaz', song: 'Baby Queen', spotifyUrl: 'https://open.spotify.com/track/3FwCEB2BNFzWQ9rn4goCXZ' },
+  { day: 13, date: '2026-12-13', weekday: 'Sun', image: '/limmy/pages/13.jpg', artist: 'Four Tet', song: 'Teenage Birdsong', spotifyUrl: 'https://open.spotify.com/track/4onzxTzKgnSrKUmA2YydJB' },
   { day: 14, date: '2026-12-14', weekday: 'Mon', image: null, artist: 'The Smashing Pumpkins', song: 'Today', spotifyUrl: 'https://open.spotify.com/track/3cahGAUUQ0n55EjLBs2Wjo' },
   { day: 15, date: '2026-12-15', weekday: 'Tue', image: null, artist: 'Fontaines D.C.', song: "I Don't Belong", spotifyUrl: 'https://open.spotify.com/track/1849PWjZE6Pl88bADfYPpi' },
   { day: 16, date: '2026-12-16', weekday: 'Wed', image: null, artist: 'Tame Impala', song: 'Feels Like We Only Go Backwards', spotifyUrl: 'https://open.spotify.com/track/0LtOwyZoSNZKJWHqjzADpW' },
@@ -47,5 +47,5 @@ export const days: LimmyDay[] = [
   { day: 21, date: '2026-12-21', weekday: 'Mon', image: null, artist: 'Connie Constance', song: 'Mood Hoover', spotifyUrl: 'https://open.spotify.com/track/1Kma7Z2DAv6tI7beez0Jqo' },
   { day: 22, date: '2026-12-22', weekday: 'Tue', image: null, artist: 'Vegyn', song: 'Debold', spotifyUrl: 'https://open.spotify.com/track/3SHHe08AIWoVkXNejY4jab' },
   { day: 23, date: '2026-12-23', weekday: 'Wed', image: null, artist: 'Gorillaz', song: 'Demon Days', spotifyUrl: 'https://open.spotify.com/track/2k6hpKTyubRVOmQR11ViY3' },
-  { day: 24, date: '2026-12-24', weekday: 'Thu', image: null, artist: 'Four Tet', song: 'Teenage Birdsong', spotifyUrl: 'https://open.spotify.com/track/4onzxTzKgnSrKUmA2YydJB' },
+  { day: 24, date: '2026-12-24', weekday: 'Thu', image: null, artist: 'Gorillaz', song: 'Baby Queen', spotifyUrl: 'https://open.spotify.com/track/3FwCEB2BNFzWQ9rn4goCXZ' },
 ]
