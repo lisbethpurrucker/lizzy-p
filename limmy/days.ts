@@ -38,7 +38,7 @@ export const days: LimmyDay[] = [
   { day: 12, date: '2026-12-12', weekday: 'Sat', image: '/limmy/pages/12.jpg', artist: 'Connan Mockasin', song: "B'nD", spotifyUrl: 'https://open.spotify.com/track/5fty13GaUkkD31bHwB6Bse' },
   { day: 13, date: '2026-12-13', weekday: 'Sun', image: '/limmy/pages/13.jpg', artist: 'Four Tet', song: 'Teenage Birdsong', spotifyUrl: 'https://open.spotify.com/track/4onzxTzKgnSrKUmA2YydJB' },
   { day: 14, date: '2026-12-14', weekday: 'Mon', image: '/limmy/pages/14.jpg', artist: 'The Smashing Pumpkins', song: 'Today', spotifyUrl: 'https://open.spotify.com/track/3cahGAUUQ0n55EjLBs2Wjo' },
-  { day: 15, date: '2026-12-15', weekday: 'Tue', image: null, artist: 'Fontaines D.C.', song: "I Don't Belong", spotifyUrl: 'https://open.spotify.com/track/1849PWjZE6Pl88bADfYPpi' },
+  { day: 15, date: '2026-12-15', weekday: 'Tue', image: '/limmy/pages/15.jpg', artist: 'Fontaines D.C.', song: "I Don't Belong", spotifyUrl: 'https://open.spotify.com/track/1849PWjZE6Pl88bADfYPpi' },
   { day: 16, date: '2026-12-16', weekday: 'Wed', image: null, artist: 'Tame Impala', song: 'Feels Like We Only Go Backwards', spotifyUrl: 'https://open.spotify.com/track/0LtOwyZoSNZKJWHqjzADpW' },
   { day: 17, date: '2026-12-17', weekday: 'Thu', image: null, artist: 'Mildlife', song: 'The Magnificent Moon', spotifyUrl: 'https://open.spotify.com/track/4EuMgorAtkA01ZBDGLb9si' },
   { day: 18, date: '2026-12-18', weekday: 'Fri', image: null, artist: 'Eliza Rose & Interplanetary Criminal', song: 'B.O.T.A. (Baddest of Them All)', spotifyUrl: 'https://open.spotify.com/track/39JofJHEtg8I4fSyo7Imft' },
