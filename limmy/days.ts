@@ -41,7 +41,7 @@ export const days: LimmyDay[] = [
   { day: 15, date: '2026-12-15', weekday: 'Tue', image: '/limmy/pages/15.jpg', artist: 'Fontaines D.C.', song: "I Don't Belong", spotifyUrl: 'https://open.spotify.com/track/1849PWjZE6Pl88bADfYPpi' },
   { day: 16, date: '2026-12-16', weekday: 'Wed', image: '/limmy/pages/16-v2.jpg', artist: 'Tame Impala', song: 'Feels Like We Only Go Backwards', spotifyUrl: 'https://open.spotify.com/track/0LtOwyZoSNZKJWHqjzADpW' },
   { day: 17, date: '2026-12-17', weekday: 'Thu', image: '/limmy/pages/17.jpg', artist: 'Mildlife', song: 'The Magnificent Moon', spotifyUrl: 'https://open.spotify.com/track/4EuMgorAtkA01ZBDGLb9si' },
-  { day: 18, date: '2026-12-18', weekday: 'Fri', image: null, artist: 'Eliza Rose & Interplanetary Criminal', song: 'B.O.T.A. (Baddest of Them All)', spotifyUrl: 'https://open.spotify.com/track/39JofJHEtg8I4fSyo7Imft' },
+  { day: 18, date: '2026-12-18', weekday: 'Fri', image: '/limmy/pages/18.jpg', artist: 'Eliza Rose & Interplanetary Criminal', song: 'B.O.T.A. (Baddest of Them All)', spotifyUrl: 'https://open.spotify.com/track/39JofJHEtg8I4fSyo7Imft' },
   { day: 19, date: '2026-12-19', weekday: 'Sat', image: null, artist: 'Steve Lacy', song: 'Bad Habit', spotifyUrl: 'https://open.spotify.com/track/5CM4UuQ9Gnd6K2YyKGPMoK' },
   { day: 20, date: '2026-12-20', weekday: 'Sun', image: null, artist: 'Fontaines D.C.', song: 'Dublin City Sky', spotifyUrl: 'https://open.spotify.com/track/48gmvmi9RJFNgmy8DJ2CJQ' },
   { day: 21, date: '2026-12-21', weekday: 'Mon', image: null, artist: 'Connie Constance', song: 'Mood Hoover', spotifyUrl: 'https://open.spotify.com/track/1Kma7Z2DAv6tI7beez0Jqo' },
