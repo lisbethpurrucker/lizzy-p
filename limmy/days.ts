@@ -46,6 +46,6 @@ export const days: LimmyDay[] = [
   { day: 20, date: '2026-12-20', weekday: 'Sun', image: '/limmy/pages/20.jpg', artist: 'Fontaines D.C.', song: 'Dublin City Sky', spotifyUrl: 'https://open.spotify.com/track/48gmvmi9RJFNgmy8DJ2CJQ' },
   { day: 21, date: '2026-12-21', weekday: 'Mon', image: '/limmy/pages/21.jpg', artist: 'Vegyn', song: 'Debold', spotifyUrl: 'https://open.spotify.com/track/3SHHe08AIWoVkXNejY4jab' },
   { day: 22, date: '2026-12-22', weekday: 'Tue', image: null, artist: 'Connie Constance', song: 'Mood Hoover', spotifyUrl: 'https://open.spotify.com/track/1Kma7Z2DAv6tI7beez0Jqo' },
-  { day: 23, date: '2026-12-23', weekday: 'Wed', image: null, artist: 'Gorillaz', song: 'Demon Days', spotifyUrl: 'https://open.spotify.com/track/2k6hpKTyubRVOmQR11ViY3' },
+  { day: 23, date: '2026-12-23', weekday: 'Wed', image: '/limmy/pages/23.jpg', artist: 'Gorillaz', song: 'Demon Days', spotifyUrl: 'https://open.spotify.com/track/2k6hpKTyubRVOmQR11ViY3' },
   { day: 24, date: '2026-12-24', weekday: 'Thu', image: '/limmy/pages/24.jpg', artist: 'Gorillaz', song: 'Baby Queen', spotifyUrl: 'https://open.spotify.com/track/3FwCEB2BNFzWQ9rn4goCXZ' },
 ]
