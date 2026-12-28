@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation'
 import ThemeToggle from './ThemeToggle'
 import { CALENDLY_URL } from './links'
 import { cx } from './ui'
-import PixelSmiley from './PixelSmiley'
 
 const LINKS = [
   { href: '/', label: '/work' },
@@ -76,7 +75,7 @@ export default function SiteNav() {
         href="/"
         className="min-w-0 truncate font-code text-[15px] font-bold text-primary hover:text-primary min-[361px]:text-base min-[421px]:text-lg sm:text-[22px] pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
       >
-        <span className="whitespace-nowrap">lisbeth<span className="sr-only"> </span><PixelSmiley className="mx-[0.1em] inline-block h-[0.8em] w-[0.96em] align-[-0.05em]" width={undefined} height={undefined} />purrucker</span>
+        <span className="whitespace-nowrap">lisbeth purrucker<span aria-hidden="true" className="cursor-blink ml-[0.15em] inline-block h-[0.95em] w-[0.5em] translate-y-[0.15em] bg-accent" /></span>
       </Link>
 
       {/* Desktop */}
@@ -124,7 +123,7 @@ export default function SiteNav() {
         )}
       >
         <div className="flex items-center justify-between gap-4 border-b border-dashed border-line py-4">
-          <span className="min-w-0 truncate font-code text-[15px] font-bold text-primary min-[361px]:text-base min-[421px]:text-lg">lisbeth<span className="sr-only"> </span><PixelSmiley className="mx-[0.1em] inline-block h-[0.8em] w-[0.96em] align-[-0.05em]" width={undefined} height={undefined} />purrucker</span>
+          <span className="min-w-0 truncate font-code text-[15px] font-bold text-primary min-[361px]:text-base min-[421px]:text-lg">lisbeth purrucker<span aria-hidden="true" className="cursor-blink ml-[0.15em] inline-block h-[0.95em] w-[0.5em] translate-y-[0.15em] bg-accent" /></span>
           <button
             type="button"
             onClick={() => {
