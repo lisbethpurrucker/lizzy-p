@@ -9,8 +9,8 @@ const CHAR_MS = 75
 const PAUSE_AFTER = '▸' // a short beat before the second line, like someone thinking
 
 /**
- * "IDEA ▸ INVESTABLE." types itself out with a blinking block cursor, then the headline
- * and pitch fade in. The untyped rest is rendered invisibly, so nothing shifts while typing.
+ * "IDEA ▸ INVESTABLE." types itself out behind a block cursor, which goes away when it
+ * is done (the logo already blinks); then the headline and pitch fade in. The untyped rest is rendered invisibly, so nothing shifts while typing.
  */
 export default function TypedHeadline({ headline, pitch }: { headline: string; pitch: string }) {
   const [typed, setTyped] = useState(0)
@@ -47,7 +47,7 @@ export default function TypedHeadline({ headline, pitch }: { headline: string; p
           <span
             className={cx(
               'relative z-[1] -mr-[0.42em] inline-block h-[0.74em] w-[0.42em] translate-y-[0.04em] bg-accent align-baseline',
-              done && 'cursor-blink',
+              done && 'hidden',
             )}
           />
           <span data-typed-rest="" className="invisible">{lines(TEXT.slice(typed))}</span>
