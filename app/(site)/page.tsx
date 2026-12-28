@@ -174,7 +174,7 @@ export default async function Home() {
           </div>
           <TypedHeadline
             headline="Good ideas deserve to exist."
-            pitch="Code is cheap now. Knowing what's worth building, and giving it real craft, is what gets pre-seed companies funded. I'm a fractional founding CTO and creative technologist for non-technical founders. I start with the why, build on foundations that scale, and set up the systems around the product so a tiny team can move."
+            pitch="Building has become much faster with AI, so I think the real skill now is knowing what's worth building, and then caring enough to make it really good. I'm a fractional founding CTO and creative technologist for non-technical founders. I start with the why, build on foundations that scale, and set up the systems around the product so a tiny team can move."
           />
           <div className="flex flex-wrap gap-3.5">
             <a href={CALENDLY_URL} className={ui.btnPrimary}>Book an intro call</a>
