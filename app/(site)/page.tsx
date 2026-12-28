@@ -36,11 +36,11 @@ const PHASES: { title: string; text?: string; highlight?: boolean }[] = [
   },
   {
     title: 'FOUNDATIONS',
-    text: 'Design system before screens. Stack, security and data done right the first time, so iteration stays fast and nothing gets rebuilt when you grow.',
+    text: 'Design system before screens. Stack, security and data set up properly from the start, so the product stays easy to change as you grow.',
   },
   {
     title: 'BUILD',
-    text: 'I build the MVP myself in short cycles, with a plain-language demo every two weeks. I ship working slices fast so you see real progress, then slow down on the one interaction people remember.',
+    text: 'I build the MVP myself in short cycles, with a plain-language demo every two weeks. Working parts ship fast so you see real progress, and I take extra time on the details that make it feel like yours.',
   },
   {
     title: 'LAUNCH',
@@ -91,14 +91,14 @@ const SPRINT_FALLBACK: OfferCard = {
   text: 'For pre-seed founders who need a fundable V1 thesis: not a slide deck pretending to be software, and not a fragile weekend demo. Yours to keep, whoever builds it. Sign a Venture Build Partnership within 14 days and €1,500 comes off your first month.',
   gets: [
     'A one-page brief: problem, non-goals, what success and failure look like',
-    'Two or three UI directions, then one chosen system of tokens and components',
+    "Design system foundations in code: tokens and components built from your brand or your designer's work",
     'A clickable prototype with realistic data from your domain',
     'One hand-crafted signature interaction',
     'An architecture doc: stack, schema, auth, third-party limits',
     'A phased build roadmap',
     'One or two investor-ready product and tech slides',
   ],
-  excludes: ['A production-hardened launch for thousands of users (we can scope that as a follow-on)'],
+  excludes: ['Brand or UI design (available as an add-on)', 'A production-hardened launch for thousands of users (we can scope that as a follow-on)'],
   tone: 'primary',
 }
 
@@ -113,7 +113,7 @@ const PARTNERSHIP_FALLBACK: OfferCard = {
     'A security and data hygiene pass',
     'The Release pack: decision records, runbooks, an env and secrets guide, and a hiring brief for your next engineer',
   ],
-  excludes: ['Unlimited agency-style revisions', 'Open-ended marketing work outside the product'],
+  excludes: ['Brand or UI design (available as an add-on)', 'Unlimited agency-style revisions', 'Open-ended marketing work outside the product'],
   tone: 'hot',
 }
 
@@ -204,15 +204,15 @@ export default async function Home() {
       {/* ── You bring the idea ── */}
       <section className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-start gap-10 pb-24">
         <div className="flex flex-col gap-3">
-          <div className={ui.eyebrow}>&gt; YOU BRING THE IDEA</div>
-          <h2 className={ui.h2}>You bring the conviction. I make it real.</h2>
+          <div className={ui.eyebrow}>00 // BEFORE ANY CODE</div>
+          <h2 className={ui.h2}>Your idea deserves the right first version.</h2>
         </div>
         <div className="flex flex-col gap-[18px]">
           <p className="m-0 font-code text-lg leading-[1.55] text-primary">
             What should you build first? Which stack won&apos;t trap you later? Where does craft actually move the needle, and what can stay simple?
           </p>
           <p className="m-0 text-[17px] leading-[1.65]">
-            Most first builds fail because teams guess at scope, stack and polish all at the same time. I&apos;ve been the technical co-founder twice, so you get product taste and engineering restraint in the same room.
+            I&apos;ve been the technical co-founder twice, so I know which of these decisions matter now and which can wait. I care how a product feels, and I know what not to build.
           </p>
         </div>
       </section>
@@ -221,10 +221,10 @@ export default async function Home() {
       <section id="method" className={section}>
         <div className={sectionHead}>
           <div className={ui.eyebrow}>01 // THE INITIA METHOD</div>
-          <h2 className={cx(ui.h2Base, 'max-w-[1000px] text-[length:clamp(34px,4.2vw,52px)] tracking-[0.01em]')}>
-            {data?.method?.heading || 'Most bad builds start with code. I start with a one-page argument over what actually needs to exist.'}
-          </h2>
-          <p className="m-0 text-lg leading-[1.55]">Five stages, one person the whole way.</p>
+          <h2 className={ui.h2}>{data?.method?.heading || 'Every product begins with an initiation.'}</h2>
+          <p className="m-0 max-w-[720px] text-lg leading-[1.55]">
+            It starts with one page we agree on: the problem, who has it, and what good looks like. Then five stages, from that first page to the Release.
+          </p>
         </div>
         <MethodSection phases={phases} />
       </section>
