@@ -250,6 +250,7 @@ export default async function Home() {
                 dither={DITHERS[i % 3]}
                 sizes="(max-width: 700px) 100vw, 400px"
                 className="scan-reveal h-[200px] border-0"
+                mockups
               />
               <div className="flex flex-col gap-2 p-4">
                 <div className="font-code text-[26px] font-bold text-primary uppercase">{title}</div>

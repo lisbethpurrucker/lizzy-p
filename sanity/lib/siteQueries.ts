@@ -17,9 +17,10 @@ export async function fetchSite<T>(query: string, params: Record<string, unknown
   }
 }
 
-export type SanityImage = { url: string; w: number; h: number; lqip?: string } | null
+/** alpha: the file has transparency (e.g. a device mockup), so it's shown whole, not cropped. */
+export type SanityImage = { url: string; w: number; h: number; lqip?: string; alpha?: boolean } | null
 const image = (field: string) =>
-  `"${field}": ${field}{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height, "lqip": asset->metadata.lqip }`
+  `"${field}": ${field}{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height, "lqip": asset->metadata.lqip, "alpha": asset->metadata.hasAlpha }`
 
 // ─── Homepage ────────────────────────────────────────────────────────────────
 
@@ -72,7 +73,7 @@ export type CaseStudy = {
 export const caseStudyQuery = groq`*[_type == "project" && projectType == "full" && slug.current == $slug][0]{
   title, "slug": slug.current, tagline, role, yearStart, yearEnd, outcomeLine, metrics, founderQuote,
   isInitiaClient, externalLink, tags, ${image('coverImage')},
-  "gallery": gallery[]{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height },
+  "gallery": gallery[]{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height, "alpha": asset->metadata.hasAlpha },
   startingPoint, decisions, whatIBuilt, result, release, theWhy, theHow, whatILearned
 }{ ..., "cover": coverImage }`
 
@@ -141,13 +142,15 @@ export const playQuery = groq`{
   }{ ..., "cover": coverImage },
   "experiments": *[_type == "project" && projectType == "video" && (defined(experimentKind) || category->slug.current in ["creating", "animating"])] | order(order asc){
     _id, title, "slug": slug.current, "categorySlug": category->slug.current, shortDescription,
-    "experimentKind": coalesce(experimentKind, category->slug.current), ${image('coverImage')}
-  }{ ..., "cover": coverImage }
+    "experimentKind": coalesce(experimentKind, category->slug.current),
+    // No cover set? Use the first gallery image.
+    "cover": coalesce(coverImage, gallery[0]){ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height, "lqip": asset->metadata.lqip, "alpha": asset->metadata.hasAlpha }
+  }
 }`
 
 // ─── /words ──────────────────────────────────────────────────────────────────
 
-export type Talk = { _id: string; title: string; kind?: string; event?: string; city?: string; date?: string; link?: string }
+export type Talk = { _id: string; title: string; description?: string; kind?: string; event?: string; city?: string; date?: string; link?: string }
 export type WordsData = {
   substack: { name?: string; rssUrl?: string; additionalRssUrls?: string[]; filterAuthor?: string } | null
   speaking: { intro?: string; ctaText?: string; ctaEmail?: string } | null
@@ -159,7 +162,7 @@ export const wordsQuery = groq`{
   "substack": *[_type == "substackSettings"][0]{ name, rssUrl, additionalRssUrls, filterAuthor },
   "speaking": *[_type == "speakingSettings"][0]{ intro, ctaText, ctaEmail },
   "email": *[_type == "siteSettings"][0].email,
-  "talks": *[_type == "talk"] | order(date desc) { _id, title, kind, event, city, date, link }
+  "talks": *[_type == "talk"] | order(date desc) { _id, title, description, kind, event, city, date, link }
 }`
 
 // ─── /about ──────────────────────────────────────────────────────────────────

@@ -169,7 +169,8 @@ function StageCard({ talk }: { talk: Talk }) {
         ) : (
           title
         )}
-        {where && <span className="text-[15px]">{where}</span>}
+        {where && <span className="font-term text-base text-muted">{where}</span>}
+        {talk.description && <p className="m-0 pt-1 text-[15px] leading-[1.55]">{talk.description}</p>}
       </div>
     </li>
   )
