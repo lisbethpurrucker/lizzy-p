@@ -51,7 +51,7 @@ export default async function About() {
           <div className={ui.eyebrow}>/ABOUT // BACKGROUND</div>
           <h1 className={cx(ui.pageTitle, 'text-[length:clamp(72px,9vw,136px)]')}>HI, I&apos;M LISBETH.</h1>
           <p className="m-0 max-w-[560px] text-xl leading-[1.55]">
-            You can go from thought to software in a weekend now. Most teams use that speed to ship the wrong thing faster.
+            You can go from thought to software in a weekend now. Most teams use that speed to ship the wrong thing faster. I think the real skill now is knowing what&apos;s worth building, and then caring enough to make it really good.
           </p>
           <p className="m-0 max-w-[560px] text-base leading-[1.65]">
             I like to start with the why. I&apos;ve been the technical co-founder twice, and now I work as a fractional CTO and creative technologist for pre-seed founders. I build the product with them on foundations that can scale, with enough product taste that their V1 doesn&apos;t look like a template, and set up the systems around it so a tiny team can get a lot done. Then I hand it over, and it keeps running without me.
