@@ -7,41 +7,34 @@ import { fetchSite, aboutQuery, type AboutData } from '@/sanity/lib/siteQueries'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'About — Liz Purrucker',
-  description: 'Creative technologist and fractional founding CTO. Sport, finance, teaching, art, and how it all ends up in the work.',
+  title: 'About Lisbeth Purrucker',
+  description: 'Technical co-founder twice, teacher for five years, creative technologist.',
 }
-
-const STATS = [
-  { value: '3', label: 'languages: German, English, Spanish' },
-  { value: '4', label: 'countries lived in' },
-  { value: '7', label: 'continents travelled' },
-  { value: '5 yrs', label: 'teaching developers' },
-]
 
 const PATH: { year: string; title: string; text: string }[] = [
   { year: '[YEAR]', title: 'Sports university', text: 'Passed its one-day entrance test of 20 disciplines and earned my degree in sport.' },
-  { year: '[YEAR]', title: 'Berlin, finance', text: 'Right hand to the CEO of a fast-growing travel startup. Watching him build made me want to build my own company.' },
-  { year: '2020', title: 'Career change into tech', text: 'Le Wagon bootcamp, then back to the same startup as a developer. An OG dot-com developer there taught me to love the web.' },
+  { year: '[YEAR]', title: 'Berlin, finance', text: 'Right hand to the CEO of a fast-growing travel startup.' },
+  { year: '2020', title: 'Career change into tech', text: 'Le Wagon bootcamp, then back to the same startup as a developer.' },
   { year: '[YEAR]–2026', title: 'Teaching at Le Wagon', text: 'Hired straight from student to teacher. About five years of teaching people to code.' },
   { year: '[YEAR]–2025', title: 'Quouch', text: 'Shipped the MVP solo, grew into co-founder and CTO. 50k users, €500k+ raised, €10k MRR.' },
   { year: '[YEAR]–now', title: 'Demi', text: 'Co-founded and built a fintech app for women from zero. Now the first Initia client.' },
   { year: '2025–now', title: 'Studio Pilz', text: 'Installations with CRT TVs and TouchDesigner, together with Liam. Chosen as the art installation for the biggest theme camp at Afrikaburn.' },
-  { year: '2026', title: 'Independent', text: 'Fractional founding CTO for non-technical founders, from idea to Release.' },
+  { year: '2026', title: 'Independent', text: 'Fractional CTO for non-technical founders, from idea to Release.' },
 ]
 
 const BELIEFS = [
   { title: 'EXPANSION', text: 'My one life principle. I do my best work right at the edge of what I know, and I look for rooms that stretch me.' },
-  { title: 'BUILD TO RELEASE', text: 'A good partner makes herself unnecessary. Everything I build is documented and handed over, so founders never depend on me.' },
-  { title: 'TECH AS CRAFT', text: 'Working code is the minimum. I care about how a product feels, the moment people remember.' },
+  { title: 'SCOPE IS STRATEGY', text: 'Saying no to 80% of the feature list is how an MVP survives.' },
+  { title: 'BUILD TO RELEASE', text: "You shouldn't need me on payroll forever. I document the stack, write down the trade-offs, and hand over a codebase another engineer can actually run." },
 ]
 
 const OFF_CLOCK: { photo: string; title: string; text: string; dither: Dither }[] = [
   { photo: 'YOGA PHOTO', title: 'Yin yoga', text: 'I facilitate yin yoga: slow, quiet, the opposite of shipping.', dither: 'dither-2' },
   { photo: 'FILM PHOTO', title: 'Film photography', text: 'I document my life and the people in it on film.', dither: 'dither-1' },
-  { photo: 'ESSAY IMAGE', title: 'Writing', text: 'Essays on critical sidequest, about money, bodies and creativity.', dither: 'dither-3' },
+  { photo: 'ESSAY IMAGE', title: 'Writing', text: 'Personal essays on critical sidequest, about money, bodies and creativity.', dither: 'dither-3' },
   { photo: 'TRAVEL PHOTO', title: 'Languages & travel', text: 'Spanish from zero to fluent in six months. Every continent, so far.', dither: 'dither-2' },
   { photo: 'CAMP PHOTO', title: 'Giving back', text: 'Taught girls aged 6–10 the basics of web development at summer camps.', dither: 'dither-1' },
-  { photo: 'INSTALLATION PHOTO', title: 'Studio Pilz', text: 'CRT installations for festivals and rooms, with Liam.', dither: 'dither-3' },
+  { photo: 'INSTALLATION PHOTO', title: 'Studio Pilz', text: 'Art with technology: CRT installations for festivals and rooms, with Liam.', dither: 'dither-3' },
 ]
 
 const LINKEDIN_FALLBACK = 'https://www.linkedin.com/in/lisbethpurrucker/'
@@ -52,15 +45,15 @@ export default async function About() {
   return (
     <>
       {/* ── Hero ── */}
-      <section className="grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] items-center gap-12 pt-16 pb-16">
+      <section className="grid grid-cols-[repeat(auto-fit,minmax(min(400px,100%),1fr))] items-center gap-12 pt-16 pb-24">
         <div className="flex flex-col gap-5">
-          <div className={ui.eyebrow}>/ABOUT // AGENT PROFILE</div>
-          <h1 className={cx(ui.pageTitle, 'text-[length:clamp(72px,9vw,136px)]')}>HI, I&apos;M LIZ.</h1>
+          <div className={ui.eyebrow}>/ABOUT // BACKGROUND</div>
+          <h1 className={cx(ui.pageTitle, 'text-[length:clamp(72px,9vw,136px)]')}>HI, I&apos;M LISBETH.</h1>
           <p className="m-0 max-w-[560px] text-xl leading-[1.55]">
-            A German creative technologist and fractional founding CTO. I take non-technical founders from idea to an investable product, and I make the products feel like something.
+            You can go from thought to software in a weekend now. Most teams use that speed to ship the wrong thing faster.
           </p>
           <p className="m-0 max-w-[560px] text-base leading-[1.65]">
-            I didn&apos;t start in tech. I studied sport, worked in finance, then learned to code, and never stopped. Somewhere along the way I started building installations out of old CRT TVs. It all ends up in the work.
+            I like to start with the why. I&apos;ve been the technical co-founder twice, and now I work as a fractional CTO and creative technologist for pre-seed founders. I build the product with them on foundations that can scale, with enough product taste that their V1 doesn&apos;t look like a template, and set up the systems around it so a tiny team can get a lot done. Then I hand it over, and it keeps running without me.
           </p>
         </div>
         <figure className="group m-0 border border-primary bg-panel">
@@ -71,7 +64,7 @@ export default async function About() {
           <div className="p-2.5">
             <Photo
               image={data?.portrait ?? null}
-              alt="Liz Purrucker"
+              alt="Lisbeth Purrucker"
               label="PORTRAIT"
               dither="dither-1"
               sizes="(max-width: 900px) 100vw, 600px"
@@ -82,23 +75,13 @@ export default async function About() {
         </figure>
       </section>
 
-      {/* ── Numbers ── */}
-      <section aria-label="In numbers" className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-3 pb-24">
-        {STATS.map(({ value, label }) => (
-          <div key={label} className="flex flex-col gap-2 border border-line p-5">
-            <div className="font-poster text-[52px] leading-none text-accent">{value}</div>
-            <div className="font-term text-xl text-muted">■ {label}</div>
-          </div>
-        ))}
-      </section>
-
       {/* ── Path ── */}
       <section className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-12 pb-24 max-md:grid-cols-1">
         <div className="flex flex-col gap-4">
           <div className={ui.eyebrow}>01 // PATH.LOG</div>
           <h2 className={ui.h2}>How I got here</h2>
           <p className="m-0 max-w-[380px] text-base leading-[1.6]">
-            Not a straight line. Every turn added something founders now get from me: discipline from sport, numbers from finance, patience from teaching, taste from art.
+            A sideways path: sport for endurance, finance for unit economics, five years of teaching for plain English, art for taste.
           </p>
         </div>
         <ol className="m-0 list-none p-0">
@@ -123,9 +106,32 @@ export default async function About() {
         </ol>
       </section>
 
+      {/* ── Why tech ── */}
+      <section className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-12 pb-24 max-md:grid-cols-1">
+        <div className="flex flex-col gap-4">
+          <div className={ui.eyebrow}>02 // WHY TECH</div>
+          <div className="flex flex-col gap-1 border border-accent bg-panel-hot p-5">
+            <div className="font-poster text-[64px] leading-none text-accent">1.1%</div>
+            <div className="font-term text-xl text-accent-fg">■ of US venture funding went to all-female founding teams in 2025</div>
+            <div className="font-term text-base text-muted">PitchBook, via Inc.</div>
+          </div>
+        </div>
+        <div className="flex flex-col gap-[18px]">
+          <p className="m-0 text-[19px] leading-[1.6]">
+            Choosing the boys&apos; club has become a recurring theme for me—sports, finance, and now tech. At first it wasn&apos;t conscious, until it was.
+          </p>
+          <p className="m-0 font-code text-lg leading-[1.55] text-strong">
+            If software is setting the default for how people live and get funded, more women have to be in the room building it—not just reacting to it.
+          </p>
+          <p className="m-0 text-[19px] leading-[1.6]">
+            Companies founded entirely by women received about 1.1% of US venture funding in 2025 (PitchBook via Inc.), and no one can make that number sound right.
+          </p>
+        </div>
+      </section>
+
       {/* ── Beliefs ── */}
       <section className="flex flex-col gap-6 pb-24">
-        <div className={ui.eyebrow}>02 // WHAT I BELIEVE</div>
+        <div className={ui.eyebrow}>03 // WHAT I BELIEVE</div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-3">
           {BELIEFS.map(({ title, text }) => (
             <div key={title} className="flex flex-col gap-3 border border-line bg-panel p-5">
@@ -139,15 +145,15 @@ export default async function About() {
       {/* ── Off the clock ── */}
       <section className="flex flex-col gap-6 pb-24">
         <div className="flex flex-col gap-2">
-          <div className={ui.eyebrow}>03 // OFF THE CLOCK</div>
+          <div className={ui.eyebrow}>04 // OFF THE CLOCK</div>
           <h2 className={ui.h2}>The rest of me</h2>
         </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-x-4 gap-y-8">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-x-4 gap-y-8 max-sm:grid-cols-2 max-sm:gap-x-3 max-sm:gap-y-6">
           {OFF_CLOCK.map(({ photo, title, text, dither }) => (
             <div key={title} className="flex flex-col gap-3">
-              <Photo image={null} alt="" label={photo} dither={dither} sizes="300px" className="h-[180px]" />
-              <h3 className="m-0 font-code text-xl font-bold text-primary">{title}</h3>
-              <p className="m-0 text-[15px] leading-[1.55]">{text}</p>
+              <Photo image={null} alt="" label={photo} dither={dither} sizes="300px" className="h-[180px] max-sm:h-[110px]" />
+              <h3 className="m-0 font-code text-xl font-bold text-primary max-sm:text-base">{title}</h3>
+              <p className="m-0 text-[15px] leading-[1.55] max-sm:text-sm">{text}</p>
             </div>
           ))}
         </div>

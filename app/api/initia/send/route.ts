@@ -4,8 +4,8 @@ import { briefToMarkdown, type Brief } from '@/lib/initia/brief'
 import { checkRateLimit, clientIp, json, sameOrigin } from '@/lib/initia/guard'
 
 /*
- * POST /api/initia/send: the founder pressed "Send this to Liz" and gave consent.
- * Emails the brief to Liz (reply-to the founder) and a copy to the founder. Nothing is stored.
+ * POST /api/initia/send: the founder pressed "Send this to Lisbeth" and gave consent.
+ * Emails the brief to Lisbeth (reply-to the founder) and a copy to the founder. Nothing is stored.
  */
 
 export const runtime = 'nodejs'
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
   if (error) return done(502, { error: "I couldn't send it just now. Please try again, or book a call instead." })
 
   const forFounder =
-    `Hi ${name},\n\nhere is your Initia brief. It's yours to keep. Liz has a copy too and will reply to this address.\n` +
+    `Hi ${name},\n\nhere is your Initia brief. It's yours to keep. Lisbeth has a copy too and will reply to this address.\n` +
     `Want to talk it through sooner? Book a call: ${CALENDLY_URL}\n\n${markdown}`
   const copy = await resend.emails.send({
     from: FROM,

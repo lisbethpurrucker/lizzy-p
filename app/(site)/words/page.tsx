@@ -6,8 +6,8 @@ import { fetchEssays } from '@/lib/substack'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'Words — Liz Purrucker',
-  description: 'Panels, talks and workshops on women in tech, building products and creative technology. Plus the odd personal essay.',
+  title: 'Words — Lisbeth Purrucker',
+  description: 'Talks, panels and workshops on women in tech, building products and creative technology.',
 }
 
 const DEFAULT_FEEDS = ['https://puderzuckr.substack.com/feed', 'https://theforwardcurrent.substack.com/feed']
@@ -66,7 +66,7 @@ export default async function Words() {
         <div className={ui.eyebrow}>/WORDS // SPOKEN AND WRITTEN</div>
         <h1 className={ui.pageTitle}>WORDS.</h1>
         <p className={cx(ui.pageIntro, 'max-w-[600px]')}>
-          Panels, talks and workshops on women in tech, building products and creative technology. Plus the odd personal essay.
+          Panels, talks and workshops on women in tech, building products and creative technology. And occasional essays when I have something unvarnished to say.
         </p>
       </section>
 

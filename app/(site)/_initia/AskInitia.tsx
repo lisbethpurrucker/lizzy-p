@@ -17,7 +17,9 @@ type Stage = 'asking' | 'clarifying' | 'writing' | 'brief' | 'error'
 type SendState = 'idle' | 'form' | 'sending' | 'sent' | 'error'
 
 const INTRO =
-  "Hi, I'm Initia. Answer five short questions and I'll write a one-page brief about your idea. The brief is yours to keep, whether or not you ever work with Liz."
+  "Hi, I'm Initia. Answer five short questions and I'll turn your idea into a one-page brief you can keep, whether or not you work with Lisbeth."
+const SMALL_PRINT =
+  'Nothing is saved unless you press “Send this to Lisbeth”. Initia is an AI: it can be wrong, and it never gives legal or financial advice.'
 
 export default function AskInitia({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [answers, setAnswers] = useState<string[]>([])
@@ -92,7 +94,7 @@ export default function AskInitia({ open, onClose }: { open: boolean; onClose: (
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.brief) {
-        setError(data.error || 'Something went wrong. You can try again, or book a call with Liz instead.')
+        setError(data.error || 'Something went wrong. You can try again, or book a call with Lisbeth instead.')
         setStage('error')
         return
       }
@@ -107,7 +109,7 @@ export default function AskInitia({ open, onClose }: { open: boolean; onClose: (
         setStage('brief')
       }
     } catch {
-      setError("I couldn't reach the server. Check your connection and try again, or book a call with Liz.")
+      setError("I couldn't reach the server. Check your connection and try again, or book a call with Lisbeth.")
       setStage('error')
     }
   }, [])
@@ -214,7 +216,10 @@ export default function AskInitia({ open, onClose }: { open: boolean; onClose: (
       {/* Header */}
       <div className="flex items-center justify-between gap-4 border-b border-dashed border-line px-6 py-3 max-sm:px-4">
         <h2 id="initia-title" className="m-0 font-term text-[22px] font-normal text-primary">
-          INITIA.SYS <span className="text-dim">// ASK</span>
+          &gt; ask_initia(){' '}
+          <span className="text-dim">
+            {stage === 'asking' ? `STEP ${Math.min(step + 1, QUESTIONS.length)} / ${QUESTIONS.length}` : stage === 'clarifying' ? 'ONE MORE' : 'BRIEF'}
+          </span>
         </h2>
         <button
           type="button"
@@ -238,7 +243,7 @@ export default function AskInitia({ open, onClose }: { open: boolean; onClose: (
             label={`Initia, a 3D figure, ${Math.round(progress * 100)}% assembled`}
           />
           <div className="absolute bottom-2.5 left-3 max-w-[calc(100%-24px)] font-term text-base leading-tight text-dim max-md:hidden">
-            Initia is an AI. It can be wrong and never gives legal or financial advice.
+            {SMALL_PRINT}
           </div>
         </div>
 
@@ -247,7 +252,7 @@ export default function AskInitia({ open, onClose }: { open: boolean; onClose: (
           <div ref={log} role="log" aria-live="polite" className="min-h-0 flex-1 overflow-y-auto px-8 py-6 max-sm:px-4 max-sm:py-4">
             <div className="mx-auto flex max-w-[720px] flex-col gap-5">
               <p className="m-0 border border-dashed border-line px-3 py-2 font-term text-lg leading-tight text-dim md:hidden">
-                Initia is an AI. It can be wrong and never gives legal or financial advice.
+                {SMALL_PRINT}
               </p>
               <InitiaSays>{INTRO}</InitiaSays>
 
@@ -292,6 +297,7 @@ export default function AskInitia({ open, onClose }: { open: boolean; onClose: (
 
               {stage === 'brief' && brief && (
                 <>
+                  <InitiaSays>Thank you. Here is your brief.</InitiaSays>
                   <BriefCard brief={brief} />
                   <Actions
                     send={send}
@@ -306,7 +312,7 @@ export default function AskInitia({ open, onClose }: { open: boolean; onClose: (
                   )}
                   {send === 'sent' && (
                     <InitiaSays>
-                      Sent. Liz has your brief, and a copy is on its way to your inbox. She&apos;ll reply by email.
+                      Sent. Lisbeth has your brief, and a copy is on its way to your inbox. She&apos;ll reply by email.
                     </InitiaSays>
                   )}
                 </>
@@ -349,7 +355,7 @@ export default function AskInitia({ open, onClose }: { open: boolean; onClose: (
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) submit(e)
                     }}
-                    placeholder="Type your answer…"
+                    placeholder={stage === 'asking' && question ? question.hint : 'Type your answer…'}
                     className="min-h-[52px] flex-1 resize-none border border-primary bg-panel px-3 py-2.5 font-code text-base text-strong placeholder:text-dim focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent max-sm:text-base"
                   />
                   <button
@@ -415,16 +421,20 @@ function BriefCard({ brief }: { brief: Brief }) {
         </p>
       )}
       <div className={field}>
+        <div className={label}>THE PROBLEM</div>
+        <p className={text}>{brief.problem}</p>
+      </div>
+      <div className={field}>
         <div className={label}>THE IDEA</div>
         <p className={cx(text, 'font-code text-strong')}>{brief.idea}</p>
       </div>
       <div className={field}>
-        <div className={label}>FIRST USERS</div>
-        <p className={text}>{brief.first_users}</p>
+        <div className={label}>WHAT SUCCESS LOOKS LIKE</div>
+        <p className={text}>{brief.success}</p>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-5">
         <div className={field}>
-          <div className={label}>BUILD FIRST</div>
+          <div className={label}>SUGGESTED MVP SCOPE</div>
           <ul className={list}>{brief.mvp_scope.build_first.map((i) => <li key={i}>{i}</li>)}</ul>
         </div>
         {brief.mvp_scope.leave_out_for_now.length > 0 && (
@@ -466,7 +476,7 @@ function Actions(props: {
       <div className="flex flex-wrap gap-3">
         {props.send !== 'sent' && (
           <button type="button" onClick={props.onSend} className={cx(ui.btnPrimary, 'cursor-pointer border-0')}>
-            Send this to Liz ►
+            Send this to Lisbeth ►
           </button>
         )}
         <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className={ui.btnAccent}>
@@ -502,7 +512,7 @@ function SendForm({
   const box =
     'min-h-11 border border-line bg-panel px-3 font-body text-base text-strong focus-visible:border-primary'
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4 border border-line p-5 max-sm:p-4" aria-label="Send your brief to Liz">
+    <form onSubmit={onSubmit} className="flex flex-col gap-4 border border-line p-5 max-sm:p-4" aria-label="Send your brief to Lisbeth">
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-4">
         <div className={field}>
           <label htmlFor="initia-name" className={label}>NAME</label>
@@ -521,7 +531,7 @@ function SendForm({
       <label className="flex cursor-pointer items-start gap-3 text-[15px] leading-[1.5]">
         <input name="consent" type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-[var(--site-primary)]" />
         <span>
-          Send my answers and brief to Liz Purrucker so she can reply. See the{' '}
+          Send my answers and brief to Lisbeth Purrucker so she can reply. See the{' '}
           <Link href="/privacy" target="_blank" className="underline">
             privacy policy
           </Link>

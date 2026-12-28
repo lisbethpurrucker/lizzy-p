@@ -22,7 +22,7 @@ const MAX_TOKENS = 4000
 
 const client = new Anthropic({ maxRetries: 0 })
 
-const BOOK = 'Something went wrong on my side. You can try again, or book a call with Liz instead.'
+const BOOK = 'Something went wrong on my side. You can try again, or book a call with Lisbeth instead.'
 
 type Outcome = { brief: ReturnType<typeof clampBrief> } | { refused: true } | { failed: true }
 
@@ -69,10 +69,10 @@ export async function POST(req: Request) {
 
   const limit = await checkRateLimit('brief', clientIp(req))
   if (limit === 'limited') {
-    return done(429, { error: "That's a lot of briefs in a short time. Please try again later, or book a call with Liz." })
+    return done(429, { error: "That's a lot of briefs in a short time. Please try again later, or book a call with Lisbeth." })
   }
   if (limit === 'unavailable' || (!process.env.ANTHROPIC_API_KEY && process.env.NODE_ENV === 'production')) {
-    return done(503, { error: "Initia isn't available right now. Book a call with Liz instead." })
+    return done(503, { error: "Initia isn't available right now. Book a call with Lisbeth instead." })
   }
 
   const user = buildUserMessage(input.answers, input.followUp)

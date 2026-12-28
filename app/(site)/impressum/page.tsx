@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ui } from '../_shared/ui'
 
 export const metadata: Metadata = {
-  title: 'Impressum — Liz Purrucker',
+  title: 'Impressum — Lisbeth Purrucker',
   description: 'Legal notice for lisbethpurrucker.com.',
 }
 

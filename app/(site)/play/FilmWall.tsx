@@ -52,9 +52,9 @@ export default function FilmWall({ intro, photos }: { intro: React.ReactNode; ph
         )}
       </div>
 
-      <div className="columns-[320px] gap-4" aria-live="polite">
+      <div className="columns-[320px] gap-4 max-sm:columns-2 max-sm:gap-2.5" aria-live="polite">
         {shown.map((p) => (
-          <figure key={p.id} className="mb-4 flex break-inside-avoid flex-col gap-2">
+          <figure key={p.id} className="mb-4 flex break-inside-avoid flex-col gap-2 max-sm:mb-2.5 max-sm:gap-1">
             {p.image ? (
               <div className="border border-line bg-panel">
                 <Image
@@ -73,7 +73,7 @@ export default function FilmWall({ intro, photos }: { intro: React.ReactNode; ph
                 <span className={ui.placeholder}>[ FILM {p.id} ]</span>
               </div>
             )}
-            <figcaption className="font-term text-lg text-muted">{p.caption}</figcaption>
+            <figcaption className="font-term text-lg text-muted max-sm:text-base max-sm:leading-tight">{p.caption}</figcaption>
           </figure>
         ))}
       </div>

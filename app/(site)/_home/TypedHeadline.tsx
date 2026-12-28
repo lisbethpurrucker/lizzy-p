@@ -9,10 +9,10 @@ const CHAR_MS = 75
 const PAUSE_AFTER = '▸' // a short beat before the second line, like someone thinking
 
 /**
- * "IDEA ▸ INVESTABLE." types itself out with a blinking block cursor, then the pitch
- * line fades in. The untyped rest is rendered invisibly, so nothing shifts while typing.
+ * "IDEA ▸ INVESTABLE." types itself out with a blinking block cursor, then the headline
+ * and pitch fade in. The untyped rest is rendered invisibly, so nothing shifts while typing.
  */
-export default function TypedHeadline({ pitch }: { pitch: string }) {
+export default function TypedHeadline({ headline, pitch }: { headline: string; pitch: string }) {
   const [typed, setTyped] = useState(0)
 
   useEffect(() => {
@@ -53,15 +53,16 @@ export default function TypedHeadline({ pitch }: { pitch: string }) {
           <span data-typed-rest="" className="invisible">{lines(TEXT.slice(typed))}</span>
         </span>
       </h1>
-      <p
+      <div
         data-pitch=""
         className={cx(
-          'm-0 max-w-[540px] text-[21px] leading-[1.5] transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none',
+          'flex max-w-[560px] flex-col gap-3 transition-[opacity,translate] duration-700 ease-out motion-reduce:transition-none',
           done ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0',
         )}
       >
-        {pitch}
-      </p>
+        <p className="m-0 font-code text-[length:clamp(24px,2.6vw,32px)] leading-[1.2] font-bold text-strong">{headline}</p>
+        <p className="m-0 text-[19px] leading-[1.55]">{pitch}</p>
+      </div>
     </>
   )
 }

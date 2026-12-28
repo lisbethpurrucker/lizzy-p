@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ANSWER_MAX } from './brief'
+import { ANSWER_MAX, NEXT_STEPS } from './brief'
 
 /*
  * The brief the model must return (sent as a structured-output JSON schema).
@@ -10,8 +10,9 @@ export const BriefSchema = z.object({
   language: z.string().describe('ISO code of the founder\'s language, e.g. en, de, es'),
   needs_more_info: z.boolean(),
   clarifying_question: z.string().nullable(),
-  idea: z.string(),
-  first_users: z.string(),
+  problem: z.string().describe('who has the problem and why it matters'),
+  idea: z.string().describe('the product in one sentence'),
+  success: z.string().describe('the first signal that it works'),
   mvp_scope: z.object({
     build_first: z.array(z.string()).describe('3-5 core features for a first version'),
     leave_out_for_now: z.array(z.string()).describe('1-3 things to leave out for now'),
@@ -19,7 +20,7 @@ export const BriefSchema = z.object({
   risks: z.array(z.string()).describe('the 2-3 assumptions to test first'),
   stage_summary: z.string(),
   next_step: z.object({
-    type: z.enum(['init_sprint', 'talk_to_users', 'not_ready']),
+    type: z.enum(NEXT_STEPS),
     why: z.string(),
   }),
 })
@@ -34,8 +35,9 @@ export function clampBrief(b: ParsedBrief): ParsedBrief {
     language: cut(b.language, 12),
     needs_more_info: b.needs_more_info,
     clarifying_question: b.clarifying_question ? cut(b.clarifying_question, 300) : null,
+    problem: cut(b.problem, 800),
     idea: cut(b.idea, 800),
-    first_users: cut(b.first_users, 800),
+    success: cut(b.success, 800),
     mvp_scope: {
       build_first: b.mvp_scope.build_first.slice(0, 5).map((s) => cut(s, 300)),
       leave_out_for_now: b.mvp_scope.leave_out_for_now.slice(0, 3).map((s) => cut(s, 300)),
@@ -62,15 +64,16 @@ export const ClientBriefSchema = z.object({
   language: short(12),
   needs_more_info: z.boolean(),
   clarifying_question: short(300).nullable(),
+  problem: short(800),
   idea: short(800),
-  first_users: short(800),
+  success: short(800),
   mvp_scope: z.object({
     build_first: z.array(short(300)).max(5),
     leave_out_for_now: z.array(short(300)).max(3),
   }),
   risks: z.array(short(400)).max(3),
   stage_summary: short(800),
-  next_step: z.object({ type: z.enum(['init_sprint', 'talk_to_users', 'not_ready']), why: short(800) }),
+  next_step: z.object({ type: z.enum(NEXT_STEPS), why: short(800) }),
 })
 
 /** POST /api/initia/send */

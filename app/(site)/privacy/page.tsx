@@ -3,7 +3,7 @@ import { ui } from '../_shared/ui'
 import Todo from '../_shared/Todo'
 
 export const metadata: Metadata = {
-  title: 'Privacy policy — Liz Purrucker',
+  title: 'Privacy policy — Lisbeth Purrucker',
   description: 'How lisbethpurrucker.com handles personal data.',
 }
 
@@ -94,7 +94,7 @@ export default function Privacy() {
               GDPR).
             </li>
             <li>
-              <span className={ui.legal.label}>Sending the brief:</span> only if you press &ldquo;Send this to Liz&rdquo; and
+              <span className={ui.legal.label}>Sending the brief:</span> only if you press &ldquo;Send this to Lisbeth&rdquo; and
               confirm, your name, email, answers and the brief are emailed to me, and a copy to you, via Resend (
               <Todo>Resend, Inc., USA – CHECK transfer basis</Todo>). Legal basis: your request and steps before a
               possible contract (Art. 6(1)(b) GDPR). I keep these emails for <Todo>12</Todo> months unless we work

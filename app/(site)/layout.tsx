@@ -2,7 +2,7 @@ import Link from 'next/link'
 import './site.css'
 import { siteFonts } from './_shared/fonts'
 import SiteNav from './_shared/SiteNav'
-import CrtTransition from './_shared/CrtTransition'
+import PageTransition from './_shared/PageTransition'
 import { ui, cx } from './_shared/ui'
 
 /*
@@ -20,7 +20,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <SiteNav />
         <main>{children}</main>
         <footer className="flex flex-wrap justify-between gap-4 border-t border-dashed border-line pt-6 pb-9 font-term text-xl text-muted pointer-coarse:pt-3">
-          <span>© LIZ PURRUCKER · EN · DE · ES</span>
+          <span>© LISBETH PURRUCKER · EN · DE · ES</span>
           <span className="flex gap-6">
             <Link href="/impressum" className="pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
               Impressum
@@ -31,7 +31,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           </span>
         </footer>
       </div>
-      <CrtTransition />
+      <PageTransition />
     </div>
   )
 }

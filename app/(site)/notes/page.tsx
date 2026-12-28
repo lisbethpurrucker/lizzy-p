@@ -7,7 +7,7 @@ import { fetchSite, notesQuery, type NoteEntry, type SanityImage } from '@/sanit
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Notes — Liz Purrucker',
+  title: 'Notes — Lisbeth Purrucker',
   description: "I'm a professional, yes. But I'm also human, and this is where you can meet me: unpolished little notes on what I'm reading, making and feeling.",
 }
 

@@ -20,7 +20,7 @@ const getCase = (slug: string) => fetchSite<CaseStudy>(caseStudyQuery, { slug })
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const c = await getCase(params.slug)
   if (!c) return {}
-  return { title: `${c.title} — Liz Purrucker`, description: c.outcomeLine || c.tagline }
+  return { title: `${c.title} — Lisbeth Purrucker`, description: c.outcomeLine || c.tagline }
 }
 
 export default async function CaseStudyPage({ params }: { params: { slug: string } }) {

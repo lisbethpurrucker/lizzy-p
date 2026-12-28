@@ -8,7 +8,7 @@ import { toPhotos, FILM_PLACEHOLDERS } from './film'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Play — Liz Purrucker',
+  title: 'Play — Lisbeth Purrucker',
   description: 'Experiments with no brief and no client, and the Studio Pilz installations.',
 }
 
