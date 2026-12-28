@@ -1,102 +1,67 @@
 import type { StructureResolver } from 'sanity/structure'
 
+/**
+ * The Studio menu, laid out like the new site: one folder per page.
+ * The old site's categories live under "Old site" at the bottom; the old
+ * /universe pages still read them.
+ */
 export const structure: StructureResolver = async (S, context) => {
   const client = context.getClient({ apiVersion: '2024-01-01' })
-
-  // Fetch categories in order so we can build per-category project lists
   const categories: { _id: string; name: string }[] = await client.fetch(
     `*[_type == "category"] | order(order asc) { _id, name }`,
   )
 
+  const projects = (id: string, title: string, filter: string) =>
+    S.listItem()
+      .id(id)
+      .title(title)
+      .child(
+        S.documentList()
+          .title(title)
+          .schemaType('project')
+          .filter(`_type == "project" && ${filter}`)
+          .defaultOrdering([{ field: 'order', direction: 'asc' }]),
+      )
+
+  const singleton = (type: string, title: string) =>
+    S.listItem().title(title).child(S.document().schemaType(type).documentId(type).title(title))
+
   return S.list()
     .title('Content')
     .items([
-      // ─── Site Settings (singleton) ──────────────────────────────
       S.listItem()
         .title('Site Settings')
-        .child(
-          S.document()
-            .schemaType('siteSettings')
-            .documentId('siteSettings')
-            .title('Site Settings'),
-        ),
-
-      // ─── New site: homepage content ─────────────────────────────
+        .child(S.document().schemaType('siteSettings').documentId('siteSettings').title('Site Settings')),
       S.listItem()
         .title('Homepage')
         .child(
           S.list()
             .title('Homepage')
-            .items([
-              S.listItem()
-                .title('Offers')
-                .child(S.document().schemaType('offers').documentId('offers').title('Offers')),
-              S.listItem()
-                .title('Method')
-                .child(S.document().schemaType('method').documentId('method').title('Method')),
-              S.listItem()
-                .title('FAQ')
-                .child(S.document().schemaType('faq').documentId('faq').title('FAQ')),
-            ]),
+            .items([singleton('offers', 'Offers'), singleton('method', 'Method'), singleton('faq', 'FAQ')]),
         ),
       S.divider(),
 
-      // ─── My Universe ────────────────────────────────────────────
+      // ─── One folder per page of the new site ─────────────────────
+      projects('work', 'Work — case studies', 'projectType == "full"'),
       S.listItem()
-        .title('My Universe')
+        .id('play')
+        .title('Play')
         .child(
           S.list()
-            .title('My Universe')
+            .title('Play')
             .items([
-              S.documentTypeListItem('category').title('Categories'),
-
-              // Projects grouped under each category
-              S.listItem()
-                .title('Projects')
-                .child(
-                  S.list()
-                    .title('Projects by category')
-                    .items([
-                      // One folder per category
-                      ...categories.map((cat) =>
-                        S.listItem()
-                          .title(cat.name)
-                          .id(cat._id)
-                          .child(
-                            S.documentList()
-                              .title(cat.name)
-                              .filter(
-                                '_type == "project" && category._ref == $catId',
-                              )
-                              .params({ catId: cat._id })
-                              .defaultOrdering([
-                                { field: 'order', direction: 'asc' },
-                              ]),
-                          ),
-                      ),
-
-                      // Catch-all for projects with no category assigned
-                      S.listItem()
-                        .title('— Uncategorised')
-                        .id('projects-uncategorised')
-                        .child(
-                          S.documentList()
-                            .title('Uncategorised projects')
-                            .filter(
-                              '_type == "project" && !defined(category)',
-                            )
-                            .defaultOrdering([
-                              { field: 'order', direction: 'asc' },
-                            ]),
-                        ),
-                    ]),
-                ),
+              projects('play-experiments', 'Experiments', 'projectType == "video"'),
+              projects('play-studio', 'Studio Pilz', 'projectType == "studio"'),
+              projects('play-film', 'Film', 'projectType == "gallery"'),
             ]),
         ),
-
-      S.divider(),
-
-      // ─── Words ──────────────────────────────────────────────────
+      S.listItem()
+        .title('Notes')
+        .child(
+          S.documentTypeList('ommEntry')
+            .title('Notes')
+            .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }]),
+        ),
       S.listItem()
         .title('Words')
         .child(
@@ -104,39 +69,36 @@ export const structure: StructureResolver = async (S, context) => {
             .title('Words')
             .items([
               S.documentTypeListItem('talk').title('Talks'),
-              S.listItem()
-                .title('Substack Settings')
-                .child(
-                  S.document()
-                    .schemaType('substackSettings')
-                    .documentId('substackSettings')
-                    .title('Substack Settings'),
-                ),
-              S.listItem()
-                .title('Speaking Settings')
-                .child(
-                  S.document()
-                    .schemaType('speakingSettings')
-                    .documentId('speakingSettings')
-                    .title('Speaking Settings'),
-                ),
+              singleton('speakingSettings', 'Speaking Settings'),
+              singleton('substackSettings', 'Substack Settings'),
             ]),
         ),
-
-      S.divider(),
-
-      // ─── On My Mind ─────────────────────────────────────────────
-      S.listItem()
-        .title('On My Mind')
-        .child(
-          S.documentTypeList('ommEntry')
-            .title('All Entries')
-            .defaultOrdering([{ field: 'publishedAt', direction: 'desc' }]),
-        ),
-
-      S.divider(),
-
-      // ─── Social Links ────────────────────────────────────────────
       S.documentTypeListItem('socialLink').title('Social Links'),
+      projects('no-type', '⚠ Projects without a type (not on the site)', '!defined(projectType)'),
+      S.divider(),
+
+      // ─── Old site ─────────────────────────────────────────────────
+      S.listItem()
+        .title('Old site (My Universe)')
+        .child(
+          S.list()
+            .title('Old site')
+            .items([
+              S.documentTypeListItem('category').title('Categories'),
+              ...categories.map((cat) =>
+                S.listItem()
+                  .title(cat.name)
+                  .id(cat._id)
+                  .child(
+                    S.documentList()
+                      .title(cat.name)
+                      .schemaType('project')
+                      .filter('_type == "project" && category._ref == $catId')
+                      .params({ catId: cat._id })
+                      .defaultOrdering([{ field: 'order', direction: 'asc' }]),
+                  ),
+              ),
+            ]),
+        ),
     ])
 }

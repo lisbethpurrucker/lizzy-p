@@ -2,7 +2,7 @@ import { defineField, defineType } from 'sanity'
 
 export const ommEntry = defineType({
   name: 'ommEntry',
-  title: 'OMM Entry',
+  title: 'Note',
   type: 'document',
   fields: [
     defineField({
