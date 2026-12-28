@@ -231,6 +231,136 @@ export const project = defineType({
       hidden: ({ document }) => document?.projectType !== 'full',
     }),
 
+    // ── New site: featured ─────────────────────────────────────────
+    defineField({
+      name: 'featured',
+      title: 'Featured on the new site',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Building: shown as a work card on the homepage. Studio: the featured card on /play.',
+    }),
+    // ── New site: case study (full type) ───────────────────────────
+    defineField({
+      name: 'outcomeLine',
+      title: 'Outcome line',
+      type: 'string',
+      description: 'One line on the work card, e.g. "Solo-built MVP to 50k users."',
+      validation: (Rule) => Rule.max(140),
+      hidden: ({ document }) => document?.projectType !== 'full',
+      fieldset: 'caseStudy',
+    }),
+    defineField({
+      name: 'metrics',
+      title: 'Metrics',
+      type: 'array',
+      description: 'e.g. value "50k", label "users"',
+      of: [
+        {
+          type: 'object',
+          name: 'metric',
+          fields: [
+            defineField({ name: 'value', title: 'Value', type: 'string' }),
+            defineField({ name: 'label', title: 'Label', type: 'string' }),
+          ],
+          preview: { select: { title: 'value', subtitle: 'label' } },
+        },
+      ],
+      hidden: ({ document }) => document?.projectType !== 'full',
+      fieldset: 'caseStudy',
+    }),
+    defineField({
+      name: 'founderQuote',
+      title: 'Founder quote',
+      type: 'object',
+      fields: [
+        defineField({ name: 'quote', title: 'Quote', type: 'text', rows: 3 }),
+        defineField({ name: 'name', title: 'Name', type: 'string' }),
+        defineField({ name: 'role', title: 'Role', type: 'string' }),
+      ],
+      hidden: ({ document }) => document?.projectType !== 'full',
+      fieldset: 'caseStudy',
+    }),
+    defineField({
+      name: 'isInitiaClient',
+      title: 'Initia client',
+      type: 'boolean',
+      initialValue: false,
+      hidden: ({ document }) => document?.projectType !== 'full',
+      fieldset: 'caseStudy',
+    }),
+    ...(
+      [
+        ['startingPoint', 'Starting point'],
+        ['decisions', 'Decisions'],
+        ['whatIBuilt', 'What I built'],
+        ['result', 'Result'],
+        ['release', 'Release'],
+      ] as const
+    ).map(([name, title]) =>
+      defineField({
+        name,
+        title,
+        type: 'array',
+        of: [{ type: 'block' }],
+        hidden: ({ document }) => document?.projectType !== 'full',
+        fieldset: 'caseStudy',
+      }),
+    ),
+    // ── New site: /film (gallery type) ─────────────────────────────
+    defineField({
+      name: 'place',
+      title: 'Place',
+      type: 'string',
+      hidden: ({ document }) => document?.projectType !== 'gallery',
+      fieldset: 'film',
+    }),
+    defineField({
+      name: 'year',
+      title: 'Year',
+      type: 'number',
+      validation: (Rule) => Rule.integer().min(1900).max(2100),
+      hidden: ({ document }) => document?.projectType !== 'gallery',
+      fieldset: 'film',
+    }),
+    defineField({
+      name: 'filmStock',
+      title: 'Film stock',
+      type: 'string',
+      description: 'e.g. Portra 400',
+      hidden: ({ document }) => document?.projectType !== 'gallery',
+      fieldset: 'film',
+    }),
+    defineField({
+      name: 'filmTag',
+      title: 'Filter tag',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'People', value: 'people' },
+          { title: 'Places', value: 'places' },
+          { title: 'Life', value: 'life' },
+        ],
+        layout: 'radio',
+      },
+      hidden: ({ document }) => document?.projectType !== 'gallery',
+      fieldset: 'film',
+    }),
+    // ── New site: /play experiments (video type) ───────────────────
+    defineField({
+      name: 'experimentKind',
+      title: 'Experiment kind',
+      type: 'string',
+      description: 'Shown on /play.',
+      options: {
+        list: [
+          { title: 'Animating', value: 'animating' },
+          { title: 'Creating', value: 'creating' },
+          { title: 'Generative', value: 'generative' },
+          { title: 'TouchDesigner', value: 'touchdesigner' },
+        ],
+      },
+      hidden: ({ document }) => document?.projectType !== 'video',
+    }),
     // ── Shared ─────────────────────────────────────────────────────
     defineField({
       name: 'tags',
@@ -256,6 +386,10 @@ export const project = defineType({
       title: 'Published At',
       type: 'date',
     }),
+  ],
+  fieldsets: [
+    { name: 'caseStudy', title: 'New site: case study', options: { collapsible: true, collapsed: false } },
+    { name: 'film', title: 'New site: /film', options: { collapsible: true, collapsed: false } },
   ],
   orderings: [
     {

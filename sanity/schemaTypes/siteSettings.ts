@@ -4,15 +4,8 @@ export const siteSettings = defineType({
   name: 'siteSettings',
   title: 'Site Settings',
   type: 'document',
+  fieldsets: [{ name: 'about', title: 'New site: about section', options: { collapsible: true, collapsed: false } }],
   fields: [
-    defineField({
-      name: 'heroPoemText',
-      title: 'Hero Poem Text',
-      type: 'text',
-      description: 'The poem displayed on the home page. Line breaks are preserved.',
-      initialValue:
-        'she is trying to find her place in this world.\nso much noise.\nshe covers her ears and listens to her heart.\nit burns.\nit burns to create meaning in existence.',
-    }),
     defineField({
       name: 'homeCopy',
       title: 'Home Intro Copy',
@@ -53,6 +46,28 @@ export const siteSettings = defineType({
       title: 'About Tagline',
       type: 'string',
       description: 'Short line shown above the photo grid on the home page (e.g. "the human behind the work").',
+    }),
+    // ── New site: about section ──────────────────────────────────
+    defineField({
+      name: 'aboutHeading',
+      title: 'About heading (new site)',
+      type: 'string',
+      initialValue: 'Builder. Teacher. Creative technologist.',
+      fieldset: 'about',
+    }),
+    defineField({
+      name: 'aboutBody',
+      title: 'About text (new site)',
+      type: 'array',
+      of: [{ type: 'block' }],
+      fieldset: 'about',
+    }),
+    defineField({
+      name: 'aboutPortrait',
+      title: 'Portrait (new site)',
+      type: 'image',
+      options: { hotspot: true },
+      fieldset: 'about',
     }),
     defineField({
       name: 'cv',

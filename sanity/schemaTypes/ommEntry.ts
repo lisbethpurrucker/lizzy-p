@@ -29,6 +29,21 @@ export const ommEntry = defineType({
       validation: (Rule) => Rule.required(),
     }),
 
+    defineField({
+      name: 'tag',
+      title: 'Tag',
+      type: 'string',
+      description: 'Shown as #TAG on /notes.',
+      options: {
+        list: [
+          { title: 'Life', value: 'life' },
+          { title: 'Art', value: 'art' },
+          { title: 'Work', value: 'work' },
+          { title: 'Words', value: 'words' },
+          { title: 'Thought', value: 'thought' },
+        ],
+      },
+    }),
     // ─── image + sketch ──────────────────────────────────────────
     defineField({
       name: 'image',
