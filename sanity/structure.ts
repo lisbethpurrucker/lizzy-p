@@ -104,7 +104,6 @@ export const structure: StructureResolver = async (S, context) => {
             .title('Words')
             .items([
               S.documentTypeListItem('talk').title('Talks'),
-              S.documentTypeListItem('poem').title('Poems'),
               S.listItem()
                 .title('Substack Settings')
                 .child(

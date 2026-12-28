@@ -3,7 +3,6 @@ import { groq } from 'next-sanity'
 // ─── Site Settings ───────────────────────────────────────────────────────────
 export const getSiteSettingsQuery = groq`
   *[_type == "siteSettings"][0] {
-    heroPoemText,
     homeCopy,
     logoPlaceholderText,
     contactIntroCopy,
@@ -103,16 +102,6 @@ export const getProjectSlugsByCategoryQuery = groq`
   *[_type == "project" && category->slug.current == $categorySlug] | order(order asc) {
     "slug": slug.current,
     title
-  }
-`
-
-// ─── Poems ───────────────────────────────────────────────────────────────────
-export const getAllPoemsQuery = groq`
-  *[_type == "poem"] | order(order asc) {
-    _id,
-    title,
-    body,
-    publishedAt
   }
 `
 

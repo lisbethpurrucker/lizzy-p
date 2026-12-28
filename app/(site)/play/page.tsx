@@ -35,6 +35,13 @@ const KIND_LABEL: Record<string, string> = {
   touchdesigner: 'TOUCHDESIGNER',
 }
 
+const POEM = [
+  'In this world of isolation',
+  'A computer could rule the nation',
+  'Become your planet preservation',
+  'Your hands touch imagination',
+]
+
 export default async function Play() {
   const [data, film] = await Promise.all([fetchSite<PlayData>(playQuery), fetchSite<FilmProject[]>(filmQuery)])
   const photos = film?.length ? toPhotos(film) : FILM_PLACEHOLDERS
@@ -56,9 +63,16 @@ export default async function Play() {
       <section className={ui.pageHead}>
         <div className={ui.eyebrow}>/PLAY // NO BRIEF, NO CLIENT</div>
         <h1 className={ui.pageTitle}>PLAY.</h1>
-        <p className={cx(ui.pageIntro, 'max-w-[620px]')}>
-          Where I make things that don&apos;t need a reason. The experiments here are how my client work stays strange.
+        <p className="m-0 max-w-[720px] font-code text-[length:clamp(22px,2.6vw,30px)] leading-[1.3] font-bold text-strong">
+          How can technology be a human experience?
         </p>
+        <figure className="m-0 mt-8 mb-4 max-w-[560px] border-l-2 border-accent py-2 pl-6 max-sm:mt-6 max-sm:pl-4">
+          <blockquote className="m-0 flex flex-col gap-1.5 font-code text-lg leading-[1.6] text-primary italic max-sm:text-sm">
+            {POEM.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </blockquote>
+        </figure>
       </section>
 
       <section className="pb-[72px]">

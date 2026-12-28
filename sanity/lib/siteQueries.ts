@@ -168,10 +168,21 @@ export type AboutData = {
   portrait: SanityImage
   cvUrl?: string
   linkedin?: string
+  instagram?: string
 }
 
 export const aboutQuery = groq`{
   "portrait": *[_type == "siteSettings"][0].aboutPortrait{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height, "lqip": asset->metadata.lqip },
   "cvUrl": *[_type == "siteSettings"][0].cv.asset->url,
-  "linkedin": *[_type == "socialLink" && lower(label) == "linkedin"][0].url
+  "linkedin": *[_type == "socialLink" && lower(label) == "linkedin"][0].url,
+  "instagram": *[_type == "socialLink" && lower(label) == "instagram"][0].url
+}`
+
+// ─── Footer ──────────────────────────────────────────────────────────────────
+
+export type Socials = { linkedin?: string; instagram?: string }
+
+export const socialsQuery = groq`{
+  "linkedin": *[_type == "socialLink" && lower(label) == "linkedin"][0].url,
+  "instagram": *[_type == "socialLink" && lower(label) == "instagram"][0].url
 }`

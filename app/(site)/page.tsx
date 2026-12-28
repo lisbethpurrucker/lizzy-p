@@ -324,7 +324,10 @@ export default async function Home() {
                 I&apos;ve been the technical co-founder twice. I shipped Quouch&apos;s first product on my own and grew with it into co-founder and CTO. I co-founded and built Demi from zero.
               </p>
               <p className="m-0 text-[17px] leading-[1.65]">
-                The person on your intro call is the person building your product. No account managers, no hand-offs to a junior team. I work with AI the way a small team would, so you get the speed of a team with one person who knows your product inside out.
+                The person on your intro call is the person building your product. No account managers, no hand-offs to a junior team.
+              </p>
+              <p className="m-0 text-[17px] leading-[1.65]">
+                I understand what happens underneath the abstractions, and I&apos;ve rebuilt how I work around AI. I design the architecture myself. AI does much of the typing, inside the rules, reviews and tests I set up for every product. That&apos;s how one person ships like a small team.
               </p>
               <p className="m-0 text-[17px] leading-[1.65]">
                 For five years I taught web development, so I explain tech in a way founders actually understand. When I&apos;m not building products, I make interactive installations with CRT TVs and TouchDesigner at{' '}

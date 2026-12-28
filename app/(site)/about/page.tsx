@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { ui, cx, type Dither } from '../_shared/ui'
 import Photo from '../_shared/Photo'
 import AskInitiaButton from '../_initia/AskInitiaButton'
+import { INSTAGRAM_URL, LINKEDIN_URL } from '../_shared/links'
 import { fetchSite, aboutQuery, type AboutData } from '@/sanity/lib/siteQueries'
 
 export const revalidate = 60
@@ -26,6 +27,7 @@ const BELIEFS = [
   { title: 'EXPANSION', text: 'My one life principle. I do my best work right at the edge of what I know, and I look for rooms that stretch me.' },
   { title: 'SCOPE IS STRATEGY', text: 'Saying no to 80% of the feature list is how an MVP survives.' },
   { title: 'BUILD TO RELEASE', text: "You shouldn't need me on payroll forever. I document the stack, write down the trade-offs, and hand over a codebase another engineer can actually run." },
+  { title: 'ARCHITECTURE FIRST', text: 'I design the architecture myself. AI does much of the typing, inside the rules, reviews and tests I set up for every product. That’s how one person ships like a small team.' },
 ]
 
 const OFF_CLOCK: { photo: string; title: string; text: string; dither: Dither }[] = [
@@ -37,7 +39,6 @@ const OFF_CLOCK: { photo: string; title: string; text: string; dither: Dither }[
   { photo: 'INSTALLATION PHOTO', title: 'Studio Pilz', text: 'Art with technology: CRT installations for festivals and rooms, with Liam.', dither: 'dither-3' },
 ]
 
-const LINKEDIN_FALLBACK = 'https://www.linkedin.com/in/lisbethpurrucker/'
 
 export default async function About() {
   const data = await fetchSite<AboutData>(aboutQuery)
@@ -132,7 +133,7 @@ export default async function About() {
       {/* ── Beliefs ── */}
       <section className="flex flex-col gap-6 pb-24">
         <div className={ui.eyebrow}>03 // WHAT I BELIEVE</div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
           {BELIEFS.map(({ title, text }) => (
             <div key={title} className="flex flex-col gap-3 border border-line bg-panel p-5">
               <div className="font-term text-xl text-accent">✦ {title}</div>
@@ -175,10 +176,16 @@ export default async function About() {
             </a>
           )}
           <a
-            href={data?.linkedin || LINKEDIN_FALLBACK}
+            href={data?.linkedin || LINKEDIN_URL}
             className="inline-flex min-h-[52px] items-center border border-line px-[26px] font-code font-bold text-strong hover:text-strong"
           >
             LinkedIn ↗
+          </a>
+          <a
+            href={data?.instagram || INSTAGRAM_URL}
+            className="inline-flex min-h-[52px] items-center border border-line px-[26px] font-code font-bold text-strong hover:text-strong"
+          >
+            Instagram ↗
           </a>
         </div>
       </section>

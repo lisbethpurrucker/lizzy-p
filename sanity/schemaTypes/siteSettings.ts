@@ -7,14 +7,6 @@ export const siteSettings = defineType({
   fieldsets: [{ name: 'about', title: 'New site: about section', options: { collapsible: true, collapsed: false } }],
   fields: [
     defineField({
-      name: 'heroPoemText',
-      title: 'Hero Poem Text',
-      type: 'text',
-      description: 'The poem displayed on the home page. Line breaks are preserved.',
-      initialValue:
-        'she is trying to find her place in this world.\nso much noise.\nshe covers her ears and listens to her heart.\nit burns.\nit burns to create meaning in existence.',
-    }),
-    defineField({
       name: 'homeCopy',
       title: 'Home Intro Copy',
       type: 'text',
