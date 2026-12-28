@@ -46,6 +46,9 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
   const years = c.yearEnd && c.yearEnd !== c.yearStart ? [c.yearStart, c.yearEnd].filter(Boolean).join('–') : c.yearStart ?? ''
   const meta = [c.role, years].filter(Boolean).join(' · ').toUpperCase()
   const gallery = (c.gallery ?? []).filter((g) => g.url !== c.cover?.url)
+  // Tall images are phone screens, the rest laptop or desktop screens.
+  const phones = gallery.filter((g) => g.w / g.h < 0.8)
+  const wide = gallery.filter((g) => g.w / g.h >= 0.8)
 
   return (
     <article>
@@ -84,6 +87,7 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
           sizes="(max-width: 1280px) 100vw, 1216px"
           className="h-[min(60vw,560px)] max-sm:h-[260px]"
           priority
+          mockups
         />
       </div>
 
@@ -112,12 +116,24 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
       </div>
 
       {gallery.length > 0 && (
-        <section aria-label="Screens" className="columns-[320px] gap-4 pb-20">
-          {gallery.map((g) => (
-            <div key={g.url} className="mb-4 break-inside-avoid border border-line bg-panel">
-              <Image src={g.url} alt="" width={g.w} height={g.h} sizes="(max-width: 700px) 100vw, 400px" className="block h-auto w-full" />
+        <section aria-label="Screens" className="flex flex-col gap-4 pb-20">
+          <div className={ui.eyebrow}>SCREENS // {String(gallery.length).padStart(2, '0')}</div>
+          {wide.length > 0 && (
+            <div className="relative grid grid-cols-1 gap-x-[4%] gap-y-8 border border-line bg-panel p-[clamp(20px,4vw,56px)] md:grid-cols-2">
+              <div aria-hidden="true" className="dither-1 absolute inset-0 opacity-15" />
+              {wide.map((g, i) => (
+                <Screen key={g.url} g={g} n={i + 1} sizes="(max-width: 768px) 100vw, 560px" />
+              ))}
             </div>
-          ))}
+          )}
+          {phones.length > 0 && (
+            <div className="relative flex snap-x snap-mandatory justify-center gap-[clamp(16px,4vw,56px)] overflow-x-auto border border-line bg-panel p-[clamp(20px,4vw,56px)] max-md:justify-start">
+              <div aria-hidden="true" className="dither-3 absolute inset-0 opacity-15" />
+              {phones.map((g, i) => (
+                <Screen key={g.url} g={g} n={wide.length + i + 1} sizes="260px" phone />
+              ))}
+            </div>
+          )}
         </section>
       )}
 
@@ -142,5 +158,22 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
         </a>
       </section>
     </article>
+  )
+}
+
+/** One screen of the gallery: a mockup shown whole, numbered underneath. */
+function Screen({ g, n, sizes, phone }: { g: { url: string; w: number; h: number; alpha?: boolean }; n: number; sizes: string; phone?: boolean }) {
+  return (
+    <figure className={cx('relative m-0 flex shrink-0 snap-center flex-col items-center gap-3', phone && 'w-[clamp(150px,22vw,250px)]')}>
+      <Image
+        src={g.url}
+        alt=""
+        width={g.w}
+        height={g.h}
+        sizes={sizes}
+        className={cx('block h-auto w-full', !g.alpha && 'border border-line')}
+      />
+      <figcaption className="font-term text-lg text-muted">SCREEN {String(n).padStart(2, '0')}</figcaption>
+    </figure>
   )
 }

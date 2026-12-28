@@ -119,7 +119,7 @@ export default async function Play() {
             <div className={ui.eyebrow}>FILM // DOCUMENTING</div>
             <h2 className={cx(ui.h2Base, 'text-5xl')}>Film</h2>
             <p className={cx(ui.pageIntro, 'max-w-[620px]')}>
-              I document my life and the people in it through different lenses. Analog, unedited, mostly.
+              A peek into my life, as I document it on my Olympus.
             </p>
           </div>
         }

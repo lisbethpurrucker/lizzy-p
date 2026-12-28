@@ -20,10 +20,12 @@ export const project = defineType({
     }),
     defineField({
       name: 'category',
-      title: 'Category',
+      title: 'Category (old site only)',
       type: 'reference',
       to: [{ type: 'category' }],
-      validation: (Rule) => Rule.required(),
+      description: 'Only used by the old /universe pages. The new site goes by Project Type.',
+      // New entries don't need it: shown only on projects that already have one.
+      hidden: ({ document }) => !document?.category,
     }),
     defineField({
       name: 'projectType',
