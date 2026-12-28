@@ -91,14 +91,14 @@ const SPRINT_FALLBACK: OfferCard = {
   text: 'For pre-seed founders who need a fundable V1 thesis: not a slide deck pretending to be software, and not a fragile weekend demo. Yours to keep, whoever builds it. Sign a Venture Build Partnership within 14 days and €1,500 comes off your first month.',
   gets: [
     'A one-page brief: problem, non-goals, what success and failure look like',
-    'Two or three UI directions, then one chosen system of tokens and components',
+    "Design system foundations in code: tokens and components built from your brand or your designer's work",
     'A clickable prototype with realistic data from your domain',
     'One hand-crafted signature interaction',
     'An architecture doc: stack, schema, auth, third-party limits',
     'A phased build roadmap',
     'One or two investor-ready product and tech slides',
   ],
-  excludes: ['A production-hardened launch for thousands of users (we can scope that as a follow-on)'],
+  excludes: ['Brand or UI design (available as an add-on)', 'A production-hardened launch for thousands of users (we can scope that as a follow-on)'],
   tone: 'primary',
 }
 
@@ -113,7 +113,7 @@ const PARTNERSHIP_FALLBACK: OfferCard = {
     'A security and data hygiene pass',
     'The Release pack: decision records, runbooks, an env and secrets guide, and a hiring brief for your next engineer',
   ],
-  excludes: ['Unlimited agency-style revisions', 'Open-ended marketing work outside the product'],
+  excludes: ['Brand or UI design (available as an add-on)', 'Unlimited agency-style revisions', 'Open-ended marketing work outside the product'],
   tone: 'hot',
 }
 

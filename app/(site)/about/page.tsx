@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ui, cx, type Dither } from '../_shared/ui'
+import { ui, cx } from '../_shared/ui'
 import Photo from '../_shared/Photo'
 import AskInitiaButton from '../_initia/AskInitiaButton'
 import { INSTAGRAM_URL, LINKEDIN_URL } from '../_shared/links'
@@ -25,20 +25,8 @@ const PATH: { year: string; title: string; text: string }[] = [
 
 const BELIEFS = [
   { title: 'EXPANSION', text: 'My one life principle. I do my best work right at the edge of what I know, and I look for rooms that stretch me.' },
-  { title: 'SCOPE IS STRATEGY', text: 'Saying no to 80% of the feature list is how an MVP survives.' },
-  { title: 'BUILD TO RELEASE', text: "You shouldn't need me on payroll forever. I document the stack, write down the trade-offs, and hand over a codebase another engineer can actually run." },
-  { title: 'ARCHITECTURE FIRST', text: 'I design the architecture myself. AI does much of the typing, inside the rules, reviews and tests I set up for every product. That’s how one person ships like a small team.' },
+  { title: 'WHO BUILDS IT MATTERS', text: 'The people who build software decide what it does and who it works for. More diverse teams build the products that shape our future for all of us, not just for the people who look like the builders.' },
 ]
-
-const OFF_CLOCK: { photo: string; title: string; text: string; dither: Dither }[] = [
-  { photo: 'YOGA PHOTO', title: 'Yin yoga', text: 'I facilitate yin yoga: slow, quiet, the opposite of shipping.', dither: 'dither-2' },
-  { photo: 'FILM PHOTO', title: 'Film photography', text: 'I document my life and the people in it on film.', dither: 'dither-1' },
-  { photo: 'ESSAY IMAGE', title: 'Writing', text: 'Personal essays on critical sidequest, about money, bodies and creativity.', dither: 'dither-3' },
-  { photo: 'TRAVEL PHOTO', title: 'Languages & travel', text: 'Spanish from zero to fluent in six months. Every continent, so far.', dither: 'dither-2' },
-  { photo: 'CAMP PHOTO', title: 'Giving back', text: 'Taught girls aged 6–10 the basics of web development at summer camps.', dither: 'dither-1' },
-  { photo: 'INSTALLATION PHOTO', title: 'Studio Pilz', text: 'Art with technology: CRT installations for festivals and rooms, with Liam.', dither: 'dither-3' },
-]
-
 
 export default async function About() {
   const data = await fetchSite<AboutData>(aboutQuery)
@@ -133,28 +121,11 @@ export default async function About() {
       {/* ── Beliefs ── */}
       <section className="flex flex-col gap-6 pb-24">
         <div className={ui.eyebrow}>03 // WHAT I BELIEVE</div>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {BELIEFS.map(({ title, text }) => (
             <div key={title} className="flex flex-col gap-3 border border-line bg-panel p-5">
               <div className="font-term text-xl text-accent">✦ {title}</div>
               <p className="m-0 text-base leading-[1.6]">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Off the clock ── */}
-      <section className="flex flex-col gap-6 pb-24">
-        <div className="flex flex-col gap-2">
-          <div className={ui.eyebrow}>04 // OFF THE CLOCK</div>
-          <h2 className={ui.h2}>The rest of me</h2>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(240px,100%),1fr))] gap-x-4 gap-y-8 max-sm:grid-cols-2 max-sm:gap-x-3 max-sm:gap-y-6">
-          {OFF_CLOCK.map(({ photo, title, text, dither }) => (
-            <div key={title} className="flex flex-col gap-3">
-              <Photo image={null} alt="" label={photo} dither={dither} sizes="300px" className="h-[180px] max-sm:h-[110px]" />
-              <h3 className="m-0 font-code text-xl font-bold text-primary max-sm:text-base">{title}</h3>
-              <p className="m-0 text-[15px] leading-[1.55] max-sm:text-sm">{text}</p>
             </div>
           ))}
         </div>

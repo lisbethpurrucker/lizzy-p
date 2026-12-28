@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import { ui, cx, type Dither } from '../_shared/ui'
 import Photo from '../_shared/Photo'
 import Clamp from './Clamp'
@@ -94,7 +95,7 @@ export default async function Notes() {
   const entries = await fetchSite<NoteEntry[]>(notesQuery)
   const live = Boolean(entries?.length)
   const [latest, ...rest] = live ? entries! : []
-  const week: { label: string; text: string; sub?: string; href?: string; hrefLabel?: string } = latest
+  const week: { label: string; text: string; sub?: string; href?: string; hrefLabel?: string; image?: SanityImage } = latest
     ? { label: `THIS WEEK // WEEK ${isoWeek(latest.publishedAt)}`, ...toNote(latest) }
     : PLACEHOLDER_WEEK
   const months = byMonth(live ? rest.map(toNote) : PLACEHOLDERS)
@@ -111,7 +112,17 @@ export default async function Notes() {
 
       <section className="pb-10">
         <div className="flex flex-wrap items-center justify-between gap-6 border border-accent bg-panel-hot px-6 py-5 max-sm:p-5">
-          <div className="flex max-w-[820px] flex-col gap-2">
+          {week.image?.url && (
+            <Image
+              src={week.image.url}
+              alt=""
+              width={week.image.w}
+              height={week.image.h}
+              sizes="(max-width: 640px) 100vw, 240px"
+              className="block h-auto max-h-[320px] w-auto max-w-[240px] border border-line object-contain max-sm:max-w-full"
+            />
+          )}
+          <div className="flex max-w-[820px] flex-1 flex-col gap-2">
             <div className="font-term text-lg text-accent">{week.label}</div>
             <p className="m-0 font-code text-xl leading-[1.45] text-strong max-sm:text-lg">{week.text}</p>
             {week.sub && <p className="m-0 text-[15px] leading-[1.55] text-accent-fg">{week.sub}</p>}
@@ -123,9 +134,11 @@ export default async function Notes() {
           </div>
           <a
             href={SUBSTACK_URL}
-            className="inline-flex min-h-11 items-center border border-line px-4 font-code text-sm font-bold text-primary hover:border-primary hover:text-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center self-end border border-line px-4 font-code text-sm font-bold text-primary hover:border-primary hover:text-primary"
           >
-            subscribe ►
+            subscribe on Substack ↗
           </a>
         </div>
       </section>
