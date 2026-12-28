@@ -3,6 +3,7 @@ import { ui, cx, type Dither } from '../_shared/ui'
 import Photo from '../_shared/Photo'
 import { fetchSite, playQuery, filmQuery, type PlayData, type FilmProject } from '@/sanity/lib/siteQueries'
 import FilmWall from './FilmWall'
+import TerminalPoem from './TerminalPoem'
 import { toPhotos, FILM_PLACEHOLDERS } from './film'
 
 export const revalidate = 60
@@ -60,19 +61,15 @@ export default async function Play() {
 
   return (
     <>
-      <section className={ui.pageHead}>
-        <div className={ui.eyebrow}>/PLAY // NO BRIEF, NO CLIENT</div>
-        <h1 className={ui.pageTitle}>PLAY.</h1>
-        <p className="m-0 max-w-[720px] font-code text-[length:clamp(22px,2.6vw,30px)] leading-[1.3] font-bold text-strong">
-          How can technology be a human experience?
-        </p>
-        <figure className="m-0 mt-8 mb-4 max-w-[560px] border-l-2 border-accent py-2 pl-6 max-sm:mt-6 max-sm:pl-4">
-          <blockquote className="m-0 flex flex-col gap-1.5 font-code text-lg leading-[1.6] text-primary italic max-sm:text-sm">
-            {POEM.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </blockquote>
-        </figure>
+      <section className={cx(ui.pageHead, 'grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-end gap-x-12 max-lg:grid-cols-1')}>
+        <div className="flex flex-col gap-5">
+          <div className={ui.eyebrow}>/PLAY // NO BRIEF, NO CLIENT</div>
+          <h1 className={ui.pageTitle}>PLAY.</h1>
+          <p className="m-0 max-w-[620px] font-code text-[length:clamp(22px,2.6vw,30px)] leading-[1.3] font-bold text-strong">
+            How can technology be a human experience?
+          </p>
+        </div>
+        <TerminalPoem lines={POEM} className="w-full max-w-[520px] justify-self-end max-lg:mt-4 max-lg:justify-self-start" />
       </section>
 
       <section className="pb-[72px]">
