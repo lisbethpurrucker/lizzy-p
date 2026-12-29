@@ -42,7 +42,7 @@ export default async function About() {
             You can go from thought to software in a weekend now. Most teams use that speed to ship the wrong thing faster. I think the real skill now is knowing what&apos;s worth building, and then caring enough to make it really good.
           </p>
           <p className="m-0 max-w-[560px] text-base leading-[1.65]">
-            I like to start with the why. I&apos;ve been a technical co-founder, and now I work as a fractional CTO and creative technologist for pre-seed founders. I build the product with them on foundations that can scale, with enough product taste that their V1 doesn&apos;t look like a template, and set up the systems around it so a tiny team can get a lot done. Then I hand it over, and it keeps running without me.
+            I like to start with the why. I&apos;ve been a technical co-founder and CTO, and now I work as a fractional CTO and creative technologist for pre-seed founders. I build the product with them on foundations that can scale, with enough product taste that their V1 doesn&apos;t look like a template, and set up the systems around it so a tiny team can get a lot done. Then I hand it over, and it keeps running without me.
           </p>
           <p className="m-0 max-w-[560px] text-base leading-[1.65]">
             My curiosity drives me. I&apos;ve worked in the air and on the ground, at agencies, mid-size companies, big tech and brand new startups. I love beginnings, the new, the unwritten. My fiery Aries energy never lets me stand still.
