@@ -5,7 +5,7 @@ import TypedHeadline from './_home/TypedHeadline'
 import HeroScreen from './_home/HeroScreen'
 import MethodSection from './_home/MethodSection'
 import Boot from './_home/Boot'
-import ReadyKeys, { SignalSource } from './_home/ReadyKeys'
+import ReadyKeys from './_home/ReadyKeys'
 import { ui, cx, type Dither } from './_shared/ui'
 import { CALENDLY_URL } from './_shared/links'
 import AskInitiaButton from './_initia/AskInitiaButton'
@@ -58,7 +58,7 @@ const DITHERS: Dither[] = ['dither-1', 'dither-2', 'dither-3']
 /* Design placeholders, used until projects are marked "featured" in Sanity */
 const WORK_FALLBACK = [
   { title: 'QUOUCH', slug: '', outcomeLine: 'Solo-built MVP to 50k users. Co-founder & CTO, €500k+ raised, €10k MRR.', cover: null },
-  { title: 'DEMI', slug: '', outcomeLine: 'Fintech app built from zero as co-founder & CTO. Now the first Initia client.', cover: null },
+  { title: 'DEMI', slug: '', outcomeLine: 'Fintech app for women, built from zero. Now the first Initia client.', cover: null },
   { title: 'ĀERA', slug: '', outcomeLine: 'Corporate breathwork, from concept to a working MVP. [RESULT]', cover: null },
 ]
 
@@ -123,33 +123,6 @@ const TONE = {
   hot: { card: 'border-accent bg-panel-hot', boot: 'text-accent', meta: 'text-accent', title: 'text-strong', body: 'text-accent-fg', label: 'text-accent' },
 } as const
 
-/* Circuit traces: tracks with signals travelling along them. */
-const TRACES_A = ['M0 30 H180 L210 60 H420 L450 30 H640']
-const TRACES_B = ['M0 60 H120 L150 30 H180 L210 60 H420 L450 30 H640']
-const TRACES_COMMON = [
-  'M0 90 H90 L120 60 H160',
-  'M260 100 H520 L550 70 H760 L790 100 H1200',
-  'M640 30 H900 L930 60 H1200',
-  'M820 10 V30',
-  'M340 60 V100',
-  'M1000 60 V100 H1080',
-]
-const NODES: [number, number][] = [
-  [180, 30], [420, 60], [640, 30], [160, 60], [260, 100], [520, 100],
-  [760, 70], [900, 30], [820, 10], [340, 60], [1080, 100], [1000, 60],
-]
-
-function Circuit({ variant }: { variant: 'a' | 'b' }) {
-  const paths = [...(variant === 'a' ? TRACES_A : TRACES_B), ...TRACES_COMMON]
-  return (
-    <svg className="block h-[120px] w-full" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid slice">
-      <g className="circuit-traces">{paths.map((d) => <path key={d} d={d} />)}</g>
-      <g className="circuit-signals">{paths.map((d) => <path key={d} d={d} />)}</g>
-      <g className="circuit-nodes">{NODES.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="6" />)}</g>
-    </svg>
-  )
-}
-
 const section = 'flex flex-col gap-8 pb-24'
 const sectionHead = 'flex flex-col gap-2'
 
@@ -189,8 +162,6 @@ export default async function Home() {
         <HeroScreen />
       </section>
 
-      <div className="pb-6"><Circuit variant="a" /></div>
-
       {/* ── Proof ── */}
       <section aria-label="Track record" className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-3 pb-24 max-sm:grid-cols-2 max-sm:gap-2.5">
         {STATS.map(({ value, label }) => (
@@ -205,14 +176,14 @@ export default async function Home() {
       <section className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] items-start gap-10 pb-24">
         <div className="flex flex-col gap-3">
           <div className={ui.eyebrow}>00 // BEFORE ANY CODE</div>
-          <h2 className={ui.h2}>Your idea deserves the right first version.</h2>
+          <h2 className={ui.h2}>Your idea deserves a first version solid enough to grow on.</h2>
         </div>
         <div className="flex flex-col gap-[18px]">
           <p className="m-0 font-code text-lg leading-[1.55] text-primary">
-            What should you build first? Which stack won&apos;t trap you later? Where does craft actually move the needle, and what can stay simple?
+            What should you build first? Which stack won&apos;t trap you later? Which parts deserve real craft, and what can stay simple?
           </p>
           <p className="m-0 text-[17px] leading-[1.65]">
-            I&apos;ve been the technical co-founder twice, so I know which of these decisions matter now and which can wait. I care how a product feels, and I know what not to build.
+            I&apos;ve been a technical co-founder and CTO, so I know which of these decisions matter now and which can wait. I care how a product feels, and I know what not to build.
           </p>
         </div>
       </section>
@@ -322,7 +293,7 @@ export default async function Home() {
           ) : (
             <>
               <p className="m-0 text-[17px] leading-[1.65]">
-                I&apos;ve been the technical co-founder twice. I shipped Quouch&apos;s first product on my own and grew with it into co-founder and CTO. I co-founded and built Demi from zero.
+                I shipped Quouch&apos;s first product on my own and grew with it into co-founder and CTO. Then I built Demi, a fintech app for women, from zero.
               </p>
               <p className="m-0 text-[17px] leading-[1.65]">
                 The person on your intro call is the person building your product. No account managers, no hand-offs to a junior team.
@@ -348,12 +319,10 @@ export default async function Home() {
             Most technical partners show up after the narrative is set.
           </h2>
           <p className="m-0 max-w-[520px] text-[19px] leading-[1.6]">
-            I like the start: when it&apos;s still a sharp argument, a rough sketch, and a chance to build something people actually want to use.
+            I like the start best, when all we have is a sharp argument and a rough sketch.
           </p>
         </div>
       </section>
-
-      <SignalSource className="pb-2"><Circuit variant="b" /></SignalSource>
 
       {/* ── Contact ── */}
       <section id="contact" className="flex flex-col items-center gap-6 border-t border-dashed border-line py-20 text-center">
