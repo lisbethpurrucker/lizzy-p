@@ -58,7 +58,7 @@ const DITHERS: Dither[] = ['dither-1', 'dither-2', 'dither-3']
 /* Design placeholders, used until projects are marked "featured" in Sanity */
 const WORK_FALLBACK = [
   { title: 'QUOUCH', slug: '', outcomeLine: 'Solo-built MVP to 50k users. Co-founder & CTO, €500k+ raised, €10k MRR.', cover: null },
-  { title: 'DEMI', slug: '', outcomeLine: 'Fintech app for women, built from zero. Now the first Initia client.', cover: null },
+  { title: 'DEMI', slug: '', outcomeLine: 'Fintech app for women, built from zero as fractional CTO. Now the first Initia client.', cover: null },
   { title: 'ĀERA', slug: '', outcomeLine: 'Corporate breathwork, from concept to a working MVP. [RESULT]', cover: null },
 ]
 
@@ -183,7 +183,7 @@ export default async function Home() {
             What should you build first? Which stack won&apos;t trap you later? Which parts deserve real craft, and what can stay simple?
           </p>
           <p className="m-0 text-[17px] leading-[1.65]">
-            I&apos;ve been a technical co-founder and CTO, so I know which of these decisions matter now and which can wait. I care how a product feels, and I know what not to build.
+            I&apos;ve been a technical co-founder and a fractional CTO, so I know which of these decisions matter now and which can wait. I care how a product feels, and I know what not to build.
           </p>
         </div>
       </section>
@@ -293,7 +293,7 @@ export default async function Home() {
           ) : (
             <>
               <p className="m-0 text-[17px] leading-[1.65]">
-                I shipped Quouch&apos;s first product on my own and grew with it into co-founder and CTO. Then I built Demi, a fintech app for women, from zero.
+                I&apos;ve been a technical co-founder and a fractional CTO. I shipped Quouch&apos;s first product on my own and grew with it into co-founder and CTO. As fractional CTO, I built Demi, a fintech app for women, from zero.
               </p>
               <p className="m-0 text-[17px] leading-[1.65]">
                 The person on your intro call is the person building your product. No account managers, no hand-offs to a junior team.

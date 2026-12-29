@@ -9,22 +9,22 @@ export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'About Lisbeth Purrucker',
-  description: 'Technical co-founder and CTO, teacher for five years, creative technologist.',
+  description: 'Fractional CTO, former technical co-founder, teacher for five years, creative technologist.',
 }
 
 const PATH: { year: string; title: string; text: string }[] = [
-  { year: '[YEAR]', title: 'Sports university', text: 'Passed its one-day entrance test of 20 disciplines and earned my degree in sport.' },
-  { year: '[YEAR]', title: 'Berlin, finance', text: 'Right hand to the CEO of a fast-growing travel startup.' },
-  { year: '2020', title: 'Career change into tech', text: 'Le Wagon bootcamp, then back to the same startup as a developer.' },
-  { year: '[YEAR]–2026', title: 'Teaching at Le Wagon', text: 'Hired straight from student to teacher. About five years of teaching people to code.' },
-  { year: '[YEAR]–2025', title: 'Quouch', text: 'Shipped the MVP solo, grew into co-founder and CTO. 50k users, €500k+ raised, €10k MRR.' },
-  { year: '[YEAR]–now', title: 'Demi', text: 'Built a fintech app for women from zero. Now the first Initia client.' },
+  { year: '2016', title: 'Sports university', text: 'Passed its one-day entrance test of 20 disciplines and earned my degree in sport.' },
+  { year: '2020', title: 'Berlin, finance', text: 'Right hand to the CEO of a fast-growing travel startup.' },
+  { year: '2021', title: 'Career change into tech', text: 'Le Wagon bootcamp, then back to the same startup as a developer.' },
+  { year: '2021–2026', title: 'Teaching at Le Wagon', text: 'Hired straight from student to teacher. About five years of teaching people to code.' },
+  { year: '2022–2025', title: 'Quouch', text: 'Shipped the MVP solo, grew into co-founder and CTO. 50k users, €500k+ raised, €10k MRR.' },
   { year: '2025–now', title: 'Studio Pilz', text: 'Installations with CRT TVs and TouchDesigner, together with Liam. Chosen as the art installation for the biggest theme camp at Afrikaburn.' },
+  { year: '2026–now', title: 'Demi', text: 'Fractional CTO. Built a fintech app for women from zero, next to my badass besties Dani, the relentless founder and visionary, and Ella, the extremely talented founding designer. Now the first Initia client.' },
   { year: '2026', title: 'Independent', text: 'Fractional CTO for non-technical founders, from idea to Release.' },
 ]
 
 const BELIEFS = [
-  { title: 'EXPANSION', text: 'My one life principle. I do my best work right at the edge of what I know, and I look for rooms that stretch me.' },
+  { title: 'EXPANSION', text: 'My one life principle. I thrive in the unfamiliar, the uncomfortable, the places where real growth happens.' },
   { title: 'WHO BUILDS IT MATTERS', text: 'The people who build software decide what it does and who it works for. More diverse teams build the products that shape our future for all of us, not just for the people who look like the builders.' },
 ]
 
@@ -43,6 +43,9 @@ export default async function About() {
           </p>
           <p className="m-0 max-w-[560px] text-base leading-[1.65]">
             I like to start with the why. I&apos;ve been a technical co-founder and CTO, and now I work as a fractional CTO and creative technologist for pre-seed founders. I build the product with them on foundations that can scale, with enough product taste that their V1 doesn&apos;t look like a template, and set up the systems around it so a tiny team can get a lot done. Then I hand it over, and it keeps running without me.
+          </p>
+          <p className="m-0 max-w-[560px] text-base leading-[1.65]">
+            My curiosity drives me. I&apos;ve worked in the air and on the ground, at agencies, mid-size companies, big tech and brand new startups. I love beginnings, the new, the unwritten. My fiery Aries energy never lets me stand still.
           </p>
         </div>
         <figure className="group m-0 border border-primary bg-panel">
@@ -113,7 +116,7 @@ export default async function About() {
             If software is setting the default for how people live and get funded, more women have to be in the room building it—not just reacting to it.
           </p>
           <p className="m-0 text-[19px] leading-[1.6]">
-            Companies founded entirely by women received about 1.1% of US venture funding in 2025 (PitchBook via Inc.), and no one can make that number sound right.
+            When I moved into tech, I knew that being a woman in this space, during the technological revolution of our lifetime, would ask something of me. I consider it a privilege to influence where technology goes.
           </p>
         </div>
       </section>

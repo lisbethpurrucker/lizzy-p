@@ -17,7 +17,7 @@ const DITHERS: Dither[] = ['dither-1', 'dither-2', 'dither-3']
 
 const STUDIO_FALLBACK = {
   title: 'Studio Pilz',
-  text: 'The installation studio I run with Liam: CRT TVs, TouchDesigner and analog hardware, brought back into rooms and festivals.',
+  text: "The creative studio I founded with my brilliant partner Liam. We process the human experience through technology. It's the tension between the deeply human and the computational that makes the work so fulfilling.",
   href: 'https://studiopilz.art',
 }
 

@@ -12,18 +12,6 @@ export const speakingSettings = defineType({
       description: 'Optional intro paragraph above the topics list. Leave empty to hide.',
     }),
     defineField({
-      name: 'topics',
-      title: 'Topics',
-      type: 'array',
-      of: [{ type: 'string' }],
-      initialValue: [
-        'Women in tech',
-        'Founding and building',
-        'Creative technology',
-        'Full immersion \u2014 on learning anything',
-      ],
-    }),
-    defineField({
       name: 'ctaText',
       title: 'CTA Text',
       type: 'string',
