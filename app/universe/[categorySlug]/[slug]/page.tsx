@@ -67,16 +67,12 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const studioPartner     = project.studioPartner as string | undefined
 
   // full-type only
-  const tagline           = project.tagline as string | undefined
   const role              = project.role as string | undefined
   const yearStart         = project.yearStart as string | undefined
   const yearEnd           = project.yearEnd as string | undefined
   const status            = project.status as string | undefined
   const externalLink      = project.externalLink as string | undefined
-  const theWhy            = project.theWhy as unknown[] | undefined
-  const theHow            = project.theHow as unknown[] | undefined
   const whatILearned      = project.whatILearned as unknown[] | undefined
-  const description       = project.description as unknown[] | undefined
 
   const period = yearStart ? `${yearStart} — ${yearEnd ?? 'present'}` : undefined
 
@@ -289,7 +285,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
             )}
           </p>
           <h1 className={styles.title}>[ {title} ]_</h1>
-          {tagline && <p className={styles.tagline}>[ {tagline} ]</p>}
         </div>
 
         <dl className={styles.meta}>
@@ -377,35 +372,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
         )
       })()}
 
-      {(theWhy && theWhy.length > 0) && (
-        <div className={styles.section}>
-          <p className={styles.sectionLabel}>the why</p>
-          <div className={styles.sectionBody}>
-            <PortableText value={theWhy as Parameters<typeof PortableText>[0]['value']} />
-          </div>
-        </div>
-      )}
-      {(theHow && theHow.length > 0) && (
-        <div className={styles.section}>
-          <p className={styles.sectionLabel}>the how</p>
-          <div className={styles.sectionBody}>
-            <PortableText value={theHow as Parameters<typeof PortableText>[0]['value']} />
-          </div>
-        </div>
-      )}
       {(whatILearned && whatILearned.length > 0) && (
         <div className={styles.section}>
           <p className={styles.sectionLabel}>what i learned</p>
           <div className={styles.sectionBody}>
             <PortableText value={whatILearned as Parameters<typeof PortableText>[0]['value']} />
-          </div>
-        </div>
-      )}
-      {(!theWhy?.length && !theHow?.length && !whatILearned?.length && !!description?.length) && (
-        <div className={styles.section}>
-          <p className={styles.sectionLabel}>about</p>
-          <div className={styles.sectionBody}>
-            <PortableText value={description as Parameters<typeof PortableText>[0]['value']} />
           </div>
         </div>
       )}

@@ -37,7 +37,7 @@ export const structure: StructureResolver = async (S, context) => {
         .child(
           S.list()
             .title('Homepage')
-            .items([singleton('offers', 'Offers'), singleton('method', 'Method'), singleton('faq', 'FAQ')]),
+            .items([singleton('offers', 'Offers'), singleton('method', 'Method')]),
         ),
       S.divider(),
 

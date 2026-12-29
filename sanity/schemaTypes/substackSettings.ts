@@ -12,13 +12,6 @@ export const substackSettings = defineType({
       initialValue: 'Critical Sidequest',
     }),
     defineField({
-      name: 'tagline',
-      title: 'Tagline',
-      type: 'text',
-      initialValue:
-        'In a world that encourages thinking less and less, I\u2019m here to dismantle internalized patterns and external systems.',
-    }),
-    defineField({
       name: 'rssUrl',
       title: 'RSS URL (primary publication)',
       type: 'string',

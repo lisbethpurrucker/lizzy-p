@@ -56,13 +56,6 @@ export const project = defineType({
 
     // ── Full type only ─────────────────────────────────────────────
     defineField({
-      name: 'tagline',
-      title: 'Tagline',
-      type: 'string',
-      description: 'One-line description in your voice, shown below the title.',
-      hidden: ({ document }) => document?.projectType !== 'full',
-    }),
-    defineField({
       name: 'role',
       title: 'Role',
       type: 'string',
@@ -200,39 +193,6 @@ export const project = defineType({
       hidden: ({ document }) => document?.projectType !== 'studio',
     }),
 
-    // ── Full type write-up fields ──────────────────────────────────
-    defineField({
-      name: 'theWhy',
-      title: 'The Why',
-      type: 'array',
-      of: [{ type: 'block' }],
-      description: 'Why this exists, in your voice. Specific. Honest.',
-      hidden: ({ document }) => document?.projectType !== 'full',
-    }),
-    defineField({
-      name: 'theHow',
-      title: 'The How',
-      type: 'array',
-      of: [{ type: 'block' }],
-      description: 'What you actually built. What was hard. What surprised you.',
-      hidden: ({ document }) => document?.projectType !== 'full',
-    }),
-    defineField({
-      name: 'whatILearned',
-      title: 'What I Learned',
-      type: 'array',
-      of: [{ type: 'block' }],
-      description: 'Three bullet-able lessons, written as sentences.',
-      hidden: ({ document }) => document?.projectType !== 'full',
-    }),
-    defineField({
-      name: 'description',
-      title: 'Description (legacy)',
-      type: 'array',
-      of: [{ type: 'block' }],
-      hidden: ({ document }) => document?.projectType !== 'full',
-    }),
-
     // ── New site: featured ─────────────────────────────────────────
     defineField({
       name: 'featured',
@@ -246,7 +206,7 @@ export const project = defineType({
       name: 'outcomeLine',
       title: 'Outcome line',
       type: 'string',
-      description: 'One line on the work card, e.g. "Solo-built MVP to 50k users."',
+      description: 'One line on the work card and at the top of the case study, e.g. "Solo-built MVP to 50k users."',
       validation: (Rule) => Rule.max(140),
       hidden: ({ document }) => document?.projectType !== 'full',
       fieldset: 'caseStudy',
@@ -271,18 +231,6 @@ export const project = defineType({
       fieldset: 'caseStudy',
     }),
     defineField({
-      name: 'founderQuote',
-      title: 'Founder quote',
-      type: 'object',
-      fields: [
-        defineField({ name: 'quote', title: 'Quote', type: 'text', rows: 3 }),
-        defineField({ name: 'name', title: 'Name', type: 'string' }),
-        defineField({ name: 'role', title: 'Role', type: 'string' }),
-      ],
-      hidden: ({ document }) => document?.projectType !== 'full',
-      fieldset: 'caseStudy',
-    }),
-    defineField({
       name: 'isInitiaClient',
       title: 'Initia client',
       type: 'boolean',
@@ -292,22 +240,35 @@ export const project = defineType({
     }),
     ...(
       [
-        ['startingPoint', 'Starting point'],
-        ['decisions', 'Decisions'],
-        ['whatIBuilt', 'What I built'],
-        ['result', 'Result'],
-        ['release', 'Release'],
+        ['startingPoint', 'Starting point', 'The problem, and what existed when you joined.'],
+        ['decisions', 'Decisions', 'What you chose, what you left out, and why.'],
+        ['whatIBuilt', 'What I built', 'The product and your part in it.'],
+        ['result', 'Result', 'What happened, including the handover or who runs it now.'],
+        ['whatILearned', 'What I learned (optional)', 'Two or three sentences.'],
       ] as const
-    ).map(([name, title]) =>
+    ).map(([name, title, description]) =>
       defineField({
         name,
         title,
         type: 'array',
         of: [{ type: 'block' }],
+        description,
         hidden: ({ document }) => document?.projectType !== 'full',
         fieldset: 'caseStudy',
       }),
     ),
+    defineField({
+      name: 'founderQuote',
+      title: 'Founder quote (optional)',
+      type: 'object',
+      fields: [
+        defineField({ name: 'quote', title: 'Quote', type: 'text', rows: 3 }),
+        defineField({ name: 'name', title: 'Name', type: 'string' }),
+        defineField({ name: 'role', title: 'Role', type: 'string' }),
+      ],
+      hidden: ({ document }) => document?.projectType !== 'full',
+      fieldset: 'caseStudy',
+    }),
     // ── New site: /film (gallery type) ─────────────────────────────
     defineField({
       name: 'place',

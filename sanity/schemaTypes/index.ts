@@ -8,7 +8,6 @@ import { ommEntry } from './ommEntry'
 import { socialLink } from './socialLink'
 import { offers } from './offers'
 import { method } from './method'
-import { faq } from './faq'
 import { talk } from './talk'
 
 export const schemaTypes: SchemaTypeDefinition[] = [
@@ -18,7 +17,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   speakingSettings,
   offers,
   method,
-  faq,
   // Collections
   category,
   project,

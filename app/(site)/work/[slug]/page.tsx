@@ -20,28 +20,20 @@ const getCase = (slug: string) => fetchSite<CaseStudy>(caseStudyQuery, { slug })
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const c = await getCase(params.slug)
   if (!c) return {}
-  return { title: `${c.title} — Lisbeth Purrucker`, description: c.outcomeLine || c.tagline }
+  return { title: `${c.title} — Lisbeth Purrucker`, description: c.outcomeLine }
 }
 
 export default async function CaseStudyPage({ params }: { params: { slug: string } }) {
   const c = await getCase(params.slug)
   if (!c) notFound()
 
-  // The five case-study sections; projects not yet rewritten fall back to the older write-up.
   const sections = [
     { title: 'STARTING POINT', body: c.startingPoint },
     { title: 'DECISIONS', body: c.decisions },
     { title: 'WHAT I BUILT', body: c.whatIBuilt },
     { title: 'RESULT', body: c.result },
-    { title: 'RELEASE', body: c.release },
+    { title: 'WHAT I LEARNED', body: c.whatILearned },
   ].filter((s) => hasText(s.body))
-  const shown = sections.length
-    ? sections
-    : [
-        { title: 'WHY IT EXISTS', body: c.theWhy },
-        { title: 'HOW IT WAS BUILT', body: c.theHow },
-        { title: 'WHAT I LEARNED', body: c.whatILearned },
-      ].filter((s) => hasText(s.body))
 
   const years = c.yearEnd && c.yearEnd !== c.yearStart ? [c.yearStart, c.yearEnd].filter(Boolean).join('–') : c.yearStart ?? ''
   const meta = [c.role, years].filter(Boolean).join(' · ').toUpperCase()
@@ -60,8 +52,8 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
           CASE STUDY{meta && ` // ${meta}`}
         </div>
         <h1 className={cx(ui.pageTitle, 'uppercase')}>{c.title}</h1>
-        {(c.outcomeLine || c.tagline) && (
-          <p className={cx(ui.pageIntro, 'max-w-[720px]')}>{c.outcomeLine || c.tagline}</p>
+        {c.outcomeLine && (
+          <p className={cx(ui.pageIntro, 'max-w-[720px]')}>{c.outcomeLine}</p>
         )}
         {c.isInitiaClient && (
           <span className="w-fit bg-accent px-2.5 py-0.5 font-term text-xl text-on-fill">✦ INITIA CLIENT</span>
@@ -92,7 +84,7 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
       </div>
 
       <div className="flex max-w-[820px] flex-col gap-14 pb-20">
-        {shown.map((s, i) => (
+        {sections.map((s, i) => (
           <section key={s.title} className="flex flex-col gap-4">
             <div className={ui.eyebrow}>
               {String(i + 1).padStart(2, '0')} // {s.title}

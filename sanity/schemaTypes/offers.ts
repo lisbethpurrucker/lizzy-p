@@ -25,20 +25,6 @@ export const offers = defineType({
   fields: [
     offer('sprint', 'Init Sprint'),
     offer('partnership', 'Venture Build Partnership'),
-    defineField({
-      name: 'addOns',
-      title: 'Add-ons',
-      type: 'array',
-      of: [{ type: 'string' }],
-      description: 'e.g. Design, Mobile',
-    }),
-    defineField({
-      name: 'alsoOpenFor',
-      title: 'Also open for',
-      type: 'array',
-      of: [{ type: 'string' }],
-      description: 'e.g. Talks, Workshops',
-    }),
   ],
   preview: { prepare: () => ({ title: 'Offers' }) },
 })

@@ -28,7 +28,7 @@ export type WorkCard = { title: string; slug: string; outcomeLine?: string; cove
 export type Offer = { title?: string; meta?: string; text?: string }
 export type HomeData = {
   work: WorkCard[]
-  offers: { sprint?: Offer; partnership?: Offer; addOns?: string[] } | null
+  offers: { sprint?: Offer; partnership?: Offer } | null
   method: { heading?: string; phases?: { title: string; text?: string; highlight?: boolean }[] } | null
   about: { aboutHeading?: string; aboutBody?: PortableTextBlock[]; aboutPortrait: SanityImage } | null
 }
@@ -37,7 +37,7 @@ export const homeQuery = groq`{
   "work": *[_type == "project" && projectType == "full" && featured == true && defined(slug.current)] | order(order asc) {
     title, "slug": slug.current, outcomeLine, ${image('coverImage')}
   }[0...6]{ title, slug, outcomeLine, "cover": coverImage },
-  "offers": *[_type == "offers"][0]{ sprint, partnership, addOns },
+  "offers": *[_type == "offers"][0]{ sprint, partnership },
   "method": *[_type == "method"][0]{ heading, phases[]{ title, text, highlight } },
   "about": *[_type == "siteSettings"][0]{ aboutHeading, aboutBody, ${image('aboutPortrait')} }
 }`
@@ -47,7 +47,6 @@ export const homeQuery = groq`{
 export type CaseStudy = {
   title: string
   slug: string
-  tagline?: string
   role?: string
   yearStart?: string
   yearEnd?: string
@@ -63,18 +62,14 @@ export type CaseStudy = {
   decisions?: PortableTextBlock[]
   whatIBuilt?: PortableTextBlock[]
   result?: PortableTextBlock[]
-  release?: PortableTextBlock[]
-  /** Older write-up fields, shown when the case-study sections are still empty */
-  theWhy?: PortableTextBlock[]
-  theHow?: PortableTextBlock[]
   whatILearned?: PortableTextBlock[]
 }
 
 export const caseStudyQuery = groq`*[_type == "project" && projectType == "full" && slug.current == $slug][0]{
-  title, "slug": slug.current, tagline, role, yearStart, yearEnd, outcomeLine, metrics, founderQuote,
+  title, "slug": slug.current, role, yearStart, yearEnd, outcomeLine, metrics, founderQuote,
   isInitiaClient, externalLink, tags, ${image('coverImage')},
   "gallery": gallery[]{ "url": asset->url, "w": asset->metadata.dimensions.width, "h": asset->metadata.dimensions.height, "alpha": asset->metadata.hasAlpha },
-  startingPoint, decisions, whatIBuilt, result, release, theWhy, theHow, whatILearned
+  startingPoint, decisions, whatIBuilt, result, whatILearned
 }{ ..., "cover": coverImage }`
 
 export const caseStudySlugsQuery = groq`*[_type == "project" && projectType == "full" && featured == true && defined(slug.current)].slug.current`
