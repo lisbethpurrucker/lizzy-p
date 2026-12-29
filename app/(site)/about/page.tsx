@@ -9,7 +9,7 @@ export const revalidate = 60
 
 export const metadata: Metadata = {
   title: 'About Lisbeth Purrucker',
-  description: 'Technical co-founder twice, teacher for five years, creative technologist.',
+  description: 'Technical co-founder and CTO, teacher for five years, creative technologist.',
 }
 
 const PATH: { year: string; title: string; text: string }[] = [
@@ -18,7 +18,7 @@ const PATH: { year: string; title: string; text: string }[] = [
   { year: '2020', title: 'Career change into tech', text: 'Le Wagon bootcamp, then back to the same startup as a developer.' },
   { year: '[YEAR]–2026', title: 'Teaching at Le Wagon', text: 'Hired straight from student to teacher. About five years of teaching people to code.' },
   { year: '[YEAR]–2025', title: 'Quouch', text: 'Shipped the MVP solo, grew into co-founder and CTO. 50k users, €500k+ raised, €10k MRR.' },
-  { year: '[YEAR]–now', title: 'Demi', text: 'Co-founded and built a fintech app for women from zero. Now the first Initia client.' },
+  { year: '[YEAR]–now', title: 'Demi', text: 'Built a fintech app for women from zero. Now the first Initia client.' },
   { year: '2025–now', title: 'Studio Pilz', text: 'Installations with CRT TVs and TouchDesigner, together with Liam. Chosen as the art installation for the biggest theme camp at Afrikaburn.' },
   { year: '2026', title: 'Independent', text: 'Fractional CTO for non-technical founders, from idea to Release.' },
 ]
@@ -42,7 +42,7 @@ export default async function About() {
             You can go from thought to software in a weekend now. Most teams use that speed to ship the wrong thing faster. I think the real skill now is knowing what&apos;s worth building, and then caring enough to make it really good.
           </p>
           <p className="m-0 max-w-[560px] text-base leading-[1.65]">
-            I like to start with the why. I&apos;ve been the technical co-founder twice, and now I work as a fractional CTO and creative technologist for pre-seed founders. I build the product with them on foundations that can scale, with enough product taste that their V1 doesn&apos;t look like a template, and set up the systems around it so a tiny team can get a lot done. Then I hand it over, and it keeps running without me.
+            I like to start with the why. I&apos;ve been a technical co-founder and CTO, and now I work as a fractional CTO and creative technologist for pre-seed founders. I build the product with them on foundations that can scale, with enough product taste that their V1 doesn&apos;t look like a template, and set up the systems around it so a tiny team can get a lot done. Then I hand it over, and it keeps running without me.
           </p>
         </div>
         <figure className="group m-0 border border-primary bg-panel">

@@ -165,43 +165,6 @@
   }
 }
 
-/* ── Circuit traces with travelling signals ── */
-
-@utility circuit-traces {
-  fill: none;
-  stroke: var(--site-primary);
-  stroke-opacity: 0.45;
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-@utility circuit-signals {
-  fill: none;
-  stroke: var(--site-accent);
-  stroke-width: 6;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px var(--site-accent));
-  & path {
-    stroke-dasharray: 18 1500;
-    animation: circuit-signal 3.4s linear infinite;
-  }
-  & path:nth-child(2n) { animation-delay: -1.3s; }
-  & path:nth-child(3n) { animation-delay: -2.4s; }
-  @media (prefers-reduced-motion: reduce) { display: none; }
-}
-
-@utility circuit-nodes {
-  fill: var(--site-bg);
-  stroke: var(--site-accent);
-  stroke-width: 3;
-}
-
-@keyframes circuit-signal {
-  from { stroke-dashoffset: 1500; }
-  to { stroke-dashoffset: 0; }
-}
-
 /* ── Ask Initia: blinking cursor ── */
 
 @utility cursor-blink {
